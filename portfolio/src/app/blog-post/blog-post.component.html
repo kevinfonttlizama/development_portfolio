@@ -1,0 +1,51 @@
+<article class="post" *ngIf="post">
+  <header class="post-header">
+    <div class="container container-narrow">
+      <a routerLink="/blog" class="back-link">← Volver al blog</a>
+      <span class="post-category" [style.color]="post.categoryColor">{{ post.category }}</span>
+      <h1 class="text-balance">{{ post.title }}</h1>
+      <p class="post-excerpt">{{ post.excerpt }}</p>
+      <div class="post-author">
+        <div class="author-avatar">{{ post.author.charAt(0) }}</div>
+        <div>
+          <strong>{{ post.author }}</strong>
+          <span>{{ post.authorRole }} · {{ post.date }} · {{ post.readTime }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="post-body container container-narrow" [innerHTML]="post.content"></div>
+
+  <footer class="post-footer">
+    <div class="container container-narrow">
+      <div class="post-tags">
+        <span class="tag" *ngFor="let t of post.tags">#{{ t }}</span>
+      </div>
+
+      <div class="post-cta">
+        <h3>¿Tu proyecto encaja con lo que leíste?</h3>
+        <p>Hablemos. Te respondemos en menos de 24h con una propuesta clara.</p>
+        <div class="cta-actions">
+          <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="bi bi-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <section class="related" *ngIf="related.length">
+    <div class="container">
+      <h3 class="list-title">Lectura relacionada</h3>
+      <div class="post-grid">
+        <a *ngFor="let r of related" [routerLink]="['/blog', r.slug]" class="post-card">
+          <span class="post-category" [style.color]="r.categoryColor">{{ r.category }}</span>
+          <h4>{{ r.title }}</h4>
+          <p>{{ r.excerpt }}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</article>

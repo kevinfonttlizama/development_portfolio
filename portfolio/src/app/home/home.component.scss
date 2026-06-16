@@ -1,184 +1,120 @@
+﻿.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto var(--space-8);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+  h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+}
 
+/* Proceso */
+.process-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-5);
+}
+.process-step {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  transition: all var(--duration) var(--ease);
 
-header {
-  position: relative;
+  &:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+  .step-num { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent); }
+  h3 { font-family: var(--font-serif); font-size: var(--text-2xl); }
+  p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.6; }
+}
+
+/* Blog cards */
+.post-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+.post-card {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  transition: all var(--duration) var(--ease);
+  min-height: 280px;
+
+  &:hover { border-color: var(--color-border-strong); transform: translateY(-2px); }
+  .post-category {
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--text-xl);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .post-excerpt {
+    color: var(--color-text-muted); font-size: var(--text-sm);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden; flex: 1;
+  }
+  .post-meta {
+    display: flex; gap: var(--space-2);
+    font-family: var(--font-mono); font-size: var(--text-xs);
+    color: var(--color-text-subtle); margin-top: auto;
+  }
+}
+
+/* FAQ */
+.faq-list { display: flex; flex-direction: column; gap: var(--space-2); }
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
   overflow: hidden;
-}
+  transition: border-color var(--duration) var(--ease);
 
+  &[open] { border-color: var(--color-border-strong); }
 
-
-.animated-title {
-  animation: fadeInUp 1s ease-in-out;
-}
-
-.scale-on-hover:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease-in-out;
-}
-
-.hover-card:hover {
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  transition: box-shadow 0.3s ease-in-out;
-}
-
-.btn-glow {
-  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
-}
-
-.btn-glow:hover {
-  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.5);
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 40px, 0);
+  summary {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: var(--space-5); cursor: pointer; list-style: none;
+    font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.01em;
+    &::-webkit-details-marker { display: none; }
+    i { color: var(--color-accent); font-size: 1.25rem; }
   }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
+  p {
+    padding: 0 var(--space-5) var(--space-5);
+    color: var(--color-text-muted); line-height: 1.7;
+    max-width: 64ch;
   }
 }
 
+/* CTA final */
+.cta-box {
+  padding: var(--space-9) var(--space-7);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, var(--color-accent-soft), transparent 70%),
+    var(--color-bg-elevated);
+  border: 1px solid var(--color-border-strong);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
 
-.floating-buttons {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 15px;
-  z-index: 1050; /* Asegúrate de que este z-index sea más alto que el del carrusel */
+  h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+  .lead { text-align: center; }
+}
+.cta-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; margin-top: var(--space-3); }
+
+/* Floating WhatsApp */
+.float-whatsapp {
+  position: fixed; bottom: 24px; right: 24px; z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #25d366; color: #fff; font-size: 1.5rem;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  transition: transform var(--duration) var(--ease);
+  &:hover { transform: scale(1.08); }
 }
 
-.floating-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #fff;
-  color: #333;
-  text-decoration: none;
-  border-radius: 12px; /* Bordes suavizados */
-  width: 50px;
-  height: 50px;
-  overflow: hidden;
-  transition: width 0.3s ease, padding-left 0.3s ease, padding-right 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-}
-
-.floating-btn i {
-  font-size: 1.5rem;
-  transition: transform 0.3s ease, margin-right 0.3s ease; /* Ajuste para desplazar el ícono */
-}
-
-.floating-btn span {
-  opacity: 0;
-  visibility: hidden;
-  margin-left: 10px;
-  white-space: nowrap;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  position: absolute;
-  left: 60px; /* Posición del texto a la derecha del ícono */
-}
-
-/* Efecto Neón en Estado Inicial */
-.floating-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff, 0 0 40px #ff00ff, 0 0 55px #ff00ff;
-  opacity: 0;
-  animation: neonGlow 1.5s infinite alternate;
-  pointer-events: none;
-}
-
-.floating-btn:hover::before {
-  opacity: 0; /* Desactiva el efecto neón al abrirse */
-}
-
-.floating-btn:hover {
-  width: 150px; /* Se expande el botón hacia la izquierda */
-  padding-left: 15px; /* Desplaza el ícono hacia la izquierda */
-  padding-right: 15px; /* Ajuste para centrar el contenido */
-  justify-content: flex-start;
-  box-shadow: 0 0 15px currentColor, 0 0 25px currentColor, 0 0 35px currentColor;
-}
-
-.floating-btn:hover i {
-  transform: scale(1.2);
-  margin-right: auto; /* Desplaza el ícono hacia la izquierda */
-}
-
-.floating-btn:hover span {
-  opacity: 1;
-  visibility: visible;
-  left: 50px; /* Asegura que el texto esté a la derecha del ícono */
-}
-
-/* Estilos específicos para cada botón */
-.floating-btn.whatsapp {
-  background-color: #25D366;
-  color: #fff;
-}
-
-.floating-btn.whatsapp::before {
-  box-shadow: 0 0 5px #fff, 0 0 10px #25D366, 0 0 15px #25D366, 0 0 20px #25D366, 0 0 30px #25D366, 0 0 40px #25D366, 0 0 55px #25D366;
-}
-
-.floating-btn.whatsapp:hover {
-  box-shadow: 0 0 15px #25D366, 0 0 25px #25D366, 0 0 35px #25D366;
-}
-
-.floating-btn.linkedin {
-  background-color: #0077b5;
-  color: #fff;
-}
-
-.floating-btn.linkedin::before {
-  box-shadow: 0 0 5px #fff, 0 0 10px #0077b5, 0 0 15px #0077b5, 0 0 20px #0077b5, 0 0 30px #0077b5, 0 0 40px #0077b5, 0 0 55px #0077b5;
-}
-
-.floating-btn.linkedin:hover {
-  box-shadow: 0 0 15px #0077b5, 0 0 25px #0077b5, 0 0 35px #0077b5;
-}
-
-.floating-btn.instagram {
-  background-color: #e4405f;
-  color: #fff;
-}
-
-.floating-btn.instagram::before {
-  box-shadow: 0 0 5px #fff, 0 0 10px #e4405f, 0 0 15px #e4405f, 0 0 20px #e4405f, 0 0 30px #e4405f, 0 0 40px #e4405f, 0 0 55px #e4405f;
-}
-
-.floating-btn.instagram:hover {
-  box-shadow: 0 0 15px #e4405f, 0 0 25px #e4405f, 0 0 35px #e4405f;
-}
-
-.floating-btn.github {
-  background-color: #333;
-  color: #fff;
-}
-
-.floating-btn.github::before {
-  box-shadow: 0 0 5px #fff, 0 0 10px #333, 0 0 15px #333, 0 0 20px #333, 0 0 30px #333, 0 0 40px #333, 0 0 55px #333;
-}
-
-.floating-btn.github:hover {
-  box-shadow: 0 0 15px #333, 0 0 25px #333, 0 0 35px #333;
-}
-
-/* Animación de neón */
-@keyframes neonGlow {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
+@media (max-width: 640px) {
+  .cta-box { padding: var(--space-7) var(--space-5); }
 }

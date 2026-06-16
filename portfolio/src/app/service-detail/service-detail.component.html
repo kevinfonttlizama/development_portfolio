@@ -1,0 +1,98 @@
+<main class="service-detail" *ngIf="service" [style.--page-accent]="service.color">
+  <header class="sd-hero">
+    <div class="container sd-hero-grid">
+      <div class="sd-copy">
+        <a routerLink="/servicios" class="back-link">← Todos los servicios</a>
+        <h1 class="text-balance">{{ service.title }}</h1>
+        <p class="lead">{{ service.subtitle }}</p>
+        <div class="sd-actions">
+          <a routerLink="/contacto" class="btn btn-primary">Cotizar este servicio</a>
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="bi bi-whatsapp"></i> Hablar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="sd-visual" aria-hidden="true">
+        <app-particle-field
+          [icon]="service.icon"
+          [colors]="[service.color, '#ffffff', service.color]"
+          [fill]="0.82">
+        </app-particle-field>
+      </div>
+    </div>
+  </header>
+
+  <section class="sd-section">
+    <div class="container container-narrow">
+      <span class="eyebrow">El problema</span>
+      <h2>{{ service.problem }}</h2>
+    </div>
+  </section>
+
+  <section class="sd-section alt">
+    <div class="container container-narrow">
+      <span class="eyebrow">Nuestra solución</span>
+      <p class="sd-text">{{ service.solution }}</p>
+      <p class="sd-text">{{ service.description }}</p>
+    </div>
+  </section>
+
+  <section class="sd-section">
+    <div class="container container-narrow">
+      <span class="eyebrow">Qué incluye</span>
+      <h3>Funcionalidades clave</h3>
+      <ul class="feature-list">
+        <li *ngFor="let f of service.features">
+          <i class="bi bi-check2"></i><span>{{ f }}</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sd-section alt">
+    <div class="container container-narrow">
+      <span class="eyebrow">Stack</span>
+      <h3>Tecnologías que usamos</h3>
+      <div class="tech-list">
+        <span class="tech-tag" *ngFor="let t of service.technologies">{{ t }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-section" *ngIf="service.faq?.length">
+    <div class="container container-narrow">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h3>Lo que suelen preguntarnos</h3>
+      <div class="faq-list">
+        <details *ngFor="let f of service.faq" class="faq-item">
+          <summary><span>{{ f.q }}</span><i class="bi bi-plus"></i></summary>
+          <p>{{ f.a }}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="text-balance">¿Listo para empezar?</h2>
+        <p class="lead">Cuéntanos tu caso y te entregamos una propuesta en 24h.</p>
+        <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="container">
+      <h3 class="list-title">Otros servicios</h3>
+      <div class="services-grid">
+        <a *ngFor="let r of related" [routerLink]="['/servicios', r.slug]" class="rel-card" [style.--card-accent]="r.color">
+          <div class="service-icon"><i class="bi" [ngClass]="r.icon"></i></div>
+          <h4>{{ r.title }}</h4>
+          <p>{{ r.subtitle }}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

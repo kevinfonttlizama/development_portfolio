@@ -1,43 +1,67 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy"
-        content="
-          default-src 'self';
-          connect-src 'self' https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://www.google.cl https://www.googletagmanager.com https://googleads.g.doubleclick.net https://cdn.jsdelivr.net;
-          script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://cdn.jsdelivr.net;
-          style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;
-          img-src 'self' data: https://www.google-analytics.com https://www.googleadservices.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.cl;
-          font-src 'self' https://cdn.jsdelivr.net;
-          frame-src 'self' https://www.googletagmanager.com https://www.google.com https://googleads.g.doubleclick.net;">
-  <title>Desarrollo web Programacion Gestion de proyectos | Fonttech</title>
-  <meta name="description" content="Soluciones de desarrollo web, programacion, Gestion de proyectos e ingeniería de software con tecnología moderna para potenciar tu negocio digital.">
+  <title>Fonttech — Desarrollo web, apps y software a medida en Chile</title>
+  <meta name="description" content="Diseñamos y desarrollamos páginas web, apps móviles y agentes de IA para empresas chilenas. Software a medida, SEO y soporte continuo.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="https://www.fonttech.cl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.fonttech.cl/">
+  <meta property="og:site_name" content="Fonttech">
+  <meta property="og:title" content="Fonttech — Desarrollo web, apps y software a medida en Chile">
+  <meta property="og:description" content="Software a medida para empresas chilenas. Webs, apps móviles, IA, SEO.">
+  <meta property="og:image" content="https://www.fonttech.cl/assets/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://www.fonttech.cl/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fonttech — Desarrollo de software en Chile">
+  <meta property="og:locale" content="es_CL">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fonttech_cl">
+  <meta name="twitter:title" content="Fonttech — Desarrollo web, apps y software a medida en Chile">
+  <meta name="twitter:description" content="Software a medida para empresas chilenas. Webs, apps móviles, IA, SEO.">
+  <meta name="twitter:image" content="https://www.fonttech.cl/assets/og-image.jpg">
+
+  <link rel="alternate" hreflang="es-CL" href="https://www.fonttech.cl/">
+  <link rel="alternate" hreflang="es" href="https://www.fonttech.cl/">
+  <link rel="alternate" hreflang="x-default" href="https://www.fonttech.cl/">
+
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S96P7V1S84"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
-
     const analyticsIds = ['G-S96P7V1S84', 'AW-17663418153'];
     gtag('js', new Date());
     analyticsIds.forEach(id => gtag('config', id));
-
-    window.addEventListener('load', () => {
-      gtag('event', 'conversion', {
-        send_to: 'AW-17663418153/6j21CJzT6cEbEKm-yeZB',
-        value: 1.0,
-        currency: 'CLP'
-      });
-    });
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
+  <!-- Theme bootstrap: aplica el tema antes del paint para evitar flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('fonttech-theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

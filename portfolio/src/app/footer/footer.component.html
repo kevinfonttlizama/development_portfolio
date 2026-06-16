@@ -1,24 +1,55 @@
-<div class="new-footer">
-  <footer class="footer">
-    <div class="footer-wrapper">
+﻿<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="footer-logo">
-          <svg class="bi" viewBox="0 0 16 16">
-            <use xlink:href="#bootstrap"/>
-          </svg>
+        <a routerLink="/" class="brand">
+          <span class="brand-mark">
+            <img src="assets/FONTTECH_LOGO.jpg" alt="Fonttech" width="28" height="28" loading="lazy" decoding="async">
+          </span>
+          <span class="brand-name">fonttech<span class="brand-dot">.</span>cl</span>
         </a>
-        <p class="footer-text">&copy; 2025 Fonttech Software</p>
+        <p class="footer-tagline">
+          Desarrollo de software a medida para empresas chilenas que quieren crecer en digital.
+        </p>
+        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="footer-whatsapp">
+          <i class="bi bi-whatsapp"></i> +56 9 7962 4710
+        </a>
       </div>
-      <div class="footer-contacts">
-        <a href="mailto:contacto@fonttech.cl" target="_blank" class="contact-link email">
-          <i class="bi bi-envelope-fill"></i>
-          <span>contacto&#64;fonttech.cl</span>
-        </a>
-        <a href="https://wa.me/56979624710" target="_blank" class="contact-link whatsapp">
-          <i class="bi bi-whatsapp"></i>
-          <span>+56 9 7962 4710</span>
-        </a>
+
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a routerLink="/servicios/desarrollo-web">Desarrollo web</a></li>
+          <li><a routerLink="/servicios/desarrollo-movil">Apps móviles</a></li>
+          <li><a routerLink="/servicios/agentes-ia">Agentes de IA</a></li>
+          <li><a routerLink="/servicios/seo-posicionamiento">SEO</a></li>
+          <li><a routerLink="/servicios">Ver todos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Recursos</h5>
+        <ul>
+          <li><a routerLink="/blog">Blog</a></li>
+          <li><a routerLink="/blog/cuanto-cuesta-pagina-web-profesional-chile-2026">¿Cuánto cuesta una web?</a></li>
+          <li><a routerLink="/blog/cuanto-cuesta-app-movil-chile-2026">¿Cuánto cuesta una app?</a></li>
+          <li><a routerLink="/blog/freelance-vs-agencia-desarrollo-software-chile-2026">Freelance vs Agencia</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="mailto:contacto@fonttech.cl">contacto@fonttech.cl</a></li>
+          <li><a href="https://wa.me/56979624710" target="_blank" rel="noopener">WhatsApp directo</a></li>
+          <li><a routerLink="/contacto">Cotizar proyecto</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
-</div>
+
+    <div class="footer-bottom">
+      <span>© {{ year }} Fonttech. Hecho en Chile.</span>
+      <span class="footer-meta">Desarrollo web · Apps móviles · IA · SEO</span>
+    </div>
+  </div>
+</footer>

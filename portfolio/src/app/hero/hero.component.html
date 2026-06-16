@@ -1,134 +1,57 @@
-<main id="inicio">
-  <div class="terminal-hero">
-    <!-- Barra de terminal -->
-    <div class="terminal-header">
-      <div class="terminal-controls">
-        <span class="control"></span>
-        <span class="control"></span>
-        <span class="control"></span>
-      </div>
-      <div class="terminal-title">
-        <span class="shell-prompt">$ fonttech_services --environment=production</span>
-        <span class="terminal-path">~/projects/client/fonttech</span>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title fade-up text-balance">
+        Construimos el software<br>
+        que <em>hace crecer</em> tu negocio.
+      </h1>
+      <p class="lead hero-lead fade-up text-pretty">
+        Páginas web, aplicaciones móviles y agentes de IA a medida.
+        Diseñados para vender, posicionarse en Google y escalar contigo.
+      </p>
+      <div class="hero-cta fade-up">
+        <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+        <a routerLink="/servicios" class="btn btn-ghost">Ver servicios</a>
       </div>
     </div>
 
-    <!-- Background animations optimizadas -->
-    <div class="animated-background">
-      <!-- Reducir partículas a solo las necesarias -->
-      <div class="particles-container">
-        <!-- Reducido a 8 partículas en lugar de 20 -->
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-        <span class="particle"></span>
-      </div>
-      
-      <!-- Elementos de fondo con lazy loading -->
-      <div class="tech-globe" loading="lazy"></div>
-      <div class="light-beams" loading="lazy"></div>
-      <div class="code-lines" loading="lazy"></div>
-      <div class="digital-grid pro" loading="lazy"></div>
+    <div class="hero-visual" aria-hidden="true">
+      <app-particle-field
+        image="assets/FONTTECH_LOGO.jpg"
+        color="theme"
+        [fill]="0.92">
+      </app-particle-field>
     </div>
 
-    <!-- Contenido principal en layout moderno -->
-    <div class="hero-content">
-      <div class="container">
-        <div class="content-layout">
-          <div class="left-content">
-            <!-- Área de terminal mejorada -->
-            <div class="terminal-window pro">
-              <div class="terminal-bar">
-                <div class="terminal-tabs">
-                  <div class="tab active">main.ts</div>
-                  <div class="tab">api.service.ts</div>
-                </div>
-                <div class="terminal-tools">
-                  <span class="tool-icon"></span>
-                  <span class="tool-icon"></span>
-                </div>
-              </div>
-              
-              <div class="terminal-content">
-                <!-- Editor de código con efecto de escritura -->
-                <div class="code-editor">
-                  <div class="line-numbers">
-                    <span>1</span>
-                    <span>2</span>
-                    <span>3</span>
-                    <span>4</span>
-                    <span>5</span>
-                    <span>6</span>
-                    <span>7</span>
-                  </div>
-                  <div class="code-content">
-                    <div class="code-line"><span class="keyword">import</span> {{ '{' }} <span class="class">Solutions</span> {{ '}' }} <span class="keyword">from</span> <span class="string">'&#64;fonttech/core'</span>;</div>
-                    <div class="code-line"></div>
-                    <div class="code-line"><span class="keyword">const</span> <span class="variable"> innovation</span> = <span class="keyword">new</span> <span class="class">Solutions</span>();</div>
-                    <div class="code-line typing"><span class="variable">innovation</span>.<span class="method">initialize</span>({{ '{' }} <span class="typing-cursor">|</span></div>
-                    <div class="code-line hidden"><span class="property">  technology</span>: <span class="string">'cutting-edge'</span>,</div>
-                    <div class="code-line hidden"><span class="property">  expertise</span>: <span class="string">'advanced'</span></div>
-                    <div class="code-line hidden">{{ '}' }});</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="right-content">
-            <!-- Área de información -->
-            <div class="hero-info">
-              <h1 class="hero-title">
-                Desarrollo <span class="text-gradient">Tecnológico</span> de <span class="text-highlight">Alta Gama</span>
-              </h1>
-              
-              <p class="hero-description">
-                Soluciones de software empresarial y Gestión de Proyectos con enfoque en innovación, rendimiento y escalabilidad para empresas que buscan liderar su sector.
-              </p>
-              
-
-              <!-- CTA mejorados -->
-              <div class="cta-buttons">
-                <a href="#servicios" class="pro-button primary">
-                  <span class="btn-text">Explorar Soluciones</span>
-                  <span class="btn-icon"><i class="bi bi-arrow-right"></i></span>
-                </a>
-                <a href="#contacto" class="pro-button secondary">
-                  <span class="btn-icon"><i class="bi bi-chat-left-text"></i></span>
-                  <span class="btn-text">Contactar Ahora</span>
-                </a>
-              </div>
-            </div>
-            
-            <!-- Status bar con métricas -->
-            <div class="status-bar">
-              <div class="status-item">
-                <div class="status-icon active"></div>
-                <span class="status-label">Sistemas Activos</span>
-              </div>
-              <div class="status-item">
-                <div class="status-value">99.9%</div>
-                <span class="status-label">Uptime</span>
-              </div>
-              <div class="status-item">
-                <div class="status-value">24/7</div>
-                <span class="status-label">Soporte</span>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="hero-stats">
+      <div class="stat" *ngFor="let s of stats">
+        <span class="stat-value">{{ s.value }}</span>
+        <span class="stat-label">{{ s.label }}</span>
       </div>
-    </div>
-    
-    <!-- Transición de onda optimizada -->
-    <div class="wave-transition">
-      <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,42.7C1120,32,1280,32,1360,32L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
-      </svg>
     </div>
   </div>
-</main>
+
+  <div class="hero-logos">
+    <div class="container">
+      <p class="logos-caption">Algunas de las empresas con las que hemos trabajado</p>
+    </div>
+    <div class="logos-marquee" aria-label="Clientes y empresas con las que trabajamos">
+      <div class="logos-track" [style.--marquee-repeats]="repeats">
+        <a *ngFor="let l of marqueeLogos; let i = index"
+           class="logo-link"
+           [href]="l.url"
+           target="_blank"
+           rel="noopener"
+           [attr.aria-label]="l.alt"
+           [attr.aria-hidden]="i >= logos.length ? 'true' : null"
+           [attr.tabindex]="i >= logos.length ? -1 : null">
+          <img [src]="l.src"
+               [alt]="l.alt"
+               [attr.data-tone]="l.tone"
+               loading="lazy"
+               decoding="async">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

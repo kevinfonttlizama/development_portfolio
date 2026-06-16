@@ -1,13 +1,71 @@
-<section id="contacto" class="contact-section minimal-contact">
-  <div class="container">
-    <div class="contact-card">
-      <h2 class="contact-title">
-        <i class="bi bi-terminal"></i> Iniciar contacto
-      </h2>
-      <p class="contact-email">contacto&#64;fonttech.cl</p>
-      <button class="contact-button" type="button" onclick="window.location='mailto:contacto@fonttech.cl'">
-        Enviar Mensaje
-      </button>
+<section class="contact section">
+  <div class="container container-narrow">
+    <header class="contact-header">
+      <span class="eyebrow">Hablemos</span>
+      <h1 class="text-balance">Cuéntanos<br>tu proyecto.</h1>
+      <p class="lead">Te respondemos en menos de 24 horas con una propuesta clara: alcance, tiempos y precio. Sin compromiso.</p>
+    </header>
+
+    <div class="contact-grid">
+      <form class="contact-form" (ngSubmit)="enviarWhatsapp()" #f="ngForm">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" [(ngModel)]="form.nombre" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" [(ngModel)]="form.email" required>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo de proyecto</label>
+          <select id="tipo" name="tipo" [(ngModel)]="form.tipo">
+            <option value="web">Página web / plataforma</option>
+            <option value="app">App móvil</option>
+            <option value="ia">Agente de IA</option>
+            <option value="seo">SEO y posicionamiento</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="presupuesto">Presupuesto referencial (CLP)</label>
+          <select id="presupuesto" name="presupuesto" [(ngModel)]="form.presupuesto">
+            <option value="<1M">Menos de $1.000.000</option>
+            <option value="1-5M">$1.000.000 – $5.000.000</option>
+            <option value="5-10M">$5.000.000 – $10.000.000</option>
+            <option value="10-30M">$10.000.000 – $30.000.000</option>
+            <option value=">30M">Más de $30.000.000</option>
+            <option value="no-se">Aún no lo sé</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="mensaje">Cuéntanos sobre tu proyecto</label>
+          <textarea id="mensaje" name="mensaje" rows="6" [(ngModel)]="form.mensaje" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid">
+          <i class="bi bi-whatsapp"></i> Enviar por WhatsApp
+        </button>
+        <p *ngIf="enviado" class="sent-msg">Abrimos WhatsApp con tu mensaje. Si no se abrió, escríbenos directamente al +56 9 7962 4710.</p>
+      </form>
+
+      <aside class="contact-info">
+        <h3>Canales directos</h3>
+        <a href="https://wa.me/56979624710" class="info-link" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp"></i>
+          <div><strong>WhatsApp</strong><span>+56 9 7962 4710</span></div>
+        </a>
+        <a href="mailto:contacto@fonttech.cl" class="info-link">
+          <i class="bi bi-envelope"></i>
+          <div><strong>Email</strong><span>contacto@fonttech.cl</span></div>
+        </a>
+        <div class="info-link static">
+          <i class="bi bi-geo-alt"></i>
+          <div><strong>Ubicación</strong><span>Chile · Trabajamos 100% remoto</span></div>
+        </div>
+        <div class="info-link static">
+          <i class="bi bi-clock"></i>
+          <div><strong>Horario</strong><span>Lun–Vie · 9:00 – 19:00 CLT</span></div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>

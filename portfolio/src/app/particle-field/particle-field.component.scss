@@ -1,0 +1,13 @@
+app-particle-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none; /* no bloquea botones/links del hero */
+}
+
+app-particle-field .pf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

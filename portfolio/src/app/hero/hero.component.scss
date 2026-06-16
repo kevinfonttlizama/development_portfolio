@@ -1,1066 +1,177 @@
-// Variables para el tema profesional
-$primary-color: #0d6efd;
-$secondary-color: #7a29ff;
-$accent-color: #00c8ff;
-$highlight-color: #5ae4ff;
-$dark-text: #e0e0e0;
-$dark-bg: #121212;
-$darker-bg: #080810;
-$terminal-bg: rgba(22, 24, 33, 0.8);
-$terminal-border: #2a2c37;
-$terminal-text: #d4d4d4;
-$terminal-header-bg: #252526;
-$terminal-prompt: #569cd6;
-$terminal-success: #608b4e;
-$terminal-string: #ce9178;
-$terminal-keyword: #c586c0;
-$terminal-class: #4ec9b0;
-$terminal-variable: #9cdcfe;
-$terminal-method: #dcdcaa;
-$terminal-comment: #6a9955;
-$terminal-property: #9cdcfe;
-$terminal-number: #b5cea8;
-$transition-speed: 0.3s;
-$font-family-base: 'Montserrat', sans-serif;
-$font-family-mono: 'JetBrains Mono', 'Consolas', monospace;
-$box-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-$box-shadow-md: 0 5px 15px rgba(0, 0, 0, 0.2);
-$box-shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.4);
-
-// Gradient elegante
-$pro-gradient: linear-gradient(135deg, $primary-color, $secondary-color);
-
-// Importar el módulo math de SASS para usar división correctamente
-@use "sass:math";
-
-// Estilos base para el componente hero
-:host {
-  display: block;
-  font-family: $font-family-base;
-  color: $dark-text;
-}
-
-// Hero Section principal con fondo más premium
-.terminal-hero {
+﻿.hero {
   position: relative;
-  height: 100vh;
-  min-height: 700px;
-  background: radial-gradient(ellipse at top, #141e30, $darker-bg 70%);
+  padding: calc(68px + var(--space-10)) 0 var(--space-8);
   overflow: hidden;
-  z-index: 1;
-  
-  // Eliminar scrollbars pero permitir scroll
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
-
-// Terminal Header - Barra superior del terminal
-.terminal-header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 38px;
-  background: $terminal-header-bg;
-  z-index: 100;
-  display: flex;
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, var(--color-accent-soft), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(125, 211, 252, 0.06), transparent 70%);
+}
+.hero-grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  padding: 0 1rem;
-  border-bottom: 1px solid $terminal-border;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-  
-  .terminal-controls {
-    display: flex;
-    gap: 8px;
-    margin-right: 15px;
-    
-    .control {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.3);
-      
-      &:nth-child(1) {
-        background: linear-gradient(145deg, #ff5f57, #ec3c3a);
-      }
-      
-      &:nth-child(2) {
-        background: linear-gradient(145deg, #ffbd2e, #e0a023);
-      }
-      
-      &:nth-child(3) {
-        background: linear-gradient(145deg, #28c940, #23aa34);
-      }
-      
-      &:hover {
-        transform: scale(1.1);
-        filter: brightness(1.1);
-        transition: all 0.2s ease;
-      }
-    }
-  }
-  
-  .terminal-title {
-    flex-grow: 1;
-    display: flex;
-    justify-content: space-between;
-    font-family: $font-family-mono;
-    font-size: 0.85rem;
-    color: rgba($dark-text, 0.7);
-    
-    .shell-prompt {
-      color: $terminal-method;
-    }
-    
-    .terminal-path {
-      color: $terminal-string;
-      opacity: 0.7;
-    }
-  }
+  column-gap: var(--space-7);
+  row-gap: var(--space-7);
 }
 
-// Animated Background Elements mejorados
-.animated-background {
-  position: absolute;
-  top: 0;
-  left: 0;
+.hero-copy {
+  grid-column: 1; grid-row: 1;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: var(--space-5);
+  text-align: left;
+}
+
+.hero-visual {
+  grid-column: 2; grid-row: 1;
+  position: relative;
+  align-self: center;
+  height: clamp(340px, 46vh, 560px);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  max-width: 16ch;
+  em { font-style: italic; color: var(--color-accent); }
+}
+
+.hero-lead { font-size: var(--text-lg); max-width: 46ch; }
+
+.hero-cta { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: flex-start; margin-top: var(--space-3); }
+
+.hero-stats {
+  grid-column: 1; grid-row: 2;
+  justify-self: start;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  width: 100%; max-width: 560px;
+
+  .stat { display: flex; flex-direction: column; gap: var(--space-1); text-align: center; }
+  .stat-value { font-family: var(--font-serif); font-size: var(--text-3xl); color: var(--color-text); }
+  .stat-label { font-size: var(--text-xs); color: var(--color-text-muted); font-family: var(--font-mono); }
+}
+
+.hero-logos {
+  margin-top: var(--space-9);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.logos-caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-subtle);
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+
+.logos-marquee {
+  position: relative;
   width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-// Esfera tecnológica (nuevo elemento)
-.tech-globe {
-  position: absolute;
-  top: 10%;
-  right: 10%;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at center,
-    rgba($primary-color, 0.02) 0%,
-    rgba($secondary-color, 0.01) 30%,
-    transparent 70%
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 80px,
+    #000 calc(100% - 80px),
+    transparent 100%
   );
-  opacity: 0.7;
-  
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-  }
-  
-  &::before {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 300px;
-    height: 300px;
-    border: 1px solid rgba($accent-color, 0.1);
-    animation: spin 30s linear infinite;
-  }
-  
-  &::after {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 450px;
-    height: 450px;
-    border: 1px solid rgba($primary-color, 0.05);
-    animation: spin 50s linear infinite reverse;
-  }
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 80px,
+    #000 calc(100% - 80px),
+    transparent 100%
+  );
 }
 
-@keyframes spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-// Haces de luz (nuevo efecto)
-.light-beams {
-  position: absolute;
-  top: -30%;
-  right: -20%;
-  width: 100%;
-  height: 120%;
-  transform: rotate(-45deg);
-  opacity: 0.3;
-  overflow: hidden;
-  
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    height: 2px;
-    width: 200%;
-    background: linear-gradient(90deg, transparent, rgba($accent-color, 0.5), transparent);
-    animation: scanBeam 8s linear infinite;
-  }
-  
-  &::before {
-    top: 30%;
-  }
-  
-  &::after {
-    top: 60%;
-    animation-delay: 4s;
-  }
-}
-
-@keyframes scanBeam {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(50%); }
-}
-
-// Líneas de código (nuevo elemento)
-.code-lines {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  
-  &::before {
-    content: '010101010101';
-    position: absolute;
-    top: 10%;
-    left: 5%;
-    font-family: $font-family-mono;
-    font-size: 70px;
-    color: rgba($accent-color, 0.03);
-    letter-spacing: 5px;
-    white-space: nowrap;
-    opacity: 0.5;
-  }
-  
-  &::after {
-    content: '101010101010';
-    position: absolute;
-    bottom: 15%;
-    right: 5%;
-    font-family: $font-family-mono;
-    font-size: 60px;
-    color: rgba($primary-color, 0.03);
-    letter-spacing: 4px;
-    white-space: nowrap;
-    opacity: 0.5;
-  }
-}
-
-// Grid digital mejorado
-.digital-grid {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(rgba($accent-color, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba($accent-color, 0.02) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.4;
-  z-index: 2;
-  
-  &.pro {
-    background-size: 50px 50px;
-    transform: perspective(1000px) rotateX(60deg) translateY(-40%) scale(2);
-    opacity: 0.2;
-    transform-origin: center top;
-    height: 50%;
-  }
-}
-
-// Partículas flotantes optimizadas
-.particles-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 3;
-  
-  .particle {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background-color: transparent;
-    border-radius: 50%;
-    pointer-events: none;
-    will-change: transform, opacity; // Mejora rendimiento informando al navegador
-    
-    // Usamos un bucle para crear partículas con propiedades aleatorias
-    @for $i from 1 through 20 {
-      $size: (random(5) + 1) * 1px;
-      $blur-value: random(6) + 2;
-      $blur: $blur-value * 1px;
-      $color-r: random(2);
-      $top: random(100) + 0%;
-      $left: random(100) + 0%;
-      $duration: (random(50) + 20) * 1s;
-      $delay: random(10) * 1s;
-      // Corregir la división usando calc() para evitar la advertencia
-      $opacity: calc((random(60) + 30) / 100);
-      
-      &:nth-child(#{$i}) {
-        top: $top;
-        left: $left;
-        width: $size;
-        height: $size;
-        opacity: $opacity;
-        
-        @if $color-r == 1 {
-          background-color: $primary-color;
-          box-shadow: 
-            0 0 $blur $primary-color,
-            0 0 ($blur-value * 2) * 1px rgba($primary-color, 0.4);
-        } @else {
-          background-color: $accent-color;
-          box-shadow: 
-            0 0 $blur $accent-color,
-            0 0 ($blur-value * 2) * 1px rgba($accent-color, 0.4);
-        }
-        
-        // Animación optimizada para rendimiento
-        animation: 
-          floatingParticle $duration cubic-bezier(0.25, 0.1, 0.25, 1) infinite,
-          pulseGlow 4s ease-in-out infinite alternate;
-        animation-delay: $delay;
-        
-        // Optimizar aún más en dispositivos no potentes
-        @media (prefers-reduced-motion: reduce) {
-          animation-duration: 60s, 10s; // Reducir la frecuencia de actualización
-        }
-      }
-    }
-  }
-}
-
-@keyframes floatingParticle {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-    transform: translate(30px, -30px) rotate(90deg);
-  }
-  40% {
-    transform: translate(-20px, -50px) rotate(180deg);
-  }
-  60% {
-    opacity: 0.7;
-    transform: translate(-40px, -20px) rotate(270deg);
-  }
-  80% {
-    transform: translate(-15px, 30px) rotate(360deg);
-  }
-  100% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0;
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { 
-    filter: brightness(1);
-  }
-  50% { 
-    filter: brightness(1.5);
-  }
-}
-
-// Contenido principal en nuevo layout
-.hero-content {
-  position: relative;
-  height: 100%;
+.logos-track {
   display: flex;
   align-items: center;
-  z-index: 10;
-  padding-top: 2rem;
-  
-  .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 15px;
-  }
-  
-  .content-layout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
+  gap: var(--space-8);
+  width: max-content;
+  animation: logo-scroll 45s linear infinite;
+  will-change: transform;
 
-// LEFT CONTENT - Terminal Window modernizado
-.left-content {
-  flex: 1 1 500px;
-}
-
-.terminal-window {
-  position: relative;
-  background: $terminal-bg;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba($terminal-border, 0.7);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: $box-shadow-lg, 0 0 0 1px rgba($accent-color, 0.05);
-  animation: slideInLeft 1s ease-out;
-  
-  &.pro {
-    border-top: none;
-    max-width: 600px;
-  }
-  
-  .terminal-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(30, 32, 43, 0.95);
-    padding: 0 0.5rem;
-    border-bottom: 1px solid rgba($terminal-border, 0.8);
-    height: 34px;
-    
-    .terminal-tabs {
-      display: flex;
-      height: 100%;
-      
-      .tab {
-        padding: 0 1rem;
-        display: flex;
-        align-items: center;
-        font-family: $font-family-mono;
-        font-size: 0.75rem;
-        color: rgba($dark-text, 0.5);
-        border-right: 1px solid $terminal-border;
-        height: 100%;
-        transition: all 0.3s ease;
-        
-        &.active {
-          color: $dark-text;
-          background: rgba(24, 26, 34, 0.8);
-          position: relative;
-          
-          &::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: $accent-color;
-          }
-        }
-      }
-    }
-    
-    .terminal-tools {
-      display: flex;
-      gap: 0.8rem;
-      
-      .tool-icon {
-        display: block;
-        width: 14px;
-        height: 14px;
-        border-radius: 2px;
-        background: rgba($dark-text, 0.1);
-      }
-    }
-  }
-  
-  .terminal-content {
-    padding: 1rem;
-    min-height: 300px;
-  }
-}
-
-// Editor de código con efecto de escritura
-.code-editor {
-  display: flex;
-  font-family: $font-family-mono;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  
-  .line-numbers {
-    display: flex;
-    flex-direction: column;
-    text-align: right;
-    padding-right: 0.8rem;
-    margin-right: 0.8rem;
-    color: rgba($dark-text, 0.3);
-    font-size: 0.85rem;
-    user-select: none;
-    border-right: 1px solid rgba($terminal-border, 0.5);
-  }
-  
-  .code-content {
-    flex: 1;
-    
-    .code-line {
-      margin-bottom: 0.2rem;
-      white-space: pre;
-      
-      &.hidden {
-        opacity: 0;
-        height: 0;
-        margin: 0;
-        animation: revealCode 0.5s forwards;
-        animation-fill-mode: forwards;
-        
-        &:nth-child(5) {
-          animation-delay: 3s;
-        }
-        &:nth-child(6) {
-          animation-delay: 4s;
-        }
-        &:nth-child(7) {
-          animation-delay: 5s;
-        }
-      }
-      
-      &.typing {
-        position: relative;
-        
-        .typing-cursor {
-          display: inline-block;
-          width: 2px;
-          height: 17px;
-          background-color: $accent-color;
-          animation: codeBlink 1s step-end infinite;
-          vertical-align: middle;
-          margin-left: 1px;
-          color: transparent;
-        }
-      }
-      
-      // Sintaxis coloreada
-      .keyword {
-        color: $terminal-keyword;
-      }
-      
-      .string {
-        color: $terminal-string;
-      }
-      
-      .class {
-        color: $terminal-class;
-      }
-      
-      .variable {
-        color: $terminal-variable;
-      }
-      
-      .method {
-        color: $terminal-method;
-      }
-      
-      .property {
-        color: $terminal-property;
-      }
-    }
-  }
-}
-
-@keyframes revealCode {
-  0% {
-    opacity: 0;
-    height: 0;
-    margin: 0;
-  }
-  100% {
-    opacity: 1;
-    height: auto;
-    margin-bottom: 0.2rem;
-  }
-}
-
-@keyframes codeBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-// RIGHT CONTENT - Información principal
-.right-content {
-  flex: 1 1 500px;
-}
-
-// Hero info block
-.hero-info {
-  animation: slideInRight 1s ease-out;
-  
-  .hero-title {
-    font-family: $font-family-base;
-    font-size: 2.8rem;
-    font-weight: 700;
-    color: $dark-text;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-    
-    .text-gradient {
-      background: $pro-gradient;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      color: transparent; // Usa esta propiedad estándar en lugar de text-fill-color
-    }
-    
-    .text-highlight {
-      color: $highlight-color;
-      position: relative;
-      
-      &::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 5px;
-        width: 100%;
-        height: 8px;
-        background: rgba($highlight-color, 0.2);
-        z-index: -1;
-        transform: skewX(-15deg);
-      }
-    }
-  }
-  
-  .hero-description {
-    font-size: 1.1rem;
-    color: rgba($dark-text, 0.85);
-    margin-bottom: 2.5rem;
-    max-width: 600px;
-    line-height: 1.6;
-    position: relative;
-    
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -20px;
-      width: 60px;
-      height: 3px;
-      background: $accent-color;
-    }
-  }
-}
-
-// Tech badges
-.tech-badges {
-  display: flex;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
-  
-  .badge {
-    padding: 0.4rem 1rem;
-    background: rgba($terminal-bg, 0.6);
-    border: 1px solid rgba($terminal-border, 0.5);
-    border-radius: 20px;
-    font-family: $font-family-mono;
-    font-size: 0.85rem;
-    color: $accent-color;
-    transition: all 0.3s ease;
-    
-    &:hover {
-      transform: translateY(-3px);
-      background: rgba($terminal-bg, 0.8);
-      box-shadow: 0 5px 15px rgba($accent-color, 0.2);
-    }
-  }
-}
-
-// Botones CTA modernos
-.cta-buttons {
-  display: flex;
-  gap: 1.2rem;
-  flex-wrap: wrap;
-  
-  .pro-button {
+  .logo-link {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    padding: 0.85rem 1.8rem;
-    border-radius: 6px;
-    font-family: $font-family-base;
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    position: relative;
-    overflow: hidden;
-    box-shadow: $box-shadow-md;
-    
-    .btn-icon {
-      margin-left: 8px;
-      transition: transform 0.3s ease;
-      
-      i {
-        font-size: 1.1rem;
-      }
-    }
-    
-    &::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0) 30%,
-        rgba(255, 255, 255, 0.1),
-        rgba(255, 255, 255, 0) 70%
-      );
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    &.primary {
-      background: $pro-gradient;
-      color: white;
-      
-      &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba($primary-color, 0.4);
-        
-        .btn-icon {
-          transform: translateX(4px);
-        }
-        
-        &::after {
-          opacity: 1;
-          animation: shimmer 1.5s infinite;
-        }
-      }
-      
-      &:active {
-        transform: translateY(0);
-        box-shadow: $box-shadow-sm;
-      }
-    }
-    
-    &.secondary {
-      background: transparent;
-      border: 1px solid rgba($accent-color, 0.5);
-      color: $accent-color;
-      
-      .btn-icon {
-        margin-right: 8px;
-        margin-left: 0;
-      }
-      
-      &:hover {
-        background: rgba($accent-color, 0.1);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba($accent-color, 0.2);
-        
-        .btn-icon {
-          transform: translateY(-2px);
-        }
-      }
-      
-      &:active {
-        transform: translateY(0);
-        box-shadow: $box-shadow-sm;
-      }
-    }
   }
+
+  img {
+    flex: 0 0 auto;
+    max-height: 42px;
+    max-width: 150px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.75;
+    transition: opacity var(--duration) var(--ease), filter var(--duration) var(--ease), transform var(--duration) var(--ease);
+  }
+  .logo-link:hover img { opacity: 1; transform: scale(1.06); }
+
+  /* Logos oscuros sobre transparente: se invierten en modo oscuro */
+  img[data-tone='dark'] { filter: none; }
+  /* Logos claros/blancos sobre transparente: se invierten en modo claro */
+  img[data-tone='light'] { filter: none; }
+  img[data-tone='color'] { filter: none; }
 }
 
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%) rotate(45deg);
-  }
-  100% {
-    transform: translateX(100%) rotate(45deg);
-  }
+/* Tema oscuro (por defecto) — invertir logos oscuros para que se vean */
+:root:not([data-theme='light']) .logos-track img[data-tone='dark'] {
+  filter: invert(1) brightness(1.1) contrast(1.05);
 }
 
-// Status bar con métricas
-.status-bar {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba($terminal-border, 0.5);
-  animation: fadeIn 1s ease-out 1s forwards;
-  opacity: 0;
-  animation-fill-mode: forwards;
-  
-  .status-item {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    
-    .status-icon {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: $terminal-success;
-      margin-bottom: 0.5rem;
-      position: relative;
-      
-      &.active::after {
-        content: '';
-        position: absolute;
-        top: -4px;
-        left: -4px;
-        right: -4px;
-        bottom: -4px;
-        border-radius: 50%;
-        border: 1px solid rgba($terminal-success, 0.5);
-        animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-      }
-    }
-    
-    .status-value {
-      font-family: $font-family-mono;
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: $accent-color;
-      margin-bottom: 0.3rem;
-    }
-    
-    .status-label {
-      font-size: 0.75rem;
-      color: rgba($dark-text, 0.6);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-  }
+/* Tema claro — invertir logos claros/blancos */
+:root[data-theme='light'] .logos-track img[data-tone='light'] {
+  filter: invert(1) brightness(0.9) contrast(1.05);
 }
 
-@keyframes ping {
-  75%, 100% {
-    transform: scale(2);
-    opacity: 0;
-  }
+.logos-marquee:hover .logos-track { animation-play-state: paused; }
+
+/* Desplaza exactamente UNA copia (1/N de la pista) → bucle continuo. */
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100% / var(--marquee-repeats, 2))); }
 }
 
-// Transición de onda mejorada 
-.wave-transition {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 120px;
-  overflow: hidden;
-  z-index: 30;
-  
-  svg {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    
-    path {
-      fill: $dark-bg;
-      transform-origin: bottom;
-      animation: waveMotion 12s ease-in-out infinite alternate;
-    }
-  }
+@media (prefers-reduced-motion: reduce) {
+  .logos-track { animation: none; }
 }
 
-@keyframes waveMotion {
-  0% {
-    d: path("M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,42.7C1120,32,1280,32,1360,32L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z");
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-5);
+    text-align: center;
   }
-  50% {
-    d: path("M0,32L80,48C160,64,320,96,480,96C640,96,800,64,960,48C1120,32,1280,32,1360,32L1440,32L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z");
+  /* en una sola columna apilamos: logo arriba, texto, stats */
+  .hero-copy, .hero-visual, .hero-stats {
+    grid-column: 1; grid-row: auto;
   }
-  100% {
-    d: path("M0,96L80,85.3C160,75,320,53,480,53.3C640,53,800,75,960,80C1120,85,1280,75,1360,69.3L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z");
-  }
+  .hero-copy { order: 1; align-items: center; text-align: center; }
+  .hero-stats { order: 2; justify-self: center; margin-top: var(--space-2); }
+  .hero-visual { order: 0; height: clamp(240px, 38vh, 360px); width: 100%; }
+  .hero-title { max-width: 18ch; }
+  .hero-lead { margin-inline: auto; }
+  .hero-cta { justify-content: center; }
 }
 
-// Animaciones mejoradas
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideInLeft {
-  from { 
-    opacity: 0;
-    transform: translateX(-50px);
+@media (max-width: 640px) {
+  .hero-stats { gap: var(--space-4); }
+  .hero-visual { height: clamp(200px, 32vh, 300px); }
+  .logos-track {
+    gap: var(--space-6);
+    animation-duration: 30s;
   }
-  to { 
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from { 
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to { 
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-// Media queries para responsive design
-@media (max-width: 1100px) {
-  .content-layout {
-    flex-direction: column-reverse;
-    justify-content: center;
-  }
-  
-  .left-content, .right-content {
-    flex: 1 1 100%;
-    width: 100%;
-  }
-  
-  .terminal-window.pro {
-    max-width: 100%;
-  }
-  
-  .tech-globe {
-    opacity: 0.4;
-  }
-  
-  .hero-title {
-    font-size: 2.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-content {
-    padding-top: 60px;
-  }
-  
-  .terminal-window {
-    min-height: 270px;
-  }
-  
-  .code-editor {
-    font-size: 0.8rem;
-  }
-  
-  .hero-title {
-    font-size: 2.2rem;
-  }
-  
-  .hero-info .hero-description {
-    font-size: 1rem;
-  }
-  
-  .cta-buttons {
-    flex-direction: column;
-    width: 100%;
-    
-    .pro-button {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-  
-  .tech-badges {
-    justify-content: center;
-  }
-
-  // Optimizaciones generales para móvil
-  .terminal-hero {
-    min-height: 600px;
-    height: auto;
-    padding-bottom: 80px;
-  }
-  
-  // Reducir partículas en móvil para mejor rendimiento
-  .particles-container .particle:nth-child(n+5) {
-    display: none !important;
-  }
-  
-  // Ajustar elementos de fondo
-  .tech-globe, .light-beams {
-    opacity: 0.15; // Casi invisibles en móvil
-    transform: scale(0.6);
-  }
-  
-  // Optimizar terminal
-  .terminal-header {
-    .terminal-title {
-      .terminal-path {
-        display: none; // Ocultar ruta en móvil
-      }
-      
-      .shell-prompt {
-        font-size: 0.7rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 240px;
-      }
-    }
-  }
-
-  // Ajustar tamaño de terminal
-  .terminal-content {
-    min-height: 230px;
-  }
-  
-  // Mejorar visibilidad de botones
-  .cta-buttons .pro-button {
-    margin-bottom: 1rem;
-    padding: 0.75rem 1.5rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .terminal-window {
-    min-height: 220px;
-  }
-  
-  .code-editor {
-    font-size: 0.75rem;
-    
-    .line-numbers {
-      display: none;
-    }
-  }
-  
-  .terminal-header .terminal-title {
-    font-size: 0.7rem;
-  }
-  
-  .hero-title {
-    font-size: 1.8rem;
-  }
-  
-  .hero-info .hero-description {
-    font-size: 0.9rem;
-  }
-  
-  .status-bar {
-    flex-wrap: wrap;
-    row-gap: 1rem;
-    justify-content: space-between;
-  }
-}
-
-@media (max-width: 380px) {
-  .hero-title {
-    font-size: 1.5rem;
-  }
-  
-  .terminal-window .code-editor {
-    font-size: 0.7rem;
-  }
-  
-  // Simplificar badges
-  .tech-badges .badge {
-    padding: 0.3rem 0.7rem;
-    font-size: 0.75rem;
-  }
-  
-  // Mantener ola más estática
-  .wave-transition svg {
-    animation: none;
-  }
+  .logos-track img { max-height: 32px; max-width: 110px; }
 }

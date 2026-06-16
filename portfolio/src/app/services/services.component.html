@@ -1,54 +1,20 @@
-<section id="servicios" class="services-section-v2">
+<section class="services" id="servicios">
   <div class="container">
-    <!-- Header -->
-    <div class="services-header">
-      <h2 class="section-title">Nuestros Servicios</h2>
-      <p class="section-subtitle">
-        Soluciones tecnológicas integrales para impulsar tu negocio
-      </p>
-    </div>
+    <header class="section-header">
+      <span class="eyebrow">Qué hacemos</span>
+      <h2 class="text-balance">Software que resuelve<br>problemas reales.</h2>
+      <p class="lead">Diez disciplinas, un mismo estándar: entregar productos rápidos, mantenibles y que generan retorno medible.</p>
+    </header>
 
-    <!-- Grid de Servicios -->
     <div class="services-grid">
-      <div 
-        *ngFor="let service of services; let i = index" 
-        class="service-card"
-        [attr.data-index]="i">
-        
-        <!-- Icono -->
-        <div class="service-icon" [style.background]="service.color + '15'">
-          <i [class]="'bi ' + service.icon" [style.color]="service.color"></i>
-        </div>
-
-        <!-- Contenido -->
-        <div class="service-content">
-          <h3 class="service-title">{{ service.title }}</h3>
-          <p class="service-subtitle">{{ service.subtitle }}</p>
-          <p class="service-description">{{ service.description }}</p>
-
-          <!-- Características -->
-          <ul class="service-features">
-            <li *ngFor="let feature of service.features">
-              <i class="bi bi-check-circle-fill" [style.color]="service.color"></i>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Indicador de número -->
-        <div class="service-number" [style.color]="service.color">
-          0{{ i + 1 }}
-        </div>
-      </div>
-    </div>
-
-    <!-- Call to Action -->
-    <div class="services-cta">
-      <h3>¿Listo para comenzar tu proyecto?</h3>
-      <p>Contáctanos y conversemos sobre cómo podemos ayudarte a alcanzar tus objetivos</p>
-      <a href="#contacto" class="cta-button">
-        <span>Solicitar Cotización</span>
-        <i class="bi bi-arrow-right"></i>
+      <a *ngFor="let s of services"
+         [routerLink]="['/servicios', s.slug]"
+         class="service-card"
+         [style.--card-accent]="s.color">
+        <div class="service-icon"><i class="bi" [ngClass]="s.icon"></i></div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.subtitle }}</p>
+        <span class="service-link">Ver detalle →</span>
       </a>
     </div>
   </div>

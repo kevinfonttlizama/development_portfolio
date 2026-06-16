@@ -1,0 +1,10 @@
+﻿.nf {
+  min-height: 80vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(68px + var(--space-8)) 0 var(--space-9);
+  text-align: center;
+  .container { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+  h1 { font-size: clamp(3rem, 8vw, 6rem); em { font-style: italic; color: var(--color-accent); } }
+  .lead { text-align: center; }
+  .nf-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; margin-top: var(--space-3); }
+}

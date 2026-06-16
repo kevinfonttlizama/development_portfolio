@@ -1,0 +1,38 @@
+<main class="blog-page">
+  <header class="blog-hero">
+    <div class="container">
+      <span class="eyebrow">Blog</span>
+      <h1 class="text-balance">Guías para crecer<br><em>en digital.</em></h1>
+      <p class="lead">Artículos escritos por nuestro equipo. Sin relleno, sin clickbait — solo lo que aprendimos construyendo proyectos reales.</p>
+    </div>
+  </header>
+
+  <article *ngIf="featured" class="featured-post">
+    <div class="container">
+      <a [routerLink]="['/blog', featured.slug]" class="featured-link">
+        <span class="post-category" [style.color]="featured.categoryColor">{{ featured.category }}</span>
+        <h2 class="text-balance">{{ featured.title }}</h2>
+        <p class="featured-excerpt">{{ featured.excerpt }}</p>
+        <div class="post-meta">
+          <span>{{ featured.author }}</span><span>·</span>
+          <span>{{ featured.date }}</span><span>·</span>
+          <span>{{ featured.readTime }}</span>
+        </div>
+      </a>
+    </div>
+  </article>
+
+  <section class="container blog-list">
+    <h3 class="list-title">Todos los artículos</h3>
+    <div class="post-grid">
+      <a *ngFor="let p of nonFeatured" [routerLink]="['/blog', p.slug]" class="post-card">
+        <span class="post-category" [style.color]="p.categoryColor">{{ p.category }}</span>
+        <h3>{{ p.title }}</h3>
+        <p class="post-excerpt">{{ p.excerpt }}</p>
+        <div class="post-meta">
+          <span>{{ p.date }}</span><span>·</span><span>{{ p.readTime }}</span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>

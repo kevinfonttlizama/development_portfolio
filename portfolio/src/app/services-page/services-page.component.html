@@ -1,0 +1,21 @@
+<main class="services-page">
+  <header class="services-hero">
+    <div class="container">
+      <span class="eyebrow">Servicios</span>
+      <h1 class="text-balance">Diez disciplinas.<br>Un mismo <em>estándar</em>.</h1>
+      <p class="lead">Cada servicio nace para resolver un problema concreto. Elige el que más se parece a lo tuyo y te contamos cómo lo abordamos.</p>
+    </div>
+  </header>
+
+  <section class="container section">
+    <div class="services-grid">
+      <a *ngFor="let s of services" [routerLink]="['/servicios', s.slug]"
+         class="service-card" [style.--card-accent]="s.color">
+        <div class="service-icon"><i class="bi" [ngClass]="s.icon"></i></div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.subtitle }}</p>
+        <span class="service-link">Ver detalle →</span>
+      </a>
+    </div>
+  </section>
+</main>

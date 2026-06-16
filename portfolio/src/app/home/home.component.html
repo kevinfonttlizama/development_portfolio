@@ -1,25 +1,98 @@
 <main>
+  <app-hero></app-hero>
 
-<app-hero></app-hero>
+  <app-services [limit]="6"></app-services>
 
-<app-services></app-services>
+  <!-- Proceso -->
+  <section class="process section">
+    <div class="container">
+      <header class="section-header">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="text-balance">Un proceso simple,<br>resultados medibles.</h2>
+      </header>
+      <div class="process-grid">
+        <article class="process-step">
+          <span class="step-num">01</span>
+          <h3>Descubrimiento</h3>
+          <p>Reunión inicial sin costo para entender tu negocio, objetivos y restricciones reales.</p>
+        </article>
+        <article class="process-step">
+          <span class="step-num">02</span>
+          <h3>Propuesta</h3>
+          <p>Documento claro con alcance, tiempos, precio y entregables. Sin sorpresas.</p>
+        </article>
+        <article class="process-step">
+          <span class="step-num">03</span>
+          <h3>Construcción</h3>
+          <p>Avances semanales por sprints. Ves el producto crecer y nos ajustamos contigo.</p>
+        </article>
+        <article class="process-step">
+          <span class="step-num">04</span>
+          <h3>Lanzamiento</h3>
+          <p>Despliegue, capacitación y soporte continuo. Te acompañamos también después.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-<app-contact></app-contact>
+  <!-- Blog -->
+  <section class="home-blog section">
+    <div class="container">
+      <header class="section-header">
+        <span class="eyebrow">Aprende con nosotros</span>
+        <h2 class="text-balance">Guías escritas por quienes<br>construyen los proyectos.</h2>
+        <a routerLink="/blog" class="btn btn-link">Ver todos los artículos</a>
+      </header>
 
+      <div class="post-grid">
+        <a *ngFor="let p of latestPosts" [routerLink]="['/blog', p.slug]" class="post-card">
+          <span class="post-category" [style.color]="p.categoryColor">{{ p.category }}</span>
+          <h3>{{ p.title }}</h3>
+          <p class="post-excerpt">{{ p.excerpt }}</p>
+          <div class="post-meta">
+            <span>{{ p.date }}</span><span>·</span><span>{{ p.readTime }}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
+  <!-- FAQ -->
+  <section class="faq section">
+    <div class="container container-narrow">
+      <header class="section-header">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 class="text-balance">Resolvemos las dudas<br>antes de empezar.</h2>
+      </header>
+      <div class="faq-list">
+        <details *ngFor="let f of faqs; let i = index" class="faq-item" [open]="openFaq === i">
+          <summary (click)="$event.preventDefault(); toggleFaq(i)">
+            <span>{{ f.q }}</span>
+            <i class="bi" [class.bi-plus]="openFaq !== i" [class.bi-dash]="openFaq === i"></i>
+          </summary>
+          <p>{{ f.a }}</p>
+        </details>
+      </div>
+    </div>
+  </section>
 
+  <!-- CTA final -->
+  <section class="final-cta section">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="text-balance">¿Hablamos de tu próximo proyecto?</h2>
+        <p class="lead">Cuéntanos qué quieres construir. Te respondemos en menos de 24 horas con una propuesta clara.</p>
+        <div class="cta-actions">
+          <a routerLink="/contacto" class="btn btn-primary">Cotizar proyecto</a>
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost">
+            <i class="bi bi-whatsapp"></i> WhatsApp directo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Botones Flotantes de Redes Sociales -->
-  <div class="floating-buttons">
-    <a href="https://wa.me/56979624710" target="_blank" class="floating-btn whatsapp">
-      <i class="bi bi-whatsapp"></i><span>WhatsApp</span>
-    </a>
-
-    <!-- <a href="https://www.instagram.com" target="_blank" class="floating-btn instagram">
-      <i class="bi bi-instagram"></i><span>{{ 'floating_buttons.instagram' | translate }}</span>
-    </a> -->
-    <!-- <a href="https://github.com/kevinfonttlizama" target="_blank" class="floating-btn github">
-      <i class="bi bi-github"></i><span>{{ 'floating_buttons.github' | translate }}</span>
-    </a> -->
-  </div>
+  <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="float-whatsapp" aria-label="WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
 </main>

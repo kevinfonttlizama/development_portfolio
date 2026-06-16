@@ -43,6 +43,15 @@
               <span class="active-indicator"></span>
             </a>
           </li>
+          <li class="nav-item">
+            <a routerLink="/blog" class="nav-link"
+               [class.active]="activeSection === 'blog'"
+               (click)="onNavLinkClick('blog')">
+              <i class="bi bi-journal-richtext nav-icon"></i>
+              <span class="nav-label">Blog</span>
+              <span class="active-indicator"></span>
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
@@ -58,8 +67,8 @@
           <span class="info-value">Angular</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Estado</span>
-          <span class="info-value text-success">Stable</span>
+          <span class="info-label">Versión</span>
+          <span class="info-value text-success">2026</span>
         </div>
       </div>
     </div>

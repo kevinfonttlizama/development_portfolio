@@ -1,0 +1,9 @@
+# Caché y dependencias - NO subir a Vercel (límite 100 MB por archivo)
+.angular/
+.angular/cache/
+node_modules/
+dist/
+.git/
+.vscode/
+.env
+*.env

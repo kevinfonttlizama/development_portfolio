@@ -1,4 +1,5 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-sidebar',
@@ -8,14 +9,18 @@ import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 export class SidebarComponent implements OnInit, OnDestroy {
   isCollapsed = false;
   isMobileOpen = false;
-  activeSection: 'inicio' | 'servicios' | 'contacto' = 'inicio';
+  activeSection: 'inicio' | 'servicios' | 'contacto' | 'blog' = 'inicio';
 
   private observer?: IntersectionObserver;
   private toggleHandler = () => this.toggleMobileSidebar();
 
-  constructor(private renderer: Renderer2) {}
+  constructor(
+    private renderer: Renderer2,
+    @Inject(PLATFORM_ID) private platformId: object
+  ) {}
 
   ngOnInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     const savedCollapse = localStorage.getItem('sidebarCollapsed');
     if (savedCollapse) {
       this.isCollapsed = savedCollapse === 'true';
@@ -25,6 +30,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     window.removeEventListener('toggle-sidebar', this.toggleHandler);
     if (this.isMobileOpen) {
       this.renderer.removeClass(document.body, 'mobile-menu-open');
@@ -41,7 +47,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
     }
   }
 
-  onNavLinkClick(section: 'inicio' | 'servicios' | 'contacto'): void {
+  onNavLinkClick(section: 'inicio' | 'servicios' | 'contacto' | 'blog'): void {
     this.activeSection = section;
 
     if (this.isMobileOpen) {

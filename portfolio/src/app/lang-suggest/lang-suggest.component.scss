@@ -65,6 +65,24 @@
   to { opacity: 1; transform: none; }
 }
 
+@keyframes ls-in-top {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* En teléfonos el aviso va arriba, justo bajo el header fijo (68px): abajo tapaba
+   los botones del hero (WhatsApp), que en pantallas chicas quedan al pie de la vista. */
+@media (max-width: 640px) {
+  .lang-suggest {
+    top: calc(68px + 8px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    animation-name: ls-in-top;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lang-suggest { animation: none; }
 }

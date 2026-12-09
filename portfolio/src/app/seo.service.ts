@@ -32,7 +32,7 @@ const SITE = {
   logo: `${SITE_URL}/assets/FONTTECH_LOGO.jpg`,
   twitter: '@fonttech_cl',
   phone: '+56-9-7962-4710',
-  email: 'contacto@fonttech.dev'
+  email: 'contacto@fonttech.cl'
 };
 
 @Injectable({ providedIn: 'root' })

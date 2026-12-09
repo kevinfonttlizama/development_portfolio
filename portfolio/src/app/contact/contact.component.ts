@@ -73,7 +73,7 @@ export class ContactComponent implements OnInit {
     const subject = encodeURIComponent(`${this.translate.instant('contact.mailSubject')}: ${this.tipoTraducido()}`);
     const body = encodeURIComponent(this.mensajeCompleto());
     this.analytics.lead('email_form', { project_type: this.form.tipo, lang: this.language.current });
-    window.location.href = `mailto:contacto@fonttech.dev?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:contacto@fonttech.cl?subject=${subject}&body=${body}`;
     this.enviado = true;
   }
 }

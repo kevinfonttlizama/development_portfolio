@@ -10,8 +10,9 @@
     "dev:ssr": "ng run portfolio:serve-ssr",
     "serve:ssr": "node dist/portfolio/server/main.js",
     "build:ssr": "ng build && ng run portfolio:server",
-    "prerender": "ng run portfolio:prerender",
-    "prerender:win": "powershell -NoProfile -Command \"chcp 65001 | Out-Null; $env:LANG='en_US.UTF-8'; npm run prerender\""
+    "prerender": "ng run portfolio:prerender && node scripts/sitemap.mjs && node scripts/not-found-page.mjs",
+    "prerender:win": "powershell -NoProfile -Command \"chcp 65001 | Out-Null; $env:LANG='en_US.UTF-8'; npm run prerender\"",
+    "sitemap": "node scripts/sitemap.mjs"
   },
   "private": true,
   "dependencies": {

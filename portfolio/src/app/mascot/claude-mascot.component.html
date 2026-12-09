@@ -1,0 +1,10 @@
+<div class="cm-stage" *ngIf="enabled" aria-hidden="true">
+  <div class="cm-actor" #actor>
+    <button type="button" class="cm-hit" tabindex="-1"
+            (click)="onClick($event)"
+            (pointerenter)="onHover(true)"
+            (pointerleave)="onHover(false)">
+      <canvas #cv></canvas>
+    </button>
+  </div>
+</div>

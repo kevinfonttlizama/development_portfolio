@@ -1,0 +1,48 @@
+:host { display: contents; }
+
+.cm-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.cm-actor {
+  position: absolute;
+  left: 0;
+  bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  width: 92px;
+  height: 110px;
+  transform: translate3d(-240px, 0, 0);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  will-change: transform;
+
+  &.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
+}
+
+.cm-hit {
+  pointer-events: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  canvas { width: 100%; height: 100%; display: block; }
+}
+
+.cm-actor:not(.on) .cm-hit { pointer-events: none; }

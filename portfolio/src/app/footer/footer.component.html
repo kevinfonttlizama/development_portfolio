@@ -1,55 +1,76 @@
-﻿<footer class="site-footer">
+<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a routerLink="/" class="brand">
+        <a [routerLink]="'/' | loc" class="brand" aria-label="FontTech">
           <span class="brand-mark">
-            <img src="assets/FONTTECH_LOGO.jpg" alt="Fonttech" width="28" height="28" loading="lazy" decoding="async">
+            <img src="assets/FONTTECH_LOGO.jpg" alt="" width="28" height="28" loading="lazy" decoding="async">
           </span>
-          <span class="brand-name">fonttech<span class="brand-dot">.</span>cl</span>
+          <span class="brand-name">fonttech<span class="brand-dot">.</span>dev</span>
         </a>
-        <p class="footer-tagline">
-          Desarrollo de software a medida para empresas chilenas que quieren crecer en digital.
-        </p>
-        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="footer-whatsapp">
-          <i class="bi bi-whatsapp"></i> +56 9 7962 4710
-        </a>
+        <p class="footer-tagline">{{ 'footer.tagline' | translate }}</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="footer-pill">
+            <i class="bi bi-whatsapp"></i> +56 9 7962 4710
+          </a>
+          <a href="mailto:contacto@fonttech.dev" class="footer-pill">
+            <i class="bi bi-envelope"></i> contacto&#64;fonttech.dev
+          </a>
+        </div>
       </div>
 
       <div class="footer-col">
-        <h5>Servicios</h5>
+        <h5>{{ 'footer.servicesHeading' | translate }}</h5>
         <ul>
-          <li><a routerLink="/servicios/desarrollo-web">Desarrollo web</a></li>
-          <li><a routerLink="/servicios/desarrollo-movil">Apps móviles</a></li>
-          <li><a routerLink="/servicios/agentes-ia">Agentes de IA</a></li>
-          <li><a routerLink="/servicios/seo-posicionamiento">SEO</a></li>
-          <li><a routerLink="/servicios">Ver todos</a></li>
+          <li><a [routerLink]="'/servicios/desarrollo-web' | loc">{{ 'footer.fWeb' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios/agentes-ia' | loc">{{ 'footer.fIa' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios/desarrollo-3d' | loc">{{ 'footer.f3d' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios/consultoria-tecnologica' | loc">{{ 'footer.fConsult' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios/desarrollo-movil' | loc">{{ 'footer.fApps' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios/seo-posicionamiento' | loc">{{ 'footer.fSeo' | translate }}</a></li>
+          <li><a [routerLink]="'/servicios' | loc" class="more">{{ 'footer.fAll' | translate }}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Recursos</h5>
+        <h5>{{ 'footer.projectsHeading' | translate }}</h5>
         <ul>
-          <li><a routerLink="/blog">Blog</a></li>
-          <li><a routerLink="/blog/cuanto-cuesta-pagina-web-profesional-chile-2026">¿Cuánto cuesta una web?</a></li>
-          <li><a routerLink="/blog/cuanto-cuesta-app-movil-chile-2026">¿Cuánto cuesta una app?</a></li>
-          <li><a routerLink="/blog/freelance-vs-agencia-desarrollo-software-chile-2026">Freelance vs Agencia</a></li>
+          <li><a [routerLink]="'/proyectos/catblack' | loc">Cat Black</a></li>
+          <li><a [routerLink]="'/proyectos/codestore' | loc">CodeStore</a></li>
+          <li><a [routerLink]="'/proyectos/patagonia-integral-fix' | loc">Patagonia Integral Fix</a></li>
+          <li><a [routerLink]="'/proyectos' | loc" class="more">{{ 'footer.pAll' | translate }}</a></li>
+        </ul>
+        <h5 class="spaced">{{ 'footer.resourcesHeading' | translate }}</h5>
+        <ul>
+          <li><a [routerLink]="'/blog/simuladores-3d-capacitacion-tecnica' | loc">{{ 'footer.r3d' | translate }}</a></li>
+          <li><a [routerLink]="'/blog/como-evitar-estafas-con-desarrolladores' | loc">{{ 'footer.rScams' | translate }}</a></li>
+          <li><a [routerLink]="'/blog' | loc" class="more">{{ 'nav.blog' | translate }}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Contacto</h5>
+        <h5>{{ 'footer.contactHeading' | translate }}</h5>
         <ul>
-          <li><a href="mailto:contacto@fonttech.cl">contacto@fonttech.cl</a></li>
-          <li><a href="https://wa.me/56979624710" target="_blank" rel="noopener">WhatsApp directo</a></li>
-          <li><a routerLink="/contacto">Cotizar proyecto</a></li>
+          <li><a [routerLink]="'/contacto' | loc">{{ 'footer.cQuote' | translate }}</a></li>
+          <li><a href="https://wa.me/56979624710" target="_blank" rel="noopener">{{ 'footer.cWhatsapp' | translate }}</a></li>
+          <li><a href="https://www.instagram.com/fonttech.cl" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/company/fonttech" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>© {{ year }} Fonttech. Hecho en Chile.</span>
-      <span class="footer-meta">Desarrollo web · Apps móviles · IA · SEO</span>
+      <span>© {{ year }} FontTech · {{ 'footer.madeIn' | translate }}</span>
+      <span class="footer-claude">
+        <svg class="claude-px" viewBox="0 0 10 8" width="20" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#e3773f" d="M1 0h8v6H1zM0 2h1v2H0zM9 2h1v2H9zM1 6h1v2H1zM3 6h1v2H3zM6 6h1v2H6zM8 6h1v2H8z"/><path fill="#1a100c" d="M2 2h1v1H2zM7 2h1v1H7z"/></svg>
+        {{ 'footer.claudeCredit' | translate }}
+        <button type="button" class="show-claude" *ngIf="mascot.enabled$ | async; else claudeOff" (click)="hideClaude()">
+          · {{ 'footer.hideClaude' | translate }}
+        </button>
+        <ng-template #claudeOff>
+          <button type="button" class="show-claude" (click)="showClaude()">· {{ 'footer.showClaude' | translate }}</button>
+        </ng-template>
+      </span>
     </div>
   </div>
 </footer>

@@ -1,0 +1,86 @@
+<main class="projects-page">
+  <header class="page-hero">
+    <div class="page-hero-bg grid-bg" aria-hidden="true"></div>
+    <div class="container">
+      <span class="eyebrow fade-up">{{ 'projectsPage.eyebrow' | translate }}</span>
+      <h1 class="text-balance fade-up d1" [innerHTML]="'projectsPage.title' | translate"></h1>
+      <p class="lead fade-up d2">{{ 'projectsPage.lead' | translate }}</p>
+
+      <div class="filters fade-up d3" role="group" [attr.aria-label]="'projectsPage.filterLabel' | translate">
+        <button type="button" class="filter" [class.active]="filter === 'all'" [attr.aria-pressed]="filter === 'all'" (click)="setFilter('all')">
+          {{ 'projectsPage.filterAll' | translate }} <span>{{ count('all') }}</span>
+        </button>
+        <button type="button" class="filter" *ngFor="let c of categories"
+                [class.active]="filter === c" [attr.aria-pressed]="filter === c" (click)="setFilter(c)">
+          {{ ('categories.' + c) | translate }} <span>{{ count(c) }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="container block" *ngIf="built.length">
+    <div class="block-head">
+      <h2>{{ 'projectsPage.builtTitle' | translate }}</h2>
+      <p>{{ 'projectsPage.builtLead' | translate }}</p>
+    </div>
+
+    <div class="built-grid">
+      <a *ngFor="let p of built; let i = index" class="built-card" [class.wide]="p.featured"
+         [routerLink]="['/proyectos', p.slug] | loc" [style.--pc]="p.color"
+         appReveal [revealDelay]="i * 90">
+        <div class="bc-visual">
+          <div class="browser">
+            <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">{{ p.domain }}</span></div>
+            <img [src]="p.cover" [alt]="p.name + ': ' + (('projects.items.' + p.slug + '.tagline') | translate)" width="1200" height="750" loading="lazy" decoding="async">
+          </div>
+          <div class="phone" *ngIf="p.mobile" aria-hidden="true">
+            <img [src]="p.mobile" alt="" width="520" height="1040" loading="lazy" decoding="async">
+          </div>
+          <div class="bc-render" *ngIf="p.hero" aria-hidden="true">
+            <img [src]="p.hero" alt="" width="1300" height="730" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="bc-body">
+          <h3>{{ p.name }}</h3>
+          <p>{{ ('projects.items.' + p.slug + '.summary') | translate }}</p>
+          <span class="bc-link">{{ 'common.viewCase' | translate }} <i class="bi bi-arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="container block" *ngIf="collabs.length">
+    <div class="block-head">
+      <h2>{{ 'projectsPage.collabTitle' | translate }}</h2>
+      <p>{{ 'projectsPage.collabLead' | translate }}</p>
+    </div>
+
+    <div class="collab-grid">
+      <a *ngFor="let p of collabs; let i = index" class="collab-card" [href]="p.url" target="_blank" rel="noopener"
+         [style.--pc]="p.color" appReveal [revealDelay]="i * 60">
+        <div class="browser">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">{{ p.domain }}</span></div>
+          <img [src]="p.cover" [alt]="p.name + ': ' + (('projects.items.' + p.slug + '.tagline') | translate)" width="1200" height="750" loading="lazy" decoding="async">
+        </div>
+        <div class="cc-body">
+          <h3>{{ p.name }} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></h3>
+          <p>{{ ('projects.items.' + p.slug + '.summary') | translate }}</p>
+          <span class="cc-domain">{{ p.domain }} <span class="visually-hidden">{{ 'common.newTab' | translate }}</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <p class="container empty" *ngIf="!built.length && !collabs.length">{{ 'projectsPage.empty' | translate }}</p>
+
+  <section class="container final">
+    <div class="final-box" appReveal>
+      <h2 class="text-balance">{{ 'projectDetail.ctaTitle' | translate }}</h2>
+      <p class="lead">{{ 'projectDetail.ctaLead' | translate }}</p>
+      <div class="final-actions">
+        <a [routerLink]="'/contacto' | loc" class="btn btn-primary btn-lg">{{ 'common.quote' | translate }}</a>
+        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>

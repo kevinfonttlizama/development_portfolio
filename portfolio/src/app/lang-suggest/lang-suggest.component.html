@@ -1,0 +1,10 @@
+<aside class="lang-suggest" *ngIf="show" [attr.lang]="target" [attr.aria-label]="copy.label" data-nosnippet>
+  <i class="bi bi-translate ls-icon" aria-hidden="true"></i>
+  <span class="ls-text">{{ copy.text }}</span>
+  <a class="ls-go" [routerLink]="href" [queryParams]="query" [attr.hreflang]="target" (click)="accept()">
+    {{ copy.action }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
+  </a>
+  <button type="button" class="ls-close" (click)="dismiss()" [attr.aria-label]="copy.dismiss" [title]="copy.dismiss">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+</aside>

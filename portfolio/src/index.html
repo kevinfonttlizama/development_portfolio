@@ -2,50 +2,70 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Fonttech — Desarrollo web, apps y software a medida en Chile</title>
-  <meta name="description" content="Diseñamos y desarrollamos páginas web, apps móviles y agentes de IA para empresas chilenas. Software a medida, SEO y soporte continuo.">
+  <title>FontTech — Desarrollo de software, IA y simuladores 3D en Chile</title>
+  <meta name="description" content="Estudio chileno de desarrollo: páginas web, e-commerce, plataformas a medida, agentes de IA, simuladores 3D y consultoría tecnológica. Mira nuestros proyectos reales.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0a0a0b">
-  <link rel="canonical" href="https://www.fonttech.cl/">
+  <meta name="theme-color" content="#07080b">
+  <link rel="canonical" href="https://fonttech.dev/">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.fonttech.cl/">
-  <meta property="og:site_name" content="Fonttech">
-  <meta property="og:title" content="Fonttech — Desarrollo web, apps y software a medida en Chile">
-  <meta property="og:description" content="Software a medida para empresas chilenas. Webs, apps móviles, IA, SEO.">
-  <meta property="og:image" content="https://www.fonttech.cl/assets/og-image.jpg">
-  <meta property="og:image:secure_url" content="https://www.fonttech.cl/assets/og-image.jpg">
+  <meta property="og:url" content="https://fonttech.dev/">
+  <meta property="og:site_name" content="FontTech">
+  <meta property="og:title" content="FontTech — Desarrollo de software, IA y simuladores 3D en Chile">
+  <meta property="og:description" content="Software a medida, inteligencia artificial y experiencias 3D. Mira lo que ya construimos y cuéntanos tu proyecto.">
+  <meta property="og:image" content="https://fonttech.dev/assets/og-lupa.jpg">
+  <meta property="og:image:secure_url" content="https://fonttech.dev/assets/og-lupa.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fonttech — Desarrollo de software en Chile">
+  <meta property="og:image:alt" content="FontTech: le encontramos la vuelta a tu negocio. Software, IA y 3D hechos en Chile.">
   <meta property="og:locale" content="es_CL">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@fonttech_cl">
-  <meta name="twitter:title" content="Fonttech — Desarrollo web, apps y software a medida en Chile">
-  <meta name="twitter:description" content="Software a medida para empresas chilenas. Webs, apps móviles, IA, SEO.">
-  <meta name="twitter:image" content="https://www.fonttech.cl/assets/og-image.jpg">
+  <meta name="twitter:title" content="FontTech — Desarrollo de software, IA y simuladores 3D en Chile">
+  <meta name="twitter:description" content="Software a medida, inteligencia artificial y experiencias 3D. Mira lo que ya construimos y cuéntanos tu proyecto.">
+  <meta name="twitter:image" content="https://fonttech.dev/assets/og-lupa.jpg">
 
-  <link rel="alternate" hreflang="es-CL" href="https://www.fonttech.cl/">
-  <link rel="alternate" hreflang="es" href="https://www.fonttech.cl/">
-  <link rel="alternate" hreflang="x-default" href="https://www.fonttech.cl/">
+  <!-- hreflang: los agrega SeoService en cada página (es, en y x-default) -->
 
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Va en línea porque styles.css carga sin bloquear: los enlaces con #ancla no deben quedar bajo el header fijo -->
+  <style>:target{scroll-margin-top:80px}</style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pixelify+Sans:wght@500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S96P7V1S84"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
-    const analyticsIds = ['G-S96P7V1S84', 'AW-17663418153'];
     gtag('js', new Date());
-    analyticsIds.forEach(id => gtag('config', id));
+    // GA4: las vistas las envía la app por ruta (SPA) → evitamos doble conteo.
+    gtag('config', 'G-S96P7V1S84', { send_page_view: false });
+    gtag('config', 'AW-17663418153');
+  </script>
+
+  <!-- Meta Pixel: pegar el ID (15-16 dígitos) en META_PIXEL_ID para activarlo.
+       Mientras esté vacío, no se carga nada de Meta. -->
+  <script>
+    window.META_PIXEL_ID = '3935075093464350';
+    if (window.META_PIXEL_ID) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      // Las vistas siguientes las envía la app por ruta (AnalyticsService): se apaga el
+      // conteo automático del pixel al cambiar de URL para no contarlas dos veces.
+      fbq.disablePushState = true;
+      fbq('init', window.META_PIXEL_ID);
+      fbq('track', 'PageView');
+    }
   </script>
 
   <!-- Theme bootstrap: aplica el tema antes del paint para evitar flash -->
@@ -64,6 +84,9 @@
   </script>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=3935075093464350&ev=PageView&noscript=1"
+  /></noscript>
   <app-root></app-root>
 </body>
 </html>

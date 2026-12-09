@@ -1,0 +1,67 @@
+<div class="ix" #root [attr.data-phase]="phase">
+  <div class="ix-scene" #scene aria-hidden="true">
+    <div class="ix-win">
+      <div class="ix-bar">
+        <i></i><i></i><i></i>
+        <span class="ix-url"><i class="bi bi-lock-fill"></i> {{ labels?.url }}</span>
+      </div>
+
+      <div class="ix-body">
+        <!-- 1 · boceto sobre papel de plano -->
+        <div class="ix-sketch">
+          <svg viewBox="0 0 400 250">
+            <rect class="sk" pathLength="100" x="14" y="12" width="40" height="12" rx="3" style="--d: 0s" />
+            <rect class="sk" pathLength="100" x="250" y="16" width="30" height="5" rx="2" style="--d: .1s" />
+            <rect class="sk" pathLength="100" x="290" y="16" width="30" height="5" rx="2" style="--d: .15s" />
+            <circle class="sk" pathLength="100" cx="376" cy="18" r="7" style="--d: .2s" />
+            <rect class="sk" pathLength="100" x="14" y="46" width="170" height="14" rx="3" style="--d: .35s" />
+            <rect class="sk" pathLength="100" x="14" y="66" width="128" height="14" rx="3" style="--d: .45s" />
+            <rect class="sk" pathLength="100" x="14" y="90" width="150" height="6" rx="3" style="--d: .55s" />
+            <rect class="sk" pathLength="100" x="14" y="106" width="70" height="18" rx="9" style="--d: .7s" />
+            <rect class="sk" pathLength="100" x="214" y="40" width="172" height="92" rx="6" style="--d: .85s" />
+            <line class="sk" pathLength="100" x1="214" y1="40" x2="386" y2="132" style="--d: 1.1s" />
+            <line class="sk" pathLength="100" x1="386" y1="40" x2="214" y2="132" style="--d: 1.2s" />
+            <rect class="sk" pathLength="100" x="14" y="150" width="116" height="86" rx="6" style="--d: 1.35s" />
+            <rect class="sk" pathLength="100" x="142" y="150" width="116" height="86" rx="6" style="--d: 1.5s" />
+            <rect class="sk" pathLength="100" x="270" y="150" width="116" height="86" rx="6" style="--d: 1.65s" />
+          </svg>
+        </div>
+
+        <!-- 2 · la tienda que vende -->
+        <div class="ix-site">
+          <div class="s-nav">
+            <span class="s-logo"></span>
+            <span class="s-link"></span><span class="s-link"></span><span class="s-link"></span>
+            <span class="s-cart"><i class="bi bi-bag-fill"></i><em>1</em></span>
+          </div>
+          <div class="s-hero">
+            <div class="s-copy">
+              <b></b><b class="short"></b>
+              <span class="s-sub"></span>
+              <span class="s-btn">{{ labels?.buy }}</span>
+            </div>
+            <div class="s-img"><span></span></div>
+          </div>
+          <div class="s-cards">
+            <div class="s-card c1"><i></i><b></b><span></span></div>
+            <div class="s-card c2"><i></i><b></b><span></span></div>
+            <div class="s-card c3"><i></i><b></b><span></span></div>
+          </div>
+        </div>
+
+        <!-- 3 · asistente de IA -->
+        <div class="ix-chat">
+          <div class="c-head"><span class="c-dot"></span>{{ labels?.assistant }}</div>
+          <p class="c-msg user">{{ labels?.question }}</p>
+          <div class="c-slot">
+            <p class="c-typing"><i></i><i></i><i></i></p>
+            <p class="c-msg bot">{{ labels?.answer }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="ix-pen"><i class="bi bi-pencil-fill"></i></span>
+    <span class="ix-cursor"><i class="bi bi-cursor-fill"></i></span>
+  </div>
+</div>

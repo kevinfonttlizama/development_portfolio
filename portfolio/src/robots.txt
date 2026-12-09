@@ -1,16 +1,4 @@
-﻿User-agent: *
-Allow: /
-Disallow: /404
-
-User-agent: Googlebot
+User-agent: *
 Allow: /
 
-User-agent: Googlebot-Image
-Allow: /assets/
-
-User-agent: AdsBot-Google
-Allow: /
-
-Host: https://www.fonttech.cl
-
-Sitemap: https://www.fonttech.cl/sitemap.xml
+Sitemap: https://fonttech.dev/sitemap.xml

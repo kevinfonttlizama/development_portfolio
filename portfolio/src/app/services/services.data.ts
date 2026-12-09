@@ -1,257 +1,277 @@
+/**
+ * Catálogo de servicios, agrupado en cuatro pilares.
+ *
+ * Aquí va solo la estructura y el SEO de cada página. Los textos visibles
+ * (título, problema, solución, funcionalidades, FAQ) viven en
+ * i18n/translations.ts → serviceItems.<slug>, en ES y EN; el JSON-LD usa la
+ * versión en español de esas mismas claves para no duplicar contenido.
+ */
+
+export type Pillar = 'dev' | 'ai' | '3d' | 'consult';
+
 export interface ServiceItem {
   slug: string;
   icon: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  problem: string;
-  solution: string;
-  features: string[];
-  technologies: string[];
-  faq: { q: string; a: string }[];
+  pillar: Pillar;
   color: string;
+  /** Proyectos del portafolio que demuestran el servicio. */
+  projects?: string[];
+  /** Servicio nuevo (se marca con una etiqueta). */
+  isNew?: boolean;
+  metaTitle: string;
+  metaDescription: string;
+  keywords: string;
+  /** Versión en inglés: slug de /en/services/<slug> y su SEO. */
+  en: ServiceSeoEn;
+}
+
+export interface ServiceSeoEn {
+  slug: string;
+  metaTitle: string;
   metaDescription: string;
   keywords: string;
 }
 
+export interface PillarInfo {
+  key: Pillar;
+  icon: string;
+  color: string;
+  /** Página a la que lleva la tarjeta del pilar. */
+  route: string;
+}
+
+export const PILLARS: PillarInfo[] = [
+  { key: 'dev',     icon: 'bi-code-slash',     color: 'var(--c-dev)',     route: '/servicios/desarrollo-web' },
+  { key: 'ai',      icon: 'bi-cpu',            color: 'var(--c-ai)',      route: '/servicios/agentes-ia' },
+  { key: '3d',      icon: 'bi-box',            color: 'var(--c-3d)',      route: '/servicios/desarrollo-3d' },
+  { key: 'consult', icon: 'bi-lightbulb',      color: 'var(--c-consult)', route: '/servicios/consultoria-tecnologica' }
+];
+
 export const SERVICES_DATA: ServiceItem[] = [
+  // ---- Desarrollo de software ----
   {
     slug: 'desarrollo-web',
-    icon: 'bi-globe2',
-    title: 'Desarrollo web a medida',
-    subtitle: 'Webs y plataformas que cargan rápido y convierten',
-    description: 'Diseñamos y programamos sitios y aplicaciones web profesionales con foco en rendimiento, SEO y conversión. Desde landing pages hasta plataformas SaaS multitenant.',
-    problem: 'Las plantillas genéricas no posicionan, son lentas y no representan tu marca. Tu negocio merece una web hecha a su medida.',
-    solution: 'Construimos cada pieza pensando en tres pilares: velocidad (Core Web Vitals en verde), SEO técnico desde el día 1 y un diseño que refuerce tu marca.',
-    features: [
-      'Arquitectura multitenant cuando se necesita',
-      'Paneles de administración a medida',
-      'APIs REST y GraphQL',
-      'E-commerce con WebPay, Mercado Pago, Flow',
-      'Autenticación OAuth2, JWT, SSO'
-    ],
-    technologies: ['Angular', 'React', 'Node.js', 'Laravel', 'PostgreSQL', 'Redis'],
-    faq: [
-      { q: '¿Cuánto tarda un proyecto web?', a: 'Una landing profesional: 2–3 semanas. Una plataforma compleja: 2–4 meses. Te damos un plan claro desde la cotización.' },
-      { q: '¿Trabajan con WordPress?', a: 'Solo cuando es la mejor herramienta para el caso. Para proyectos que necesitan escalar, recomendamos stacks modernos a medida.' },
-      { q: '¿Incluye hosting y dominio?', a: 'Sí, gestionamos toda la infraestructura inicial. Tú quedas como dueño de todas las credenciales.' }
-    ],
+    icon: 'bi-globe-americas',
+    pillar: 'dev',
     color: '#38bdf8',
-    metaDescription: 'Desarrollo web profesional en Chile: páginas web a medida, e-commerce y plataformas SaaS con foco en SEO, velocidad y conversión.',
-    keywords: 'desarrollo web chile, programador web, paginas web profesionales, desarrollador angular chile'
+    projects: ['catblack', 'codestore', 'patagonia-integral-fix'],
+    metaTitle: 'Desarrollo web a medida en Chile: sitios, tiendas online y plataformas',
+    metaDescription: 'Desarrollo web profesional en Chile: sitios corporativos, tiendas online y plataformas a medida, rápidas y preparadas para Google. Mira proyectos reales en producción.',
+    keywords: 'desarrollo web chile, paginas web profesionales, tienda online chile, ecommerce a medida, plataforma web a medida, programador web chile',
+    en: {
+      slug: 'web-development',
+      metaTitle: 'Custom Web Development: Websites, Stores and Platforms',
+      metaDescription: 'We design and build company websites, online stores and custom web platforms that load fast, show up on Google and are easy to manage. See our live work.',
+      keywords: 'custom web development, web development company, ecommerce website development, custom web application development, business website design, online store development, web platform development'
+    }
   },
   {
     slug: 'desarrollo-movil',
     icon: 'bi-phone',
-    title: 'Aplicaciones móviles',
-    subtitle: 'Apps nativas y multiplataforma con notificaciones push',
-    description: 'Construimos apps profesionales para iOS y Android: experiencia nativa, modo offline, integración con pagos y publicación en stores.',
-    problem: 'Una app mal hecha pierde usuarios en los primeros 7 días. La diferencia entre el éxito y el fracaso suele estar en la performance y el onboarding.',
-    solution: 'Diseñamos la app pensando en retención: arquitectura sólida, UX nativa, push notifications inteligentes y métricas integradas desde el primer build.',
-    features: [
-      'iOS y Android con un solo código base',
-      'Notificaciones push (FCM y APNs)',
-      'Modo offline con sincronización',
-      'Apple Pay, Google Pay, WebPay',
-      'Publicación en App Store y Google Play'
-    ],
-    technologies: ['Flutter', 'React Native', 'Firebase', 'Swift', 'Kotlin'],
-    faq: [
-      { q: '¿Hacen apps nativas o híbridas?', a: 'Ambas. Recomendamos Flutter o React Native cuando se quiere optimizar costo y tiempo manteniendo experiencia casi nativa.' },
-      { q: '¿Cuánto cuesta publicar en las stores?', a: 'Apple cobra USD 99/año, Google cobra USD 25 (pago único). Gestionamos las cuentas en tu nombre.' },
-      { q: '¿Mantención posterior?', a: 'Sí, ofrecemos planes mensuales para mantener la app actualizada con las últimas versiones de iOS y Android.' }
-    ],
+    pillar: 'dev',
     color: '#7dd3fc',
-    metaDescription: 'Desarrollo de apps móviles en Chile para iOS y Android. Flutter, React Native y nativas. Cotización sin costo.',
-    keywords: 'desarrollo apps moviles chile, app android, app ios, flutter chile, react native chile'
-  },
-  {
-    slug: 'agentes-ia',
-    icon: 'bi-cpu',
-    title: 'Agentes de Inteligencia Artificial',
-    subtitle: 'Automatización inteligente para tu operación',
-    description: 'Desarrollamos agentes IA que perciben, razonan y actúan dentro de tus sistemas: atención al cliente, automatización de procesos y toma de decisiones.',
-    problem: 'Tu equipo gasta horas en tareas repetitivas: responder consultas, mover datos entre sistemas, generar reportes. Eso es trabajo que un agente puede hacer mejor.',
-    solution: 'Diseñamos agentes a medida con LLMs de última generación, integrados directamente a tu CRM, ERP o herramientas internas. Funcionan 24/7.',
-    features: [
-      'Atención al cliente 24/7 con tono de tu marca',
-      'Integración con CRM, ERP y herramientas internas',
-      'Procesamiento de lenguaje natural avanzado',
-      'Análisis predictivo y toma de decisiones',
-      'Logs y métricas de cada interacción'
-    ],
-    technologies: ['OpenAI GPT', 'Claude', 'LangChain', 'Python', 'FastAPI'],
-    faq: [
-      { q: '¿La IA reemplaza a mi equipo?', a: 'No. Los agentes IA absorben las tareas repetitivas para que tu equipo se enfoque en lo estratégico.' },
-      { q: '¿Es seguro? ¿Mis datos quedan expuestos?', a: 'Diseñamos cada agente con privacidad por defecto: datos cifrados, sin entrenamiento sobre tu información y opción de despliegue en tu propia infraestructura.' },
-      { q: '¿Funciona en español?', a: 'Sí, los modelos actuales entienden español de Chile a nivel profesional, incluyendo modismos y formalidad empresarial.' }
-    ],
-    color: '#22c55e',
-    metaDescription: 'Agentes de IA personalizados para empresas en Chile. Automatización con GPT, Claude y LangChain integrados a tus sistemas.',
-    keywords: 'agente ia chile, inteligencia artificial empresas, automatizacion ia, chatbot empresarial chile'
+    metaTitle: 'Desarrollo de apps móviles para iOS y Android en Chile',
+    metaDescription: 'Apps móviles para iOS y Android hechas a medida en Chile: notificaciones, pagos, modo sin conexión y publicación en App Store y Google Play.',
+    keywords: 'desarrollo apps moviles chile, crear app android, crear app ios, aplicaciones moviles empresas chile',
+    en: {
+      slug: 'mobile-app-development',
+      metaTitle: 'Custom Mobile App Development for iOS and Android',
+      metaDescription: 'Custom iOS and Android apps with push notifications, in-app payments and offline mode, published to the App Store and Google Play. Tell us about your app.',
+      keywords: 'mobile app development, custom mobile app development, ios app development, android app development, cross-platform app development, app store publishing'
+    }
   },
   {
     slug: 'desarrollo-apis',
     icon: 'bi-diagram-3-fill',
-    title: 'Desarrollo de APIs',
-    subtitle: 'Integraciones robustas y bien documentadas',
-    description: 'Diseñamos APIs profesionales que conectan tus sistemas, automatizan flujos y permiten que terceros se integren con tu plataforma.',
-    problem: 'Las integraciones mal hechas son fuente constante de bugs, costos imprevistos y deuda técnica que frena tu crecimiento.',
-    solution: 'Construimos APIs con documentación auto-generada, versionado, autenticación robusta y métricas de uso desde el primer endpoint.',
-    features: [
-      'APIs REST y GraphQL escalables',
-      'Documentación con Swagger/OpenAPI',
-      'OAuth2, API Keys, JWT',
-      'Rate limiting, caché y observabilidad',
-      'Webhooks y eventos en tiempo real'
-    ],
-    technologies: ['Node.js', 'Laravel', 'FastAPI', 'PostgreSQL', 'Docker'],
-    faq: [
-      { q: '¿REST o GraphQL?', a: 'Depende del caso. REST para integraciones simples, GraphQL cuando hay múltiples clientes (web + móvil) con necesidades distintas de datos.' },
-      { q: '¿Mantienen la API después del lanzamiento?', a: 'Sí, ofrecemos SLA con tiempos de respuesta garantizados y monitoreo 24/7.' }
-    ],
+    pillar: 'dev',
     color: '#f59e0b',
-    metaDescription: 'Diseño y desarrollo de APIs REST y GraphQL en Chile. Documentadas, seguras y escalables.',
-    keywords: 'desarrollo api chile, api rest, graphql, integraciones software chile'
-  },
-  {
-    slug: 'pentesting',
-    icon: 'bi-shield-shaded',
-    title: 'Hacking ético y pentesting',
-    subtitle: 'Encuentra las vulnerabilidades antes que un atacante',
-    description: 'Evaluamos la seguridad de tus sistemas con técnicas profesionales de pentesting y entregamos un plan de remediación accionable.',
-    problem: 'Un solo incidente de seguridad puede costar más que años de inversión en marketing. La mayoría de las empresas chilenas no testea su seguridad nunca.',
-    solution: 'Realizamos pentesting completo siguiendo metodologías OWASP y entregamos un informe ejecutivo con prioridades y soluciones técnicas.',
-    features: [
-      'Pentesting de aplicaciones web y APIs',
-      'Análisis OWASP Top 10',
-      'Pruebas de ingeniería social',
-      'Auditoría de infraestructura',
-      'Informe ejecutivo + plan técnico'
-    ],
-    technologies: ['Burp Suite', 'Metasploit', 'Nmap', 'OWASP ZAP', 'Kali Linux'],
-    faq: [
-      { q: '¿Cuánto dura un pentesting?', a: 'Entre 1 y 3 semanas según el alcance. Empezamos con una reunión para definir el scope.' },
-      { q: '¿Pueden afectar mi sistema productivo?', a: 'No. Las pruebas se diseñan para ser no destructivas. Si es necesario, usamos entornos espejo.' }
-    ],
-    color: '#ef4444',
-    metaDescription: 'Pentesting profesional en Chile: detectamos vulnerabilidades en tus sistemas antes que un atacante. Informes accionables.',
-    keywords: 'pentesting chile, hacking etico, ciberseguridad empresas chile, auditoria seguridad'
-  },
-  {
-    slug: 'seo-posicionamiento',
-    icon: 'bi-bar-chart-line-fill',
-    title: 'SEO y posicionamiento',
-    subtitle: 'Atrae clientes que ya te están buscando',
-    description: 'Estrategia SEO integral: técnica, contenidos, autoridad y conversión. Posicionamos tu negocio para que aparezca cuando tu cliente busca.',
-    problem: 'Tu cliente ideal está en Google buscando soluciones a su problema. Si no apareces en los primeros resultados, no existes para él.',
-    solution: 'Trabajamos los tres pilares del SEO: técnico (velocidad, Core Web Vitals), contenido (artículos que respondan intenciones reales) y autoridad (link building ético).',
-    features: [
-      'Auditoría SEO técnica completa',
-      'Estrategia de keywords y contenidos',
-      'Link building ético',
-      'Google Ads y campañas SEM',
-      'Reportes mensuales con KPIs'
-    ],
-    technologies: ['Search Console', 'SEMrush', 'Ahrefs', 'GA4', 'Screaming Frog'],
-    faq: [
-      { q: '¿En cuánto tiempo veo resultados?', a: 'SEO requiere paciencia. Los primeros movimientos se ven en 2–3 meses, los resultados significativos entre 6–9 meses.' },
-      { q: '¿Garantizan el primer lugar?', a: 'Nadie puede garantizar eso seriamente. Lo que sí garantizamos es seguir las mejores prácticas y darte transparencia total con métricas.' }
-    ],
-    color: '#a855f7',
-    metaDescription: 'SEO profesional en Chile: posicionamiento orgánico, contenido y link building para atraer clientes desde Google.',
-    keywords: 'seo chile, posicionamiento web chile, consultor seo, agencia seo chile'
-  },
-  {
-    slug: 'ia-aplicada',
-    icon: 'bi-robot',
-    title: 'IA aplicada a tu negocio',
-    subtitle: 'Modelos de IA integrados a procesos reales',
-    description: 'Implementamos IA práctica: OCR de documentos, generación de contenido, visión computacional y modelos predictivos.',
-    problem: 'La IA promete mucho pero la mayoría de empresas no sabe por dónde empezar. El riesgo es invertir en soluciones que no generan retorno.',
-    solution: 'Identificamos primero el caso de uso con mayor ROI, validamos rápido con un prototipo y luego escalamos a producción.',
-    features: [
-      'OCR de documentos y facturas',
-      'Reconocimiento de imágenes',
-      'Generación de contenido',
-      'Chatbots con LLMs personalizados',
-      'Modelos predictivos por industria'
-    ],
-    technologies: ['OpenAI', 'Gemini', 'TensorFlow', 'Vision AI', 'Hugging Face'],
-    faq: [
-      { q: '¿Cuánto cuesta entrenar un modelo?', a: 'Depende. En la mayoría de los casos no entrenamos desde cero: usamos modelos pre-entrenados y los adaptamos, lo que reduce el costo 90%.' }
-    ],
-    color: '#0ea5e9',
-    metaDescription: 'IA aplicada a empresas chilenas: OCR, visión computacional, modelos predictivos y automatización de procesos.',
-    keywords: 'ia empresas chile, ocr inteligente, vision computacional, modelos predictivos'
-  },
-  {
-    slug: 'web-scraping',
-    icon: 'bi-database',
-    title: 'Extracción de datos y scraping',
-    subtitle: 'Datos del mercado en tiempo real',
-    description: 'Automatizamos la extracción de información pública de la web para alimentar decisiones estratégicas y monitorear tu mercado.',
-    problem: 'Tomar decisiones sin datos es jugar a la lotería. Los datos están ahí afuera, pero recolectarlos manualmente no escala.',
-    solution: 'Construimos scrapers robustos que extraen, normalizan y entregan los datos en el formato que tu equipo necesita.',
-    features: [
-      'Extracción automática a escala',
-      'Monitoreo de competencia y precios',
-      'Procesamiento y normalización',
-      'Dashboards interactivos',
-      'Alertas automáticas'
-    ],
-    technologies: ['Python', 'Selenium', 'Playwright', 'BeautifulSoup', 'PostgreSQL'],
-    faq: [
-      { q: '¿Es legal hacer scraping?', a: 'Sí, cuando se hace sobre información pública y respetando los términos de uso. Asesoramos legalmente cada proyecto.' }
-    ],
-    color: '#8b5cf6',
-    metaDescription: 'Web scraping y extracción de datos a escala en Chile. Monitorea competencia, precios y mercado en tiempo real.',
-    keywords: 'web scraping chile, extraccion datos, monitoreo precios, scraping python'
-  },
-  {
-    slug: 'devops-servidores',
-    icon: 'bi-server',
-    title: 'DevOps y servidores',
-    subtitle: 'Infraestructura que no te despierta de noche',
-    description: 'Administramos tu infraestructura cloud y on-premise: despliegues, monitoreo, seguridad y disaster recovery.',
-    problem: 'Cuando el servidor se cae a las 2 AM y tu equipo no responde, pierdes dinero y reputación cada minuto.',
-    solution: 'Implementamos CI/CD, monitoreo 24/7 y backups automáticos. Tu app vuelve sola cuando algo falla.',
-    features: [
-      'Administración de servidores Linux',
-      'Docker y orquestación',
-      'CI/CD automatizado',
-      'Backups y disaster recovery',
-      'Monitoreo 24/7'
-    ],
-    technologies: ['Linux', 'Docker', 'AWS', 'GCP', 'Nginx', 'Terraform'],
-    faq: [
-      { q: '¿AWS, GCP o Azure?', a: 'Elegimos según tu caso: GCP suele ser más barato para startups, AWS gana en madurez de servicios, Azure si ya usas Microsoft 365.' }
-    ],
-    color: '#fb923c',
-    metaDescription: 'Administración de servidores y DevOps en Chile. AWS, GCP, Docker, CI/CD y monitoreo profesional.',
-    keywords: 'devops chile, administracion servidores, aws chile, docker, ci cd'
+    metaTitle: 'Integraciones y desarrollo de APIs en Chile',
+    metaDescription: 'Conectamos tus sistemas de ventas, inventario y contabilidad, y creamos APIs documentadas para que otros se integren con tu plataforma. Integraciones a medida en Chile.',
+    keywords: 'integracion de sistemas chile, desarrollo api chile, conectar sistemas empresa, integraciones a medida',
+    en: {
+      slug: 'api-integrations',
+      metaTitle: 'API Integrations and Development: Connect Your Systems',
+      metaDescription: 'We connect your sales, inventory and accounting systems and build documented APIs so partners can integrate with you. No more copying data by hand. Let\'s talk.',
+      keywords: 'api integration services, api development, system integration services, custom api development, connect business systems, inventory and accounting integration'
+    }
   },
   {
     slug: 'software-escritorio',
     icon: 'bi-laptop',
-    title: 'Software de escritorio',
-    subtitle: 'Sistemas empresariales que tu equipo usa todos los días',
-    description: 'Desarrollamos aplicaciones de escritorio para gestión empresarial: POS, inventario, facturación, con sincronización cloud.',
-    problem: 'Tu negocio funciona con Excel y planillas dispersas. Cada nuevo empleado tarda semanas en aprender a operar.',
-    solution: 'Construimos software a medida que tu equipo aprende en una tarde y elimina los errores de doble digitación.',
-    features: [
-      'Sistemas POS',
-      'Inventario y facturación',
-      'Windows, Mac y Linux',
-      'Sincronización cloud en tiempo real',
-      'Modo offline con reconciliación'
-    ],
-    technologies: ['Electron', 'Angular', 'PostgreSQL', 'SQLite', 'Node.js'],
-    faq: [
-      { q: '¿Funciona sin internet?', a: 'Sí. Diseñamos el software para que opere offline y sincronice cuando recupera conexión.' }
-    ],
+    pillar: 'dev',
     color: '#94a3b8',
-    metaDescription: 'Software de escritorio a medida en Chile: POS, inventario, facturación. Multiplataforma con sincronización cloud.',
-    keywords: 'software empresarial chile, sistema pos chile, inventario, facturacion electronica'
+    metaTitle: 'Software de escritorio a medida: POS, inventario y facturación',
+    metaDescription: 'Software de escritorio a medida en Chile: punto de venta, inventario y facturación, con modo sin conexión y sincronización en la nube.',
+    keywords: 'software a medida chile, sistema punto de venta, software inventario, software facturacion chile',
+    en: {
+      slug: 'desktop-software',
+      metaTitle: 'Custom Desktop Software: POS, Inventory and Invoicing',
+      metaDescription: 'Custom desktop software for point of sale, inventory and invoicing. Works offline, syncs to the cloud and ends double data entry. Tell us how you work.',
+      keywords: 'custom desktop software, desktop application development, point of sale software, inventory management software, invoicing software, offline desktop app'
+    }
+  },
+  {
+    slug: 'devops-servidores',
+    icon: 'bi-server',
+    pillar: 'dev',
+    color: '#fb923c',
+    metaTitle: 'Administración de servidores y DevOps en Chile',
+    metaDescription: 'Servidores ordenados y seguros: despliegues automáticos, respaldos, monitoreo con alertas y un plan claro para cuando algo falla. DevOps en Chile.',
+    keywords: 'administracion de servidores chile, devops chile, respaldos servidores, monitoreo sitios web',
+    en: {
+      slug: 'devops',
+      metaTitle: 'DevOps and Server Management: Backups and Monitoring',
+      metaDescription: 'Organized, secure servers: automated deployments, backups you can restore, monitoring with alerts and a clear plan for when something fails. Let\'s talk.',
+      keywords: 'devops services, server management services, server administration, automated deployments, server backup and recovery, website monitoring and alerts'
+    }
+  },
+  {
+    slug: 'web-scraping',
+    icon: 'bi-database',
+    pillar: 'dev',
+    color: '#8b5cf6',
+    metaTitle: 'Extracción de datos y web scraping en Chile',
+    metaDescription: 'Recolección automática de datos públicos para monitorear precios, competencia y mercado. Datos limpios, reportes y alertas. Web scraping en Chile.',
+    keywords: 'web scraping chile, extraccion de datos, monitoreo de precios, monitoreo competencia',
+    en: {
+      slug: 'web-scraping',
+      metaTitle: 'Web Scraping Services: Price and Competitor Monitoring',
+      metaDescription: 'We collect public web data automatically to track prices, competitors and your market, and deliver clean data, reports and alerts. Tell us what to track.',
+      keywords: 'web scraping services, data extraction services, price monitoring, competitor price tracking, market data collection, automated data collection'
+    }
+  },
+
+  // ---- Inteligencia artificial ----
+  {
+    slug: 'agentes-ia',
+    icon: 'bi-cpu',
+    pillar: 'ai',
+    color: '#a78bfa',
+    metaTitle: 'Agentes de IA para empresas en Chile',
+    metaDescription: 'Agentes de IA a medida para empresas en Chile: atienden clientes, automatizan tareas repetitivas y trabajan conectados a tu CRM, ERP o planillas.',
+    keywords: 'agentes de ia chile, inteligencia artificial para empresas, automatizacion con ia, chatbot empresas chile, asistente virtual empresa',
+    en: {
+      slug: 'ai-agents',
+      metaTitle: 'AI Agent Development: Customer Service and Automation',
+      metaDescription: 'AI agents that answer customers, automate repetitive tasks and work inside your CRM, ERP or spreadsheets. You decide when a person takes over. Let\'s talk.',
+      keywords: 'ai agent development, custom ai agents, ai agents for business, ai customer service agent, ai automation, ai chatbot for business, crm and erp ai integration'
+    }
+  },
+  {
+    slug: 'ia-aplicada',
+    icon: 'bi-robot',
+    pillar: 'ai',
+    color: '#c084fc',
+    metaTitle: 'IA aplicada a procesos: lectura de documentos, imágenes y predicciones',
+    metaDescription: 'Inteligencia artificial aplicada a procesos reales: lectura automática de documentos y facturas, clasificación de imágenes y predicciones con tus datos.',
+    keywords: 'ia aplicada empresas, ocr facturas chile, lectura automatica documentos, vision computacional chile',
+    en: {
+      slug: 'applied-ai',
+      metaTitle: 'Applied AI: Document Processing, Images and Predictions',
+      metaDescription: 'Put AI to work on real processes: reading documents and invoices, classifying images and making predictions from your data. Start with a quick prototype.',
+      keywords: 'applied ai for business, ai document processing, invoice data extraction, image classification, predictive analytics, internal ai assistant'
+    }
+  },
+
+  // ---- 3D ----
+  {
+    slug: 'desarrollo-3d',
+    icon: 'bi-box-fill',
+    pillar: '3d',
+    color: '#34d399',
+    projects: ['catblack'],
+    isNew: true,
+    metaTitle: 'Desarrollo 3D y simuladores web en Chile',
+    metaDescription: 'Modelado y desarrollo 3D para la web en Chile: simuladores de entrenamiento, visualizadores de productos y experiencias interactivas que funcionan en el navegador. Mira los 13 simuladores que hicimos para Cat Black.',
+    keywords: 'desarrollo 3d chile, simuladores 3d, simulador de entrenamiento, modelado 3d chile, visualizador 3d de productos, experiencias 3d web, simulador refrigeracion',
+    en: {
+      slug: '3d-development',
+      metaTitle: 'Web-Based 3D Training Simulators and Product Viewers',
+      metaDescription: '3D training simulators, product viewers and interactive spaces that run in the browser, with nothing to install. See the 13 simulators we built for Cat Black.',
+      keywords: '3d training simulator, web-based 3d simulator, browser-based training simulation, 3d product viewer, 3d development services, 3d modeling services, interactive 3d for the web, hvac training simulator'
+    }
+  },
+
+  // ---- Consultoría ----
+  {
+    slug: 'consultoria-tecnologica',
+    icon: 'bi-lightbulb-fill',
+    pillar: 'consult',
+    color: '#fbbf24',
+    isNew: true,
+    metaTitle: 'Consultoría tecnológica para empresas en Chile',
+    metaDescription: 'Consultoría tecnológica en Chile: diagnóstico de procesos y sistemas, hoja de ruta de digitalización, evaluación de proveedores y adopción de IA. Decisiones claras, sin jerga.',
+    keywords: 'consultoria tecnologica chile, consultoria transformacion digital, asesoria tecnologica empresas, consultoria inteligencia artificial chile, digitalizacion pymes chile',
+    en: {
+      slug: 'technology-consulting',
+      metaTitle: 'Technology Consulting: Digital Roadmaps and AI Adoption',
+      metaDescription: 'Get a clear plan: what to build, what to buy and in what order. We review your processes, systems, vendors and where AI fits. No obligation to build with us.',
+      keywords: 'technology consulting, it consulting, digital transformation consulting, ai adoption consulting, technology roadmap, software vendor evaluation, it consulting for small business'
+    }
+  },
+  {
+    slug: 'seo-posicionamiento',
+    icon: 'bi-bar-chart-line-fill',
+    pillar: 'consult',
+    color: '#f472b6',
+    projects: ['catblack', 'codestore'],
+    metaTitle: 'SEO y posicionamiento en Google para empresas en Chile',
+    metaDescription: 'SEO en Chile: auditoría técnica, contenidos, SEO local y medición en Google Analytics y Search Console para atraer clientes que ya te están buscando.',
+    keywords: 'seo chile, posicionamiento web chile, posicionamiento en google, consultor seo chile, seo local',
+    en: {
+      slug: 'seo',
+      metaTitle: 'SEO Services: Technical SEO, Content and Local SEO',
+      metaDescription: 'Get found by customers already searching for you: technical SEO audit, keyword and content plan, local SEO and tracking in Google Analytics and Search Console.',
+      keywords: 'seo services, technical seo audit, local seo, seo consultant, seo content strategy, google business profile optimization'
+    }
+  },
+  {
+    slug: 'pentesting',
+    icon: 'bi-shield-shaded',
+    pillar: 'consult',
+    color: '#f87171',
+    metaTitle: 'Seguridad informática y pentesting en Chile',
+    metaDescription: 'Pruebas de seguridad a sitios web, aplicaciones y APIs en Chile. Informe ejecutivo para gerencia y plan técnico de corrección priorizado.',
+    keywords: 'pentesting chile, hacking etico, seguridad informatica empresas, auditoria de seguridad web',
+    en: {
+      slug: 'penetration-testing',
+      metaTitle: 'Penetration Testing for Websites, Apps and APIs',
+      metaDescription: 'Find vulnerabilities before an attacker does. We test your websites, apps and APIs and deliver an executive report plus a prioritized remediation plan.',
+      keywords: 'penetration testing services, web application penetration testing, api security testing, pentesting, owasp top 10 testing, security audit, vulnerability assessment'
+    }
   }
 ];
+
+/** Tipo de proyecto que se preselecciona en /contacto?tipo=… desde cada servicio. */
+export function contactTypeFor(s: ServiceItem): string {
+  if (s.slug === 'desarrollo-movil') return 'app';
+  if (s.slug === 'seo-posicionamiento') return 'seo';
+  switch (s.pillar) {
+    case 'ai': return 'ia';
+    case '3d': return '3d';
+    case 'consult': return 'consultoria';
+    default: return 'web';
+  }
+}
+
+/** Los mismos valores para las páginas en inglés: /en/contact?type=consulting. */
+const CONTACT_TYPE_EN: Record<string, string> = { ia: 'ai', consultoria: 'consulting', otro: 'other' };
+
+/** Parámetro del botón "Cotizar" de un servicio: ?tipo=ia en español, ?type=ai en inglés. */
+export function contactQueryFor(s: ServiceItem, lang: 'es' | 'en'): Record<string, string> {
+  const type = contactTypeFor(s);
+  return lang === 'en' ? { type: CONTACT_TYPE_EN[type] || type } : { tipo: type };
+}
+
+/**
+ * Tipo de proyecto a partir de lo que venga en la URL: acepta los valores en español
+ * (?tipo=consultoria) y en inglés (?type=consulting), sin importar el idioma de la página.
+ */
+export function contactTypeFromQuery(value: string | null | undefined): string {
+  const v = (value || '').trim().toLowerCase();
+  return Object.keys(CONTACT_TYPE_EN).find(es => CONTACT_TYPE_EN[es] === v) || v;
+}
+
+export function servicesByPillar(p: Pillar): ServiceItem[] {
+  return SERVICES_DATA.filter(s => s.pillar === p);
+}

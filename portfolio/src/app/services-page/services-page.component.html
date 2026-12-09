@@ -1,21 +1,47 @@
 <main class="services-page">
-  <header class="services-hero">
+  <header class="page-hero">
+    <div class="page-hero-bg grid-bg" aria-hidden="true"></div>
     <div class="container">
-      <span class="eyebrow">Servicios</span>
-      <h1 class="text-balance">Diez disciplinas.<br>Un mismo <em>estándar</em>.</h1>
-      <p class="lead">Cada servicio nace para resolver un problema concreto. Elige el que más se parece a lo tuyo y te contamos cómo lo abordamos.</p>
+      <span class="eyebrow fade-up">{{ 'servicesPage.eyebrow' | translate }}</span>
+      <h1 class="text-balance fade-up d1" [innerHTML]="'servicesPage.heading' | translate"></h1>
+      <p class="lead fade-up d2">{{ 'servicesPage.lead' | translate }}</p>
+      <nav class="jump fade-up d3" [attr.aria-label]="'servicesPage.jumpLabel' | translate">
+        <a *ngFor="let b of blocks" [attr.href]="('/servicios' | loc) + '#' + anchorPrefix + b.info.key" (click)="jump($event, b.info.key)" class="jump-link" [style.--pc]="b.info.color">
+          <i class="bi" [ngClass]="b.info.icon"></i> {{ ('pillars.items.' + b.info.key + '.title') | translate }}
+        </a>
+      </nav>
     </div>
   </header>
 
-  <section class="container section">
-    <div class="services-grid">
-      <a *ngFor="let s of services" [routerLink]="['/servicios', s.slug]"
-         class="service-card" [style.--card-accent]="s.color">
-        <div class="service-icon"><i class="bi" [ngClass]="s.icon"></i></div>
-        <h3>{{ s.title }}</h3>
-        <p>{{ s.subtitle }}</p>
-        <span class="service-link">Ver detalle →</span>
+  <section class="container pillar-block" *ngFor="let b of blocks" [attr.id]="anchorPrefix + b.info.key" [style.--pc]="b.info.color">
+    <aside class="pb-side" appReveal>
+      <span class="pb-icon"><i class="bi" [ngClass]="b.info.icon"></i></span>
+      <h2>{{ ('pillars.items.' + b.info.key + '.title') | translate }}</h2>
+      <p>{{ ('pillars.items.' + b.info.key + '.desc') | translate }}</p>
+      <p class="pb-proof"><span>{{ 'pillars.proofLabel' | translate }}</span> {{ ('pillars.items.' + b.info.key + '.proof') | translate }}</p>
+    </aside>
+
+    <div class="pb-grid">
+      <a *ngFor="let s of b.services; let i = index" class="svc-card" [routerLink]="['/servicios', s.slug] | loc"
+         [style.--sc]="s.color" appReveal [revealDelay]="i * 60">
+        <div class="svc-top">
+          <span class="svc-icon"><i class="bi" [ngClass]="s.icon"></i></span>
+        </div>
+        <h3>{{ ('serviceItems.' + s.slug + '.title') | translate }}</h3>
+        <p>{{ ('serviceItems.' + s.slug + '.subtitle') | translate }}</p>
+        <span class="svc-more">{{ 'pillars.explore' | translate }} <i class="bi bi-arrow-right"></i></span>
       </a>
+    </div>
+  </section>
+
+  <section class="container final">
+    <div class="final-box" appReveal>
+      <h2 class="text-balance">{{ 'serviceDetail.ctaHeading' | translate }}</h2>
+      <p class="lead">{{ 'serviceDetail.ctaLead' | translate }}</p>
+      <div class="final-actions">
+        <a [routerLink]="'/contacto' | loc" class="btn btn-primary btn-lg">{{ 'serviceDetail.ctaBtn' | translate }}</a>
+        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      </div>
     </div>
   </section>
 </main>

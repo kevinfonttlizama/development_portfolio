@@ -1,41 +1,54 @@
 <section class="hero">
+  <div class="hero-bg grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 class="hero-title fade-up text-balance">
-        Construimos el software<br>
-        que <em>hace crecer</em> tu negocio.
-      </h1>
-      <p class="lead hero-lead fade-up text-pretty">
-        Páginas web, aplicaciones móviles y agentes de IA a medida.
-        Diseñados para vender, posicionarse en Google y escalar contigo.
+      <h1 class="eyebrow fade-up">{{ 'hero.eyebrow' | translate }}</h1>
+
+      <p class="hero-title fade-up d1">
+        <span class="hl" *ngFor="let line of ('hero.lines' | translate); let i = index"
+              [class.on]="activePhase === i + 1"
+              [attr.data-text]="line"
+              [style.--hl-grad]="lineGradients[i]"
+              (click)="show(i + 1)">{{ line }}</span>
       </p>
-      <div class="hero-cta fade-up">
-        <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
-        <a routerLink="/servicios" class="btn btn-ghost">Ver servicios</a>
+
+      <p class="lead hero-lead fade-up d2">{{ 'hero.lead' | translate }}</p>
+
+      <div class="hero-cta fade-up d3">
+        <a [routerLink]="'/proyectos' | loc" class="btn btn-primary btn-lg">
+          {{ 'hero.ctaWork' | translate }} <i class="bi bi-arrow-right"></i>
+        </a>
+        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+          <i class="bi bi-whatsapp"></i> {{ 'hero.ctaWhatsapp' | translate }}
+        </a>
+      </div>
+
+      <p class="hero-trust fade-up d3"><span class="live-dot" aria-hidden="true"></span>{{ 'hero.trust' | translate }}</p>
+    </div>
+
+    <!-- De la idea al producto: boceto → tienda → asistente de IA.
+         data-nosnippet: el texto de la maqueta (tienda, chat) no debe salir en los resultados de Google. -->
+    <div class="hero-visual" data-nosnippet>
+      <div class="hero-art">
+        <app-hero-idea [labels]="'heroIdea' | translate" (stageChange)="onPhase($event)"></app-hero-idea>
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <app-particle-field
-        image="assets/FONTTECH_LOGO.jpg"
-        color="theme"
-        [fill]="0.92">
-      </app-particle-field>
-    </div>
-
     <div class="hero-stats">
-      <div class="stat" *ngFor="let s of stats">
-        <span class="stat-value">{{ s.value }}</span>
-        <span class="stat-label">{{ s.label }}</span>
+      <div class="stat" *ngFor="let s of ('hero.stats' | translate)">
+        <strong>{{ s.value }}</strong>
+        <span>{{ s.label }}</span>
       </div>
     </div>
   </div>
 
   <div class="hero-logos">
-    <div class="container">
-      <p class="logos-caption">Algunas de las empresas con las que hemos trabajado</p>
-    </div>
-    <div class="logos-marquee" aria-label="Clientes y empresas con las que trabajamos">
+    <p class="logos-caption">{{ 'hero.logosCaption' | translate }}</p>
+    <div class="logos-marquee">
+      <!-- Sin loading="lazy": dentro de una pista con transform el navegador no
+           re-evalúa la visibilidad y las imágenes quedaban en blanco. -->
       <div class="logos-track" [style.--marquee-repeats]="repeats">
         <a *ngFor="let l of marqueeLogos; let i = index"
            class="logo-link"
@@ -43,13 +56,9 @@
            target="_blank"
            rel="noopener"
            [attr.aria-label]="l.alt"
-           [attr.aria-hidden]="i >= logos.length ? 'true' : null"
-           [attr.tabindex]="i >= logos.length ? -1 : null">
-          <img [src]="l.src"
-               [alt]="l.alt"
-               [attr.data-tone]="l.tone"
-               loading="lazy"
-               decoding="async">
+           [attr.tabindex]="i < logos.length ? 0 : -1"
+           [attr.aria-hidden]="i >= logos.length ? 'true' : null">
+          <img [src]="l.src" [alt]="l.alt" [attr.data-tone]="l.tone" decoding="async" height="42">
         </a>
       </div>
     </div>

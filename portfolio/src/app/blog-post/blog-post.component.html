@@ -1,21 +1,26 @@
 <article class="post" *ngIf="post">
   <header class="post-header">
+    <div class="post-header-bg grid-bg" aria-hidden="true"></div>
     <div class="container container-narrow">
-      <a routerLink="/blog" class="back-link">← Volver al blog</a>
+      <a [routerLink]="'/blog' | loc" class="back-link">{{ 'blogPage.back' | translate }}</a>
       <span class="post-category" [style.color]="post.categoryColor">{{ post.category }}</span>
       <h1 class="text-balance">{{ post.title }}</h1>
       <p class="post-excerpt">{{ post.excerpt }}</p>
       <div class="post-author">
-        <div class="author-avatar">{{ post.author.charAt(0) }}</div>
+        <div class="author-avatar" aria-hidden="true">{{ post.author.charAt(0) }}</div>
         <div>
           <strong>{{ post.author }}</strong>
-          <span>{{ post.authorRole }} · {{ post.date }} · {{ post.readTime }}</span>
+          <span>{{ post.authorRole }} · <time [attr.datetime]="post.dateISO">{{ post.date }}</time> · {{ post.readTime }}</span>
         </div>
       </div>
     </div>
   </header>
 
-  <div class="post-body container container-narrow" [innerHTML]="post.content"></div>
+  <figure class="container post-hero" *ngIf="heroImage">
+    <img [src]="heroImage" [alt]="post.title" width="1300" height="730" decoding="async">
+  </figure>
+
+  <div class="post-body container container-narrow" [innerHTML]="post.content" (click)="onBodyClick($event)"></div>
 
   <footer class="post-footer">
     <div class="container container-narrow">
@@ -24,10 +29,10 @@
       </div>
 
       <div class="post-cta">
-        <h3>¿Tu proyecto encaja con lo que leíste?</h3>
-        <p>Hablemos. Te respondemos en menos de 24h con una propuesta clara.</p>
+        <h3>{{ 'blogPage.ctaTitle' | translate }}</h3>
+        <p>{{ 'blogPage.ctaLead' | translate }}</p>
         <div class="cta-actions">
-          <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+          <a [routerLink]="'/contacto' | loc" class="btn btn-primary">{{ 'blogPage.ctaBtn' | translate }}</a>
           <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost">
             <i class="bi bi-whatsapp"></i> WhatsApp
           </a>
@@ -38,9 +43,9 @@
 
   <section class="related" *ngIf="related.length">
     <div class="container">
-      <h3 class="list-title">Lectura relacionada</h3>
+      <h3 class="list-title">{{ 'blogPage.related' | translate }}</h3>
       <div class="post-grid">
-        <a *ngFor="let r of related" [routerLink]="['/blog', r.slug]" class="post-card">
+        <a *ngFor="let r of related" [routerLink]="r | postPath" class="post-card">
           <span class="post-category" [style.color]="r.categoryColor">{{ r.category }}</span>
           <h4>{{ r.title }}</h4>
           <p>{{ r.excerpt }}</p>

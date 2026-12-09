@@ -1,98 +1,152 @@
-<main class="service-detail" *ngIf="service" [style.--page-accent]="service.color">
+<main class="service-detail" *ngIf="service as s" [style.--page-accent]="s.color">
   <header class="sd-hero">
+    <div class="sd-hero-bg grid-bg" aria-hidden="true"></div>
     <div class="container sd-hero-grid">
       <div class="sd-copy">
-        <a routerLink="/servicios" class="back-link">← Todos los servicios</a>
-        <h1 class="text-balance">{{ service.title }}</h1>
-        <p class="lead">{{ service.subtitle }}</p>
-        <div class="sd-actions">
-          <a routerLink="/contacto" class="btn btn-primary">Cotizar este servicio</a>
-          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost">
-            <i class="bi bi-whatsapp"></i> Hablar por WhatsApp
+        <a [routerLink]="'/servicios' | loc" class="back-link">{{ 'serviceDetail.back' | translate }}</a>
+        <p class="eyebrow" style="--eyebrow-color: var(--page-accent)">{{ ('pillars.items.' + s.pillar + '.title') | translate }}</p>
+        <h1 class="text-balance fade-up">{{ ('serviceItems.' + s.slug + '.title') | translate }}</h1>
+        <p class="lead fade-up d1">{{ ('serviceItems.' + s.slug + '.subtitle') | translate }}</p>
+        <div class="sd-actions fade-up d2">
+          <a [routerLink]="'/contacto' | loc" [queryParams]="contactQuery" class="btn btn-primary btn-lg">{{ 'serviceDetail.quoteBtn' | translate }}</a>
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+            <i class="bi bi-whatsapp"></i> {{ 'serviceDetail.whatsappBtn' | translate }}
           </a>
         </div>
       </div>
 
       <div class="sd-visual" aria-hidden="true">
         <app-particle-field
-          [icon]="service.icon"
-          [colors]="[service.color, '#ffffff', service.color]"
+          [icon]="s.icon"
+          [colors]="[s.color, '#ffffff', s.color]"
           [fill]="0.82">
         </app-particle-field>
       </div>
     </div>
   </header>
 
-  <section class="sd-section">
-    <div class="container container-narrow">
-      <span class="eyebrow">El problema</span>
-      <h2>{{ service.problem }}</h2>
+  <!-- Problema / solución -->
+  <section class="container sd-story">
+    <div class="sd-problem" appReveal>
+      <span class="eyebrow" style="--eyebrow-color: var(--color-danger)">{{ 'serviceDetail.problemEyebrow' | translate }}</span>
+      <p class="big">{{ ('serviceItems.' + s.slug + '.problem') | translate }}</p>
+    </div>
+    <div class="sd-solution" appReveal [revealDelay]="100">
+      <span class="eyebrow" style="--eyebrow-color: var(--page-accent)">{{ 'serviceDetail.solutionEyebrow' | translate }}</span>
+      <p>{{ ('serviceItems.' + s.slug + '.solution') | translate }}</p>
+      <p class="muted">{{ ('serviceItems.' + s.slug + '.description') | translate }}</p>
     </div>
   </section>
 
-  <section class="sd-section alt">
-    <div class="container container-narrow">
-      <span class="eyebrow">Nuestra solución</span>
-      <p class="sd-text">{{ service.solution }}</p>
-      <p class="sd-text">{{ service.description }}</p>
-    </div>
+  <!-- Qué incluye -->
+  <section class="container sd-features">
+    <header class="section-head" appReveal>
+      <span class="eyebrow" style="--eyebrow-color: var(--page-accent)">{{ 'serviceDetail.includesEyebrow' | translate }}</span>
+      <h2>{{ 'serviceDetail.featuresHeading' | translate }}</h2>
+    </header>
+    <ul class="feature-grid">
+      <li *ngFor="let f of (('serviceItems.' + s.slug + '.features') | translate); let i = index" appReveal [revealDelay]="i * 60">
+        <span class="f-num">{{ (i + 1) | number: '2.0-0' }}</span>
+        <span>{{ f }}</span>
+      </li>
+    </ul>
   </section>
 
-  <section class="sd-section">
-    <div class="container container-narrow">
-      <span class="eyebrow">Qué incluye</span>
-      <h3>Funcionalidades clave</h3>
-      <ul class="feature-list">
-        <li *ngFor="let f of service.features">
-          <i class="bi bi-check2"></i><span>{{ f }}</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sd-section alt">
-    <div class="container container-narrow">
-      <span class="eyebrow">Stack</span>
-      <h3>Tecnologías que usamos</h3>
-      <div class="tech-list">
-        <span class="tech-tag" *ngFor="let t of service.technologies">{{ t }}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="sd-section" *ngIf="service.faq?.length">
-    <div class="container container-narrow">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h3>Lo que suelen preguntarnos</h3>
-      <div class="faq-list">
-        <details *ngFor="let f of service.faq" class="faq-item">
-          <summary><span>{{ f.q }}</span><i class="bi bi-plus"></i></summary>
-          <p>{{ f.a }}</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="sd-cta">
+  <!-- Prueba: simuladores 3D -->
+  <section class="sd-proof sd-sims" *ngIf="s.slug === 'desarrollo-3d'">
     <div class="container">
-      <div class="cta-box">
-        <h2 class="text-balance">¿Listo para empezar?</h2>
-        <p class="lead">Cuéntanos tu caso y te entregamos una propuesta en 24h.</p>
-        <a routerLink="/contacto" class="btn btn-primary">Cotizar mi proyecto</a>
+      <header class="section-head split" appReveal>
+        <div>
+          <span class="eyebrow" style="--eyebrow-color: var(--c-3d)">{{ 'serviceDetail.proofEyebrow' | translate }}</span>
+          <h2>{{ 'serviceDetail.simsHeading' | translate }}</h2>
+        </div>
+        <p class="lead">{{ 'serviceDetail.simsLead' | translate }}</p>
+      </header>
+
+      <figure class="sims-hero" appReveal>
+        <img src="assets/images/proyectos/cb-3d-banco-automotriz.jpg"
+             [alt]="'serviceDetail.simsImageAlt' | translate"
+             width="1300" height="730" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="sims-grid">
+        <figure class="sim" *ngFor="let x of sims; let i = index" appReveal [revealDelay]="(i % 3) * 70">
+          <img [src]="x.img" [alt]="('sims.altPrefix' | translate) + ' ' + simLabel(x.code) + ': ' + (('sims.names.' + x.code) | translate)"
+               width="640" height="360" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="sim-name">{{ ('sims.names.' + x.code) | translate }}</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="proof-actions">
+        <a [routerLink]="'/proyectos/catblack' | loc" class="btn btn-primary">{{ 'featured.ctaCase' | translate }} <i class="bi bi-arrow-right"></i></a>
+        <a [href]="simsUrl" target="_blank" rel="noopener" class="btn btn-ghost">{{ 'featured.ctaTry' | translate }} <i class="bi bi-box-arrow-up-right"></i></a>
       </div>
     </div>
   </section>
 
-  <section class="related">
+  <!-- Prueba: proyectos -->
+  <section class="sd-proof" *ngIf="s.slug !== 'desarrollo-3d' && proof.length">
     <div class="container">
-      <h3 class="list-title">Otros servicios</h3>
-      <div class="services-grid">
-        <a *ngFor="let r of related" [routerLink]="['/servicios', r.slug]" class="rel-card" [style.--card-accent]="r.color">
-          <div class="service-icon"><i class="bi" [ngClass]="r.icon"></i></div>
-          <h4>{{ r.title }}</h4>
-          <p>{{ r.subtitle }}</p>
+      <header class="section-head" appReveal>
+        <span class="eyebrow" style="--eyebrow-color: var(--page-accent)">{{ 'serviceDetail.proofEyebrow' | translate }}</span>
+        <h2>{{ 'serviceDetail.proofHeading' | translate }}</h2>
+      </header>
+      <div class="proof-grid">
+        <a *ngFor="let p of proof; let i = index" class="proof-card" [routerLink]="['/proyectos', p.slug] | loc" [style.--pc]="p.color"
+           appReveal [revealDelay]="i * 90">
+          <div class="browser">
+            <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">{{ p.domain }}</span></div>
+            <img [src]="p.cover" [alt]="p.name + ': ' + (('projects.items.' + p.slug + '.tagline') | translate)" width="1200" height="750" loading="lazy" decoding="async">
+          </div>
+          <div class="proof-meta">
+            <strong>{{ p.name }}</strong>
+            <span>{{ ('projects.items.' + p.slug + '.tagline') | translate }}</span>
+          </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container sd-faq" *ngIf="(('serviceItems.' + s.slug + '.faq') | translate)?.length">
+    <header class="section-head" appReveal>
+      <span class="eyebrow" style="--eyebrow-color: var(--page-accent)">{{ 'serviceDetail.faqEyebrow' | translate }}</span>
+      <h2>{{ 'serviceDetail.faqHeading' | translate }}</h2>
+    </header>
+    <div class="faq-list" appReveal>
+      <details *ngFor="let f of (('serviceItems.' + s.slug + '.faq') | translate); let i = index" class="faq-item" [open]="i === 0">
+        <summary><span>{{ f.q }}</span><i class="bi bi-plus-lg"></i></summary>
+        <p>{{ f.a }}</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="container sd-cta">
+    <div class="cta-box" appReveal>
+      <h2 class="text-balance">{{ 'serviceDetail.ctaHeading' | translate }}</h2>
+      <p class="lead">{{ 'serviceDetail.ctaLead' | translate }}</p>
+      <div class="cta-actions">
+        <a [routerLink]="'/contacto' | loc" [queryParams]="contactQuery" class="btn btn-primary btn-lg">{{ 'serviceDetail.ctaBtn' | translate }}</a>
+        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relacionados -->
+  <section class="container related">
+    <h3 class="list-title">{{ 'serviceDetail.relatedHeading' | translate }}</h3>
+    <div class="rel-grid">
+      <a *ngFor="let r of related" [routerLink]="['/servicios', r.slug] | loc" class="rel-card" [style.--card-accent]="r.color">
+        <span class="rel-icon"><i class="bi" [ngClass]="r.icon"></i></span>
+        <div>
+          <h4>{{ ('serviceItems.' + r.slug + '.title') | translate }}</h4>
+          <p>{{ ('serviceItems.' + r.slug + '.subtitle') | translate }}</p>
+        </div>
+        <i class="bi bi-arrow-right rel-go"></i>
+      </a>
     </div>
   </section>
 </main>

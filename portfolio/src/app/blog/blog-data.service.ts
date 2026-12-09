@@ -1,21 +1,10 @@
 import { Injectable } from '@angular/core';
+import { SITE_URL } from '../site.config';
+import { AppLang } from '../i18n/translations';
+import { BlogPost } from './blog-post.model';
+import { BLOG_POSTS_EN } from './blog-posts.en';
 
-export interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  category: string;
-  categoryColor: string;
-  author: string;
-  authorRole: string;
-  date: string;
-  readTime: string;
-  image: string;
-  tags: string[];
-  featured: boolean;
-}
+export type { BlogPost } from './blog-post.model';
 
 @Injectable({
   providedIn: 'root'
@@ -24,15 +13,78 @@ export class BlogDataService {
 
   private posts: BlogPost[] = [
     {
+      id: '13',
+      slug: 'simuladores-3d-capacitacion-tecnica',
+      title: 'Simuladores 3D para capacitación técnica: qué son, cuándo convienen y qué aprendimos con Cat Black',
+      excerpt: 'Hicimos 13 simuladores 3D de refrigeración y aire acondicionado que funcionan en el navegador. Te contamos qué es un simulador de capacitación, cuándo vale la pena y qué necesitas para empezar el tuyo.',
+      category: 'Desarrollo 3D',
+      categoryColor: '#34d399',
+      author: 'Kevin Fontt',
+      authorRole: 'CEO & Full Stack Developer',
+      date: '26 de septiembre de 2026',
+      dateISO: '2026-09-26',
+      readTime: '7 min',
+      image: `${SITE_URL}/assets/images/proyectos/cb-3d-banco-automotriz.jpg`,
+      tags: ['Simuladores 3D', 'Capacitación', 'Desarrollo 3D', 'Refrigeración', 'Chile'],
+      featured: true,
+      content: `
+<p>Hay oficios que no se aprenden mirando. Cargar gas refrigerante, hacer vacío o diagnosticar un equipo que no enfría son procedimientos donde el orden de los pasos importa y donde un error con el equipo real sale caro, o es peligroso. Por eso, cuando Cat Black nos pidió una academia para técnicos, los videos no eran suficiente: hacía falta un lugar para practicar.</p>
+
+<h2>Qué es un simulador 3D de capacitación</h2>
+<p>Es una recreación interactiva de un equipo o de un lugar de trabajo donde la persona practica el procedimiento completo: conecta, mide, decide y corrige, sin riesgo de romper nada ni de accidentarse. Los que hacemos funcionan en el navegador, así que se abren desde un link en el computador o el celular, sin instalar nada.</p>
+
+<h2>Lo que aprendimos haciendo 13 simuladores para Cat Black</h2>
+<p>Para Cat Black Academia desarrollamos 13 simuladores publicados de refrigeración y aire acondicionado: desde un banco didáctico de A/C automotriz hasta la instalación de un split y la mantención de un sistema VRF en un edificio de oficinas. Estas fueron las decisiones que más pesaron:</p>
+<ul>
+  <li><strong>Tres modos por práctica.</strong> En Estudiar, el simulador guía paso a paso; en Practicar, deja equivocarse y reparar; en Evaluar, pone nota sin ayudas. Separar los modos permite usar el mismo escenario para aprender y para evaluar.</li>
+  <li><strong>Fallas ocultas.</strong> Cada intento puede traer una falla distinta. Así nadie aprueba memorizando la secuencia: hay que leer los instrumentos y decidir.</li>
+  <li><strong>Equipos a tamaño real.</strong> Autos, splits, compresores y edificios modelados con sus piezas en el lugar correcto, para que lo practicado se parezca a lo que el técnico verá en terreno.</li>
+  <li><strong>Sin instalación.</strong> Todo corre en el navegador. En una academia en línea esto es clave: el alumno entra con su cuenta y practica.</li>
+</ul>
+
+<h2>Cuándo conviene un simulador 3D (y cuándo no)</h2>
+<p>Conviene cuando:</p>
+<ul>
+  <li>El procedimiento tiene pasos que se pueden hacer mal y equivocarse con el equipo real es caro o peligroso.</li>
+  <li>Necesitas capacitar a muchas personas y no tienes equipos o instructores para todos.</li>
+  <li>Quieres evaluar de forma pareja: el mismo escenario, las mismas reglas y un registro de cómo le fue a cada persona.</li>
+  <li>Vendes un producto técnico y a tus clientes les cuesta entender cómo se instala o se usa.</li>
+</ul>
+<p>No conviene cuando el contenido cambia todas las semanas, cuando basta con una guía con fotos, o cuando el objetivo es solo mostrar algo de forma atractiva: para eso un video o un visualizador 3D simple es más rápido de hacer y cumple.</p>
+
+<h2>Qué necesitas para empezar</h2>
+<ol>
+  <li><strong>El procedimiento escrito</strong>, aunque sea en borrador: los pasos, los errores típicos y cómo se detectan.</li>
+  <li><strong>Referencias del equipo</strong>: fotos, medidas, planos o acceso al equipo real para modelarlo con fidelidad.</li>
+  <li><strong>Una persona que domine el oficio</strong> y revise que cada paso y cada falla se comporten como en la realidad.</li>
+  <li><strong>Dónde va a vivir</strong>: tu sitio web, tu tienda o tu plataforma de cursos.</li>
+</ol>
+
+<h2>Cómo lo trabajamos</h2>
+<p>Partimos con un solo escenario, el más importante, y lo llevamos hasta el final: modelado, interacción, modos de práctica y evaluación. Con ese primer simulador funcionando, tu equipo lo prueba, ajustamos y recién entonces sumamos los siguientes. Es la forma de avanzar rápido sin apostar todo de una vez.</p>
+<p>Si quieres ver un ejemplo real, los simuladores de Cat Black están publicados en <a href="https://catblackcl.cl/catblack-academia/simuladores" target="_blank" rel="noopener">catblackcl.cl</a>, y en nuestro <a href="/proyectos/catblack">caso de estudio</a> contamos cómo se armó el proyecto completo.</p>
+<p><strong>¿Tienes un procedimiento que se aprendería mejor practicando? <a href="/servicios/desarrollo-3d">Conversemos sobre tu proyecto 3D</a>.</strong></p>
+
+<h2>Preguntas frecuentes</h2>
+<h3>¿Un simulador 3D necesita lentes de realidad virtual?</h3>
+<p>No. Los que hacemos funcionan en el navegador del computador o del celular, con mouse o con el dedo.</p>
+<h3>¿Cuánto tarda hacer un simulador?</h3>
+<p>Depende de cuántos equipos haya que modelar y de cuántos pasos y fallas tenga el procedimiento. Por eso partimos con un escenario: te da una referencia concreta de tiempos antes de comprometer el resto.</p>
+<h3>¿Se puede conectar con mi plataforma de cursos?</h3>
+<p>Sí. En Cat Black los simuladores viven dentro de la academia, con las cuentas de los alumnos, y el modo Evaluar entrega una nota.</p>
+      `
+    },
+    {
       id: '1',
       slug: 'como-desarrollar-negocio-online-chile-2026',
       title: 'Cómo Desarrollar un Negocio Online en Chile 2026',
-      excerpt: 'Guía colaborativa para lanzar y escalar tu empresa digital en Chile. Descubre las estrategias, herramientas y consideraciones legales que necesitas en el ecosistema chileno de 2026.',
+      excerpt: 'Guía práctica para lanzar y escalar tu empresa digital en Chile: estrategias, herramientas y consideraciones legales clave en el ecosistema chileno de 2026.',
       category: 'Negocios Digitales',
       categoryColor: '#00bcd4',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Full Stack Developer',
-      date: '15 de Enero, 2026',
+      date: '15 de enero de 2026',
+      dateISO: '2026-01-15',
       readTime: '12 min',
       image: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=800&q=80',
       tags: ['Negocios', 'Chile', 'E-commerce', 'Emprendimiento', 'Digital'],
@@ -64,7 +116,7 @@ export class BlogDataService {
   <li><strong>E-commerce B2C (Tienda Online):</strong> Considera una solución custom con Angular/React + backend en Node.js o Laravel. Evita plataformas que cobran comisión por venta si tienes volumen considerable.</li>
   <li><strong>Marketplace:</strong> Necesitarás una arquitectura <strong>multitenant</strong> robusta que permita a múltiples vendedores operar bajo tu plataforma.</li>
   <li><strong>SaaS:</strong> El modelo más escalable en 2026. Cobra mensualidad y crece de forma predecible.</li>
-  <li><strong>App Móvil:</strong> Considera en iOS y Android desde el lanzamiento. Las apps con notificaciones push tienen tasas de retención hasta 3x superiores.</li>
+  <li><strong>App Móvil:</strong> Considera lanzar en iOS y Android desde el primer día. Las apps con notificaciones push tienen tasas de retención hasta 3 veces superiores.</li>
 </ul>
 
 <h2>4. Medios de Pago en Chile 2026</h2>
@@ -107,7 +159,7 @@ export class BlogDataService {
 </ul>
 
 <h2>Conclusión</h2>
-<p>Desarrollar un negocio online exitoso en Chile en 2026 requiere una combinación de tecnología sólida, estrategia digital inteligente y metodología ágil. En <strong>Fonttech</strong> ayudamos a emprendedores y empresas a convertir sus ideas en productos digitales rentables y escalables. Desde el desarrollo hasta el lanzamiento y el crecimiento.</p>
+<p>Desarrollar un negocio online exitoso en Chile en 2026 requiere una combinación de tecnología sólida, estrategia digital inteligente y metodología ágil. En <strong>FontTech</strong> ayudamos a emprendedores y empresas a convertir sus ideas en productos digitales rentables y escalables. Desde el desarrollo hasta el lanzamiento y el crecimiento.</p>
 <p><strong>¿Listo para comenzar? Contáctanos y cotiza tu proyecto hoy mismo.</strong></p>
       `
     },
@@ -115,12 +167,13 @@ export class BlogDataService {
       id: '2',
       slug: 'beneficios-agente-ia-en-tu-sistema-2026',
       title: 'Beneficios de un Agente IA en tu Sistema 2026',
-      excerpt: 'Los agentes de Inteligencia Artificial ya no son ciencia ficción. En 2026, son una ventaja competitiva real. Descubre cómo pueden transformar tu negocio, reducir costos y multiplicar tu productividad.',
+      excerpt: 'En 2026 los agentes de IA son una ventaja competitiva concreta: atienden clientes 24/7, automatizan procesos repetitivos y reducen costos operativos. Te contamos cómo funcionan y cuánto puedes ahorrar, con cifras reales.',
       category: 'Inteligencia Artificial',
       categoryColor: '#00e676',
       author: 'Kevin Fontt',
       authorRole: 'CEO & AI Solutions Architect',
-      date: '8 de Febrero, 2026',
+      date: '8 de febrero de 2026',
+      dateISO: '2026-02-08',
       readTime: '10 min',
       image: 'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80',
       tags: ['Inteligencia Artificial', 'Automatización', 'Agentes IA', 'Productividad', 'Tecnología'],
@@ -186,7 +239,7 @@ export class BlogDataService {
 </ul>
 
 <h2>6. ROI Real: ¿Cuánto Puedes Ahorrar?</h2>
-<p>Caso real con cliente Fonttech (PYME con 15 empleados):</p>
+<p>Ejemplo ilustrativo: lo que puede lograr una PYME de 15 empleados con un Agente IA bien implementado:</p>
 <ul>
   <li>Reducción en costos de soporte: <strong>$2.400.000 CLP/mes</strong></li>
   <li>Tiempo ahorrado en tareas manuales: <strong>320 horas/mes</strong></li>
@@ -196,11 +249,11 @@ export class BlogDataService {
 <p>Inversión en implementación: <strong>recuperada en 4 meses</strong>.</p>
 
 <h2>7. Cómo Implementar un Agente IA en tu Negocio</h2>
-<p>El proceso que seguimos en Fonttech:</p>
+<p>El proceso que seguimos en FontTech:</p>
 <ol>
   <li><strong>Diagnóstico:</strong> Identificamos los procesos con mayor potencial de automatización en tu empresa</li>
   <li><strong>Diseño:</strong> Definimos la arquitectura del agente, flujos de conversación y casos de uso</li>
-  <li><strong>Desarrollo:</strong> Construimos el agente con GPT-4, Claude u otros LLMs según el caso</li>
+  <li><strong>Desarrollo:</strong> Construimos el agente con modelos de OpenAI, Anthropic o Google, según lo que tu caso y tu presupuesto necesiten</li>
   <li><strong>Integración:</strong> Conectamos con tus sistemas via APIs</li>
   <li><strong>Entrenamiento:</strong> Personalizamos con tu base de conocimiento empresarial</li>
   <li><strong>Lanzamiento y Monitoreo:</strong> Medimos resultados y optimizamos continuamente</li>
@@ -220,7 +273,8 @@ export class BlogDataService {
       categoryColor: '#ff5722',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Software Consultant',
-      date: '22 de Enero, 2026',
+      date: '22 de enero de 2026',
+      dateISO: '2026-01-22',
       readTime: '8 min',
       image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80',
       tags: ['Consejos', 'Seguridad', 'Desarrollo de Software', 'Contratos', 'Due Diligence'],
@@ -254,7 +308,7 @@ export class BlogDataService {
 <ul>
   <li><strong>30% al inicio</strong> (para cubrir costo de diseño y estructura inicial)</li>
   <li><strong>30% al completar hito 1</strong> (generalmente el 50% del desarrollo)</li>
-  <li><strong>30% al completar hito 2</strong> (producto terminado, lista para lanzamiento)</li>
+  <li><strong>30% al completar hito 2</strong> (producto terminado, listo para lanzamiento)</li>
   <li><strong>10% al mes después del lanzamiento</strong> (cuando se confirma que todo funciona correctamente en producción)</li>
 </ul>
 
@@ -279,20 +333,18 @@ export class BlogDataService {
 </ul>
 
 <h2>Una Empresa Seria: Cómo la Reconoces</h2>
-<p>En <strong>Fonttech</strong>, operamos con total transparencia:</p>
+<p>En <strong>FontTech</strong>, operamos con total transparencia:</p>
 <ul>
   <li>✅ Empresa constituida en Chile con RUT propio</li>
   <li>✅ Portafolio completo y referencias disponibles</li>
   <li>✅ Contrato formal antes de iniciar cualquier proyecto</li>
   <li>✅ Acceso a repositorio desde el primer commit</li>
-  <li>✅ Reuniones semanales de avance</li>
-  <li>✅ Garantía de 90 días post-entrega</li>
   <li>✅ Código limpio, documentado y de tu propiedad</li>
 </ul>
 
 <h2>Conclusión</h2>
 <p>Contratar desarrollo de software es una inversión importante. No la gastes mal. Con los criterios de esta guía puedes reducir dramáticamente el riesgo de ser estafado y asegurarte de contratar a un partner tecnológico que realmente cumpla.</p>
-<p><strong>¿Tienes dudas sobre tu próximo proyecto? Contáctanos y te asesoramos sin costo.</strong></p>
+<p><strong>¿Tienes un proyecto en mente? <a href="/contacto">Escríbenos y lo cotizamos</a>.</strong></p>
       `
     },
     {
@@ -304,7 +356,8 @@ export class BlogDataService {
       categoryColor: '#9c27b0',
       author: 'Kevin Fontt',
       authorRole: 'Full Stack Developer & E-commerce Specialist',
-      date: '3 de Febrero, 2026',
+      date: '3 de febrero de 2026',
+      dateISO: '2026-02-03',
       readTime: '11 min',
       image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',
       tags: ['E-commerce', 'Tienda Online', 'Ventas', 'UX/UI', 'Pagos Digitales'],
@@ -319,7 +372,7 @@ export class BlogDataService {
 <p>Google y los usuarios penalizan las webs lentas. Tu tienda debe:</p>
 <ul>
   <li>Cargar en menos de <strong>2.5 segundos</strong> (LCP)</li>
-  <li>Tener un FID inferior a <strong>100ms</strong></li>
+  <li>Tener un INP inferior a <strong>200ms</strong> (la métrica que reemplazó al FID)</li>
   <li>CLS menor a <strong>0.1</strong> (sin saltos visuales)</li>
   <li>Imágenes en formato WebP o AVIF</li>
   <li>CDN para entregar assets desde servidores cercanos al usuario</li>
@@ -374,7 +427,7 @@ export class BlogDataService {
 <ul>
   <li>Sistema de stock en tiempo real</li>
   <li>Alertas de bajo inventario automatizadas</li>
-  <li>Integración con Chilepost, Starken, Chilexpress, DHL para cálculo automático de envíos</li>
+  <li>Integración con Correos de Chile, Starken, Chilexpress o Blue Express para cálculo automático de envíos</li>
   <li>Tracking de envíos visible para el cliente</li>
   <li>Política de devoluciones clara y fácil de ejecutar</li>
 </ul>
@@ -409,7 +462,8 @@ export class BlogDataService {
       categoryColor: '#2979ff',
       author: 'Kevin Fontt',
       authorRole: 'Mobile Developer & Tech Lead',
-      date: '10 de Febrero, 2026',
+      date: '10 de febrero de 2026',
+      dateISO: '2026-02-10',
       readTime: '13 min',
       image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80',
       tags: ['Apps Móviles', 'Android', 'iOS', 'React Native', 'Flutter', 'UX Mobile'],
@@ -504,14 +558,14 @@ export class BlogDataService {
 
 <h2>Presupuesto Referencial 2026</h2>
 <ul>
-  <li><strong>App MVP básica:</strong> desde $2.500.000 CLP</li>
-  <li><strong>App con backend completo + integraciones:</strong> desde $5.000.000 CLP</li>
-  <li><strong>App marketplace compleja:</strong> desde $12.000.000 CLP</li>
+  <li><strong>App MVP básica:</strong> desde $3.500.000 CLP</li>
+  <li><strong>App con backend completo + integraciones:</strong> desde $7.000.000 CLP</li>
+  <li><strong>App marketplace compleja:</strong> desde $16.000.000 CLP</li>
 </ul>
 
 <h2>Conclusión</h2>
-<p>Crear una app profesional requiere proceso, no solo código. En Fonttech desarrollamos apps móviles nativas y multiplataforma con foco en conversión, retención y escalabilidad. Desde el diseño UX/UI hasta la publicación y growth.</p>
-<p><strong>¿Tienes una idea para una app? Cotiza gratis con nosotros hoy.</strong></p>
+<p>Crear una app profesional requiere proceso, no solo código. En FontTech desarrollamos apps móviles nativas y multiplataforma con foco en conversión, retención y escalabilidad. Desde el diseño UX/UI hasta la publicación y growth.</p>
+<p><strong>¿Tienes una idea para una app? <a href="/contacto">Cuéntanosla</a>. Respondemos en menos de 1 hora hábil.</strong></p>
       `
     },
     {
@@ -523,7 +577,8 @@ export class BlogDataService {
       categoryColor: '#ff9800',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Product Strategist',
-      date: '28 de Enero, 2026',
+      date: '28 de enero de 2026',
+      dateISO: '2026-01-28',
       readTime: '9 min',
       image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80',
       tags: ['Emprendimiento', 'Startups', 'MVP', 'Lean', 'Validación', 'Negocios'],
@@ -577,15 +632,15 @@ export class BlogDataService {
   <li><strong>Hacker:</strong> El developer que construye el producto</li>
   <li><strong>Designer:</strong> El que crea experiencias que la gente ama</li>
 </ul>
-<p>Si no tienes equipo completo, considera un partner de desarrollo como Fonttech para el componente tecnológico mientras tú te concentras en ventas y clientes.</p>
+<p>Si no tienes equipo completo, considera un partner de desarrollo como FontTech para el componente tecnológico mientras tú te concentras en ventas y clientes.</p>
 
 <h2>Paso 6: Financiamiento</h2>
 <p>Opciones para el mercado chileno en 2026:</p>
 <ul>
-  <li><strong>Bootstrapping:</strong> Crecer con tus propios recursos. Más lento pero mantenes control total.</li>
+  <li><strong>Bootstrapping:</strong> Crecer con tus propios recursos. Más lento, pero mantienes el control total.</li>
   <li><strong>CORFO:</strong> Capital Semilla, subsidios y programas de apoyo a emprendedores</li>
-  <li><strong>Incubadoras:</strong> StartUp Chile, UTFSM Ventures, PUC Incuba</li>
-  <li><strong>Angel Investors:</strong> Red de inversionistas ángel en Chile. Busca en Todos X Chile</li>
+  <li><strong>Incubadoras y aceleradoras:</strong> Start-Up Chile (CORFO), 3IE de la UTFSM, Incuba UC</li>
+  <li><strong>Inversionistas ángeles:</strong> Redes como ChileGlobal Angels conectan startups en etapa temprana con inversionistas</li>
   <li><strong>Venture Capital:</strong> Para cuando ya tienes tracción probada</li>
 </ul>
 
@@ -613,8 +668,8 @@ export class BlogDataService {
 <blockquote><em>"Si no te da vergüenza la primera versión de tu producto, es que lanzaste demasiado tarde."</em> — Reid Hoffman, co-founder de LinkedIn</blockquote>
 
 <h2>Conclusión</h2>
-<p>Hacer real tu idea de negocio es un proceso iterativo que combina validación rápida, construcción ágil y ventas proactivas. En Fonttech hemos acompañado a múltiples emprendedores desde la idea hasta el producto en producción. Somos tu equipo de tecnología.</p>
-<p><strong>¿Tienes una idea? Cuéntanosla. Primera consulta sin costo.</strong></p>
+<p>Hacer real tu idea de negocio es un proceso iterativo que combina validación rápida, construcción ágil y ventas proactivas. En FontTech hemos acompañado a múltiples emprendedores desde la idea hasta el producto en producción. Somos tu equipo de tecnología.</p>
+<p><strong>¿Tienes una idea? <a href="/contacto">Cuéntanosla</a>.</strong></p>
       `
     },
     {
@@ -626,7 +681,8 @@ export class BlogDataService {
       categoryColor: '#ff9800',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Software Consultant',
-      date: '1 de Marzo, 2026',
+      date: '3 de marzo de 2026',
+      dateISO: '2026-03-03',
       readTime: '9 min',
       image: 'https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=800&q=80',
       tags: ['Consultoría', 'Freelance', 'Agencia', 'Precios', 'Chile'],
@@ -634,10 +690,10 @@ export class BlogDataService {
       content: `
 <p>Cada semana recibimos la misma pregunta de gerentes generales y dueños de Pymes en Chile: <strong>"¿Me conviene contratar a un freelance o a una agencia de desarrollo de software?"</strong></p>
 <p>La respuesta honesta es: <em>depende.</em> La pregunta correcta no es cuál opción es más barata, sino <strong>qué nivel de riesgo y velocidad soporta tu negocio hoy</strong>.</p>
-<p>En Fonttech ofrecemos ambos modelos. Por eso podemos hablar con total transparencia — sin conflicto de interés — sobre cuándo cada uno tiene sentido.</p>
+<p>En FontTech ofrecemos ambos modelos. Por eso podemos hablar con total transparencia — sin conflicto de interés — sobre cuándo cada uno tiene sentido.</p>
 
 <h2>El Desarrollador Freelance (Arquitecto Consultor Senior)</h2>
-<p>Olvidate del estereotipo del freelance que desaparece después del primer pago. Estamos hablando de un perfil completamente distinto: un <strong>consultor fullstack senior o arquitecto de software</strong> con 8 o más años de experiencia, que trabaja con pocos clientes simultáneamente y se involucra profundamente en tu proyecto.</p>
+<p>Olvídate del estereotipo del freelance que desaparece después del primer pago. Estamos hablando de un perfil completamente distinto: un <strong>consultor fullstack senior o arquitecto de software</strong> con 8 o más años de experiencia, que trabaja con pocos clientes simultáneamente y se involucra profundamente en tu proyecto.</p>
 <p>Este profesional puede diseñar la arquitectura de tu sistema, revisar seguridad, construir un MVP funcional o auditar el código de tu equipo interno.</p>
 
 <h3>¿Cuándo tiene sentido contratar un Freelance Senior?</h3>
@@ -671,7 +727,7 @@ export class BlogDataService {
 
 <h3>Precios de una Agencia de Desarrollo de Software en Chile 2026</h3>
 <ul>
-  <li><strong>Proyecto cerrado básico</strong> (web app o app móvil MVP): desde <strong>$12.000.000 CLP</strong></li>
+  <li><strong>Proyecto cerrado básico</strong> (web app o app móvil MVP): desde <strong>$8.000.000 CLP</strong></li>
   <li><strong>Plataforma media con integraciones</strong> (pagos, APIs, panel admin): entre <strong>$15.000.000 y $22.000.000 CLP</strong></li>
   <li><strong>Producto complejo</strong> (marketplace, SaaS multitenant, sistema empresarial): <strong>$25.000.000 a $50.000.000+ CLP</strong></li>
   <li><strong>Retainer de mantenimiento y crecimiento:</strong> desde $2.800.000 CLP/mes</li>
@@ -688,7 +744,7 @@ export class BlogDataService {
   <tr>
     <td><strong>Inversión Inicial</strong></td>
     <td>$2.500.000 – $8.000.000 CLP</td>
-    <td>$12.000.000 – $50.000.000+ CLP</td>
+    <td>$8.000.000 – $50.000.000+ CLP</td>
   </tr>
   <tr>
     <td><strong>Velocidad de Ejecución</strong></td>
@@ -725,12 +781,12 @@ export class BlogDataService {
 <h2>No Hay Opción Incorrecta, Solo Mala Alineación</h2>
 <p>Un freelance senior entregando un MVP en 6 semanas puede tener mejor retorno de inversión que una agencia cobrando $20 millones por el mismo alcance. Y una agencia con equipo completo puede salvar un proyecto crítico que un solo developer nunca terminaría a tiempo.</p>
 <p>El error fatal es elegir por precio sin considerar el <strong>costo total del riesgo</strong>: ¿cuánto le cuesta a tu empresa llegar tarde al mercado? ¿Cuánto vale perder un cliente corporativo por un sistema que falló?</p>
-<p>En <strong>Fonttech</strong> ofrecemos ambos modelos. Podemos ser tu consultor senior de confianza para un MVP lean, o desplegar nuestro equipo completo para un producto de misión crítica.</p>
+<p>En <strong>FontTech</strong> ofrecemos ambos modelos. Podemos ser tu consultor senior de confianza para un MVP lean, o desplegar nuestro equipo completo para un producto de misión crítica.</p>
 
 <h2>¿No sabes cuál modelo te conviene? Hablemos.</h2>
-<p>Agenda una <strong>Consultoría de diagnóstico técnico de 20 minutos, sin costo</strong>. Analizamos tu idea, tu presupuesto y tu plazo, y te recomendamos honestamente qué camino tomar — aunque eso signifique que no somos la mejor opción para ti.</p>
+<p>Escríbenos y coordinamos una reunión corta para revisar tu idea, tus objetivos y tu plazo, y cotizar tu proyecto.</p>
 <p>Porque preferimos ganarte como cliente en el proyecto correcto, que perderte en el proyecto equivocado.</p>
-<p><strong>→ <a href="/#contacto">Agendar consultoría gratuita de 20 minutos</a></strong></p>
+<p><strong>→ <a href="/contacto">Cotizar mi proyecto</a></strong></p>
       `
     },
     {
@@ -742,7 +798,8 @@ export class BlogDataService {
       categoryColor: '#ff9800',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Software Architect',
-      date: '1 de Marzo, 2026',
+      date: '17 de marzo de 2026',
+      dateISO: '2026-03-17',
       readTime: '10 min',
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
       tags: ['Consultoría', 'Página Web', 'App Web', 'Precios', 'Chile', 'UX'],
@@ -769,7 +826,7 @@ export class BlogDataService {
   <li>Sitio de presentación de una startup antes de tener producto</li>
   <li>Portal institucional sin área privada de usuarios</li>
 </ul>
-<p>Una página web bien construida puede tener formularios de contacto, integración con Google Analytics, básico chat de WhatsApp y un diseño moderno responsive. Pero el usuario nunca <em>hace</em> nada dentro del sistema: solo <em>lee</em>.</p>
+<p>Una página web bien construida puede tener formularios de contacto, integración con Google Analytics, un chat básico de WhatsApp y un diseño moderno y responsive. Pero el usuario nunca <em>hace</em> nada dentro del sistema: solo <em>lee</em>.</p>
 
 <h2>¿Qué es una Aplicación Web? (El Motor de tu Negocio)</h2>
 <p>Una aplicación web es <strong>un software interactivo que vive en la nube</strong>. Aquí los usuarios no solo leen — <strong>hacen cosas</strong>: crean cuentas, suben archivos, realizan pagos, gestionan inventario, emiten documentos, se comunican en tiempo real.</p>
@@ -801,7 +858,7 @@ export class BlogDataService {
 <ul>
   <li><strong>Arquitectura segura desde el diseño</strong> (Secure by Design): autenticación, autorización, manejo de sesiones</li>
   <li><strong>Protección de datos sensibles</strong>: RUTs, tarjetas bancarias, historial médico, contraseñas cifradas (bcrypt, Argon2)</li>
-  <li><strong>Cumplimiento normativo chileno</strong>: Ley 19.628 de Protección de Datos Personales y adaptación a la Ley Marco de Ciberseguridad 2024</li>
+  <li><strong>Cumplimiento normativo chileno</strong>: Ley 21.719 de Protección de Datos Personales (moderniza el régimen de la Ley 19.628; plena vigencia en diciembre de 2026) y Ley Marco de Ciberseguridad (Ley 21.663)</li>
   <li><strong>Pentesting y análisis OWASP Top 10</strong> antes del lanzamiento</li>
   <li><strong>Cifrado en tránsito y en reposo</strong> para datos críticos</li>
   <li><strong>Logging y monitoreo de anomalías</strong> en tiempo real</li>
@@ -869,13 +926,12 @@ export class BlogDataService {
 <h2>Conclusión: Invertir en lo Equivocado Siempre Sale Caro</h2>
 <p>Contratar una página web cuando necesitas una aplicación significa que en 6 meses tendrás que tirar todo y empezar de cero. Y contratar una aplicación web compleja cuando solo necesitas una vitrina digital significa desperdiciar presupuesto valioso que tu empresa necesita en otra parte.</p>
 <p>La diferencia la hace un diagnóstico técnico honesto <strong>antes</strong> de escribir la primera línea de código.</p>
-<p>En <strong>Fonttech</strong>, antes de cualquier cotización hacemos exactamente eso: un análisis de tu caso real, con preguntas concretas sobre tus usuarios, tus integraciones y tu modelo de negocio. Sin asumir, sin adivinar.</p>
+<p>En <strong>FontTech</strong>, antes de cualquier cotización hacemos exactamente eso: un análisis de tu caso real, con preguntas concretas sobre tus usuarios, tus integraciones y tu modelo de negocio. Sin asumir, sin adivinar.</p>
 
 <h2>No Adivines la Tecnología que Necesitas</h2>
-<p><strong>Agenda una asesoría técnica gratuita de 20 minutos con nuestros arquitectos de software.</strong></p>
-<p>Te diremos exactamente si necesitas una página web ágil o una aplicación web robusta, qué tecnologías recomendamos según tu caso específico, cuánto costaría construirla y en cuánto tiempo la tendrías funcionando.</p>
-<p>Sin compromiso. Sin letra chica. Solo orientación técnica honesta.</p>
-<p><strong>→ <a href="/#contacto">Agendar asesoría gratuita →</a></strong></p>
+<p><strong>Escríbenos y coordinamos una reunión corta para revisar tu proyecto y cotizarlo.</strong></p>
+<p>Te diremos si necesitas una página web ágil o una aplicación web robusta, qué conviene según tu caso y en cuánto tiempo la tendrías funcionando.</p>
+<p><strong>→ <a href="/contacto">Cotizar mi proyecto</a></strong></p>
       `
     },
     {
@@ -884,10 +940,12 @@ export class BlogDataService {
       title: '¿Cuánto Cuesta Hacer una App Móvil en Chile 2026?',
       excerpt: 'Precios reales, tiempos de desarrollo y qué factores cambian radicalmente el presupuesto. La guía más directa del mercado chileno para que llegues a cotizar con los números correctos.',
       category: 'Precios & Presupuestos',
+      pricing: true,
       categoryColor: '#2979ff',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Mobile Architect',
-      date: '1 de Marzo, 2026',
+      date: '7 de abril de 2026',
+      dateISO: '2026-04-07',
       readTime: '10 min',
       image: 'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=800&q=80',
       tags: ['App Móvil', 'Precios', 'iOS', 'Android', 'Chile', 'Flutter'],
@@ -999,8 +1057,8 @@ export class BlogDataService {
 
 <h2>¿Cuánto Costaría tu App Específica?</h2>
 <p>No existe una calculadora que reemplace una conversación técnica real. El precio justo de tu app depende de tus usuarios, tu modelo de negocio, tus integraciones y tu fecha límite real.</p>
-<p>En <strong>Fonttech</strong> desarrollamos apps móviles con Flutter y React Native para empresas chilenas de todos los tamaños. Antes de cualquier cotización, hacemos un diagnóstico técnico gratuito de 20 minutos donde evaluamos tu caso concreto y te entregamos un rango de inversión realista.</p>
-<p><strong>→ <a href="/#contacto">Agenda tu diagnóstico técnico gratuito →</a></strong></p>
+<p>En <strong>FontTech</strong> desarrollamos apps móviles para empresas chilenas de todos los tamaños. Antes de cualquier propuesta, revisamos tu caso en una reunión corta.</p>
+<p><strong>→ <a href="/contacto">Cotizar mi app</a></strong></p>
       `
     },
     {
@@ -1009,10 +1067,12 @@ export class BlogDataService {
       title: '¿Cuánto Cuesta una Página Web Profesional en Chile 2026?',
       excerpt: 'Los precios reales del mercado chileno, qué incluye cada rango, por qué las cotizaciones varían tanto y cómo no pagar de más ni de menos por tu sitio web corporativo.',
       category: 'Precios & Presupuestos',
+      pricing: true,
       categoryColor: '#2979ff',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Full Stack Developer',
-      date: '1 de Marzo, 2026',
+      date: '28 de abril de 2026',
+      dateISO: '2026-04-28',
       readTime: '9 min',
       image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
       tags: ['Página Web', 'Precios', 'SEO', 'Chile', 'WordPress', 'Custom'],
@@ -1124,8 +1184,8 @@ export class BlogDataService {
 
 <h2>El Precio Correcto es el que Devuelve la Inversión</h2>
 <p>Una web de $2.000.000 CLP que genera 5 nuevos clientes al mes con ticket promedio de $500.000 CLP se paga en su primer mes. Una web de $400.000 CLP que nadie encuentra en Google no se paga nunca.</p>
-<p>En <strong>Fonttech</strong> desarrollamos páginas web corporativas y e-commerce con foco en rendimiento, SEO técnico y diseño orientado a conversión. Antes de cotizarte, entendemos tu negocio, tu competencia y tus objetivos.</p>
-<p><strong>→ <a href="/#contacto">Solicita tu cotización gratuita →</a></strong></p>
+<p>En <strong>FontTech</strong> desarrollamos páginas web corporativas y e-commerce con foco en rendimiento, SEO técnico y diseño orientado a conversión. Antes de cotizarte, entendemos tu negocio, tu competencia y tus objetivos.</p>
+<p><strong>→ <a href="/contacto">Cuéntanos tu proyecto →</a></strong></p>
       `
     },
     {
@@ -1134,10 +1194,12 @@ export class BlogDataService {
       title: '¿Cuánto Cobra un Desarrollador Web Freelance vs una Agencia en Chile 2026?',
       excerpt: 'Las tarifas reales del mercado chileno, qué incluye cada modelo, cuándo un freelance te sale más caro que una agencia y cómo comparar cotizaciones que parecen incomparables.',
       category: 'Precios & Presupuestos',
+      pricing: true,
       categoryColor: '#2979ff',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Software Consultant',
-      date: '1 de Marzo, 2026',
+      date: '19 de mayo de 2026',
+      dateISO: '2026-05-19',
       readTime: '8 min',
       image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80',
       tags: ['Freelance', 'Agencia', 'Precios', 'Desarrollador Web', 'Chile'],
@@ -1215,7 +1277,7 @@ export class BlogDataService {
 <p>Un freelance junior cotiza tu sistema en $1.200.000 CLP. Una agencia lo cotiza en $12.000.000 CLP. ¿El freelance es la opción racional?</p>
 <p>Solo si el proyecto se completa. La realidad del mercado:</p>
 <ul>
-  <li>El <strong>42% de los proyectos contratados con freelancers junior</strong> en Chile en 2026 no se terminan en el plazo pactado o no se terminan.</li>
+  <li>Una parte importante de los proyectos contratados con freelancers junior no se entrega en el plazo pactado, o simplemente no se entrega nunca. Lo vemos seguido: buena parte de los clientes que nos llegan traen proyectos a medio construir.</li>
   <li>El costo de retomar un proyecto sin terminar y entregárselo a otro proveedor es entre el 60% y 120% del costo original.</li>
   <li>El daño reputacional, las oportunidades de negocio perdidas y el estrés del equipo interno no aparecen en ninguna cotización.</li>
 </ul>
@@ -1249,7 +1311,7 @@ export class BlogDataService {
 </ol>
 
 <h2>El Modelo Híbrido: Lo Mejor de Ambos Mundos</h2>
-<p>En Fonttech operamos con un modelo flexible que muchos clientes en Chile encuentran ideal:</p>
+<p>En FontTech operamos con un modelo flexible que muchos clientes en Chile encuentran ideal:</p>
 <ul>
   <li>Para proyectos medianos: <strong>un consultor senior responsable + equipo de apoyo según demanda</strong></li>
   <li>Para proyectos grandes: <strong>equipo multidisciplinario completo con PM dedicado</strong></li>
@@ -1258,8 +1320,8 @@ export class BlogDataService {
 <p>El resultado es la calidad de una agencia con la agilidad y comunicación directa de un desarrollador web freelance senior.</p>
 
 <h2>¿Cuánto Costaría tu Proyecto Específico?</h2>
-<p>No hay atajos. El precio justo requiere entender tu caso real: qué construir, para quién, cuándo y bajo qué restricciones técnicas. Eso lo hacemos en 20 minutos sin costo.</p>
-<p><strong>→ <a href="/#contacto">Solicita tu diagnóstico y cotización →</a></strong></p>
+<p>No hay atajos. El precio justo requiere entender tu caso real: qué construir, para quién, cuándo y bajo qué restricciones técnicas. Por eso, antes de cotizar, revisamos tu proyecto en una reunión corta.</p>
+<p><strong>→ <a href="/contacto">Cuéntanos tu proyecto →</a></strong></p>
       `
     },
     {
@@ -1271,7 +1333,8 @@ export class BlogDataService {
       categoryColor: '#00e676',
       author: 'Kevin Fontt',
       authorRole: 'CEO & Software Architect',
-      date: '1 de Marzo, 2026',
+      date: '9 de junio de 2026',
+      dateISO: '2026-06-09',
       readTime: '11 min',
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
       tags: ['Transformación Digital', 'Web App', 'Excel', 'PYME', 'Automatización', 'Chile'],
@@ -1307,7 +1370,7 @@ export class BlogDataService {
 <p><strong>Después:</strong> Sistema web con gestión de stock en tiempo real, portal de pedidos para clientes B2B, integración SII para emisión automática de DTE, alertas de reposición automáticas. Errores de despacho: 0 en los primeros 3 meses.</p>
 
 <h2>El Costo Real de No Hacer Nada</h2>
-<p>Muchas empresas postegan la decisión porque "por ahora funciona". Pero hay un costo real que no aparece en ningún balance:</p>
+<p>Muchas empresas postergan la decisión porque "por ahora funciona". Pero hay un costo real que no aparece en ningún balance:</p>
 <ul>
   <li><strong>Costo de errores humanos recurrentes:</strong> descuadres, clientes mal facturados, inventario incorrecto.</li>
   <li><strong>Costo de tiempo improductivo:</strong> horas de trabajo humano en tareas que un sistema haría en milisegundos.</li>
@@ -1376,9 +1439,9 @@ export class BlogDataService {
 
 <h2>El Salto No Tiene que Ser un Salto al Vacío</h2>
 <p>La transformación digital no es una decisión de una sola vez. Es un proceso incremental que, bien guiado, transforma cómo opera tu empresa sin interrumpir lo que ya funciona.</p>
-<p>En <strong>Fonttech</strong> acompañamos a Pymes y empresas medianas chilenas en este proceso desde el diagnóstico hasta el sistema en producción, con metodología ágil por módulos y acompañamiento continuo post-lanzamiento.</p>
+<p>En <strong>FontTech</strong> acompañamos a Pymes y empresas medianas chilenas en este proceso desde el diagnóstico hasta el sistema en producción, con metodología ágil por módulos.</p>
 <p>Si tienes 3 o más de las señales de alerta que listamos al inicio, el momento es ahora.</p>
-<p><strong>→ <a href="/#contacto">Agenda una consultoría de diagnóstico gratuita de 20 min →</a></strong></p>
+<p><strong>→ <a href="/servicios/consultoria-tecnologica">Conoce nuestra consultoría tecnológica →</a></strong></p>
 
 <h2>FAQS</h2>
 <h3>¿Cuánto demora migrar todo nuestro proceso de Excel a un sistema web?</h3>
@@ -1391,23 +1454,35 @@ export class BlogDataService {
     }
   ];
 
-  getAllPosts(): BlogPost[] {
-    return this.posts;
+  /** Artículos en inglés: adaptaciones de los que sirven a un público global. */
+  private postsEn: BlogPost[] = BLOG_POSTS_EN;
+
+  private list(lang: AppLang): BlogPost[] {
+    return lang === 'en' ? this.postsEn : this.posts;
   }
 
-  getFeaturedPosts(): BlogPost[] {
-    return this.posts.filter(p => p.featured);
+  getAllPosts(lang: AppLang = 'es'): BlogPost[] {
+    return this.list(lang);
   }
 
-  getPostBySlug(slug: string): BlogPost | undefined {
-    return this.posts.find(p => p.slug === slug);
+  getFeaturedPosts(lang: AppLang = 'es'): BlogPost[] {
+    return this.list(lang).filter(p => p.featured);
   }
 
-  getRecentPosts(limit: number = 3): BlogPost[] {
-    return this.posts.slice(0, limit);
+  getPostBySlug(slug: string, lang: AppLang = 'es'): BlogPost | undefined {
+    return this.list(lang).find(p => p.slug === slug);
   }
 
-  getPostsByCategory(category: string): BlogPost[] {
-    return this.posts.filter(p => p.category === category);
+  /** Los más recientes por fecha de publicación. */
+  getRecentByDate(limit: number = 3, lang: AppLang = 'es'): BlogPost[] {
+    return [...this.list(lang)].sort((a, b) => b.dateISO.localeCompare(a.dateISO)).slice(0, limit);
+  }
+
+  getRecentPosts(limit: number = 3, lang: AppLang = 'es'): BlogPost[] {
+    return this.list(lang).slice(0, limit);
+  }
+
+  getPostsByCategory(category: string, lang: AppLang = 'es'): BlogPost[] {
+    return this.list(lang).filter(p => p.category === category);
   }
 }

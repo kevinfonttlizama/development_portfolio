@@ -1,11 +1,17 @@
 <main class="nf">
-  <div class="container container-narrow">
-    <span class="eyebrow">Error 404</span>
-    <h1 class="text-balance">Esta página<br><em>se perdió</em>.</h1>
-    <p class="lead">Pero hay muchas más esperándote. Vuelve al inicio o explora nuestros servicios.</p>
-    <div class="nf-actions">
-      <a routerLink="/" class="btn btn-primary">Volver al inicio</a>
-      <a routerLink="/servicios" class="btn btn-ghost">Ver servicios</a>
+  <div class="nf-bg grid-bg" aria-hidden="true"></div>
+  <div class="container nf-grid">
+    <div class="nf-copy">
+      <span class="eyebrow">{{ 'notFound.eyebrow' | translate }}</span>
+      <h1 class="text-balance" [innerHTML]="'notFound.heading' | translate"></h1>
+      <p class="lead">{{ 'notFound.lead' | translate }}</p>
+      <div class="nf-actions">
+        <a [routerLink]="'/' | loc" class="btn btn-primary btn-lg">{{ 'notFound.homeBtn' | translate }}</a>
+        <a [routerLink]="'/proyectos' | loc" class="btn btn-ghost btn-lg">{{ 'notFound.projectsBtn' | translate }}</a>
+      </div>
+    </div>
+    <div class="nf-visual">
+      <app-claude-showcase [compact]="true"></app-claude-showcase>
     </div>
   </div>
 </main>

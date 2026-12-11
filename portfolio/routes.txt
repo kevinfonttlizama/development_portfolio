@@ -2,7 +2,6 @@
 /proyectos
 /proyectos/catblack
 /proyectos/codestore
-/proyectos/patagonia-integral-fix
 /servicios
 /servicios/desarrollo-web
 /servicios/desarrollo-movil
@@ -36,7 +35,6 @@
 /en/projects
 /en/projects/catblack
 /en/projects/codestore
-/en/projects/patagonia-integral-fix
 /en/services
 /en/services/web-development
 /en/services/mobile-app-development

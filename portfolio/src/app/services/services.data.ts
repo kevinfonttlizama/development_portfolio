@@ -54,7 +54,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     icon: 'bi-globe-americas',
     pillar: 'dev',
     color: '#38bdf8',
-    projects: ['catblack', 'codestore', 'patagonia-integral-fix'],
+    projects: ['catblack', 'codestore'],
     metaTitle: 'Desarrollo web a medida en Chile: sitios, tiendas online y plataformas',
     metaDescription: 'Desarrollo web profesional en Chile: sitios corporativos, tiendas online y plataformas a medida, rápidas y preparadas para Google. Mira proyectos reales en producción.',
     keywords: 'desarrollo web chile, paginas web profesionales, tienda online chile, ecommerce a medida, plataforma web a medida, programador web chile',

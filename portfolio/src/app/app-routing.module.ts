@@ -60,12 +60,28 @@ const routes: Routes = [
   { path: '**', component: NotFoundComponent }
 ];
 
+/**
+ * Alto del header en el navegador, para que los #anclas no queden debajo. Mide <app-header>
+ * (sticky en el rediseño) y, si mide 0 (header fijo dentro), su <header>. 72 px por defecto.
+ * El router solo lo llama en el navegador; en el servidor devuelve el valor por defecto.
+ */
+function headerHeight(): number {
+  if (typeof document === 'undefined') return 72;
+  const host = document.querySelector('app-header');
+  let h = host ? host.getBoundingClientRect().height : 0;
+  if (!h && host) {
+    const inner = host.querySelector('header');
+    h = inner ? inner.getBoundingClientRect().height : 0;
+  }
+  return h > 0 ? Math.round(h) : 72;
+}
+
 @NgModule({
   imports: [RouterModule.forRoot(routes, {
     scrollPositionRestoration: 'enabled',
     anchorScrolling: 'enabled',
-    // mismo margen que scroll-margin-top: la sección no queda bajo el header fijo
-    scrollOffset: [0, 80],
+    // la sección queda 12 px bajo el header (igual que scroll-padding-top en index.html)
+    scrollOffset: () => [0, headerHeight() + 12],
     initialNavigation: 'enabledBlocking'
   })],
   exports: [RouterModule]

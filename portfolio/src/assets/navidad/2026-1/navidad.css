@@ -1,0 +1,148 @@
+/*!
+ * Capa navideña FontTech · navidad.css
+ * Va junto a navidad.js. CSS puro, sin dependencias ni build.
+ * Todo lo decorativo usa pointer-events:none: nunca bloquea clics.
+ * Ver LEEME.txt (carpeta navidad) para activarla en cada sitio.
+ */
+
+/* Las tipografías vienen del sitio (assets/fuentes): esta copia no trae @font-face propios. */
+
+:root{
+  --nv-tinta:#0B0D12;
+  --nv-blanco:#F4F5F7;
+  --nv-cian:#22D3EE;
+  --nv-lavanda:#818CF8;
+  --nv-lila:#C084FC;
+  --nv-rosa:#FF4FC3;     /* rosa neón: solo en las luces */
+  --nv-rojo:#EF3B4F;     /* rojo del gorro y la cinta del regalo */
+  --nv-display:"Space Grotesk",sans-serif;
+  --nv-texto:"Instrument Sans",sans-serif;
+}
+
+/* ---------- capas decorativas (comunes) ---------- */
+.nv-capa{position:fixed;left:0;top:0;z-index:2147483000;pointer-events:none!important;contain:layout style}
+.nv-capa *{pointer-events:none!important}
+
+/* ---------- 1 · nieve de píxeles ---------- */
+canvas.nv-nieve{position:fixed;inset:0;width:100%;height:100%;z-index:2147483000;pointer-events:none!important;image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* ---------- 2 · luces de neón ---------- */
+/* navidad.js elige el tamaño según el espacio libre bajo el encabezado: --nv-s (ampolletas), --nv-hd (halo), --nv-alto (luz) */
+.nv-guirnalda{--nv-s:1.5;height:48px;overflow:visible;transition:opacity .3s ease;clip-path:inset(0 -240px -480px -240px)}
+/* el recorte de arriba deja la luz debajo del encabezado: nunca brilla sobre el menú */
+/* encabezado fijo y página con scroll: la guirnalda se guarda para no tapar el contenido que pasa por debajo */
+.nv-guirnalda.nv-guardada{opacity:0}
+.nv-guirnalda.nv-guardada *{animation-play-state:paused!important}
+/* luz de color que las ampolletas tiran sobre la página */
+.nv-guirnalda::before{content:"";position:absolute;left:0;right:0;top:6px;height:var(--nv-alto,70px);background:linear-gradient(90deg,rgba(255,79,195,.07),rgba(192,132,252,.06) 35%,rgba(34,211,238,.07) 65%,rgba(255,79,195,.06));-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.nv-claro.nv-guirnalda::before{opacity:.6}
+.nv-guirnalda svg.nv-cable{position:absolute;left:0;top:0;overflow:visible}
+.nv-cable path{fill:none;stroke:#353B4D;stroke-width:1.5}
+.nv-cable rect{fill:#4A5168}
+.nv-claro .nv-cable path{stroke:#8A93A8}
+.nv-claro .nv-cable rect{fill:#6B7489}
+.nv-foco{position:absolute;width:calc(10px*var(--nv-s));height:calc(20px*var(--nv-s));margin-left:calc(-5px*var(--nv-s));display:block;--nv-ciclo:3.6s}
+.nv-foco svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}
+.nv-foco-on{opacity:.2;animation:nv-titila var(--nv-ciclo) ease-in-out infinite;animation-delay:var(--nv-d,0s);will-change:opacity}
+.nv-halo{--nv-hd0:var(--nv-hd,calc(54px*var(--nv-s)));position:absolute;left:calc(5px*var(--nv-s) - var(--nv-hd0)/2);top:calc(11px*var(--nv-s) - var(--nv-hd0)/2);width:var(--nv-hd0);height:var(--nv-hd0);border-radius:50%;background:radial-gradient(closest-side,var(--nv-c) 0%,color-mix(in srgb,var(--nv-c) 35%,transparent) 45%,transparent 100%);opacity:0;animation:nv-halo var(--nv-ciclo) ease-in-out infinite;animation-delay:var(--nv-d,0s);will-change:opacity}
+.nv-claro .nv-halo{background:radial-gradient(closest-side,color-mix(in srgb,var(--nv-c) 55%,transparent) 0%,transparent 100%)}
+@keyframes nv-titila{0%,100%{opacity:.2}10%,50%{opacity:1}64%{opacity:.2}}
+@keyframes nv-halo{0%,100%{opacity:0}10%,50%{opacity:.7}64%{opacity:0}}
+/* al pasar el puntero cerca, las luces de esa zona brillan fijas un momento */
+.nv-foco.nv-brilla .nv-foco-on{animation:none;opacity:1}
+.nv-foco.nv-brilla .nv-halo{animation:none;opacity:.8}
+
+/* ---------- 3 · detective navideño ---------- */
+/* gorro sobre un logo que no es el símbolo del detective (por ejemplo una imagen) */
+.nv-gorro-esquina{position:absolute;left:0;top:0;z-index:2147483001;pointer-events:none!important}
+.nv-gorro-esquina svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;overflow:visible}
+
+/* saludo de fin de año */
+.nv-saludo{
+  --nv-fondo:#131722;--nv-borde:rgba(244,245,247,.14);--nv-tx:#F4F5F7;--nv-tx2:#A3A9B8;--nv-pc:6px;
+  position:relative;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 22px;
+  width:100%;max-width:460px;margin:0;padding:24px 26px 24px 22px;color:var(--nv-tx);
+  font:400 16px/1.5 var(--nv-texto);text-align:left;
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(239,59,79,.10),transparent 55%),
+    radial-gradient(110% 120% at 100% 100%,rgba(129,140,248,.13),transparent 60%),
+    var(--nv-fondo);
+  clip-path:polygon(0 var(--nv-pc),var(--nv-pc) var(--nv-pc),var(--nv-pc) 0,calc(100% - var(--nv-pc)) 0,calc(100% - var(--nv-pc)) var(--nv-pc),100% var(--nv-pc),100% calc(100% - var(--nv-pc)),calc(100% - var(--nv-pc)) calc(100% - var(--nv-pc)),calc(100% - var(--nv-pc)) 100%,var(--nv-pc) 100%,var(--nv-pc) calc(100% - var(--nv-pc)),0 calc(100% - var(--nv-pc)));
+}
+/* borde de 1 px que sigue la esquina pixelada */
+.nv-saludo::before{content:"";position:absolute;inset:0;pointer-events:none;
+  --L:linear-gradient(var(--nv-borde),var(--nv-borde));
+  background:
+    var(--L) var(--nv-pc) 0/calc(100% - 2*var(--nv-pc)) 1px no-repeat,
+    var(--L) var(--nv-pc) 100%/calc(100% - 2*var(--nv-pc)) 1px no-repeat,
+    var(--L) 0 var(--nv-pc)/1px calc(100% - 2*var(--nv-pc)) no-repeat,
+    var(--L) 100% var(--nv-pc)/1px calc(100% - 2*var(--nv-pc)) no-repeat,
+    var(--L) var(--nv-pc) 0/1px calc(var(--nv-pc) + 1px) no-repeat,
+    var(--L) 0 var(--nv-pc)/calc(var(--nv-pc) + 1px) 1px no-repeat,
+    var(--L) calc(100% - var(--nv-pc)) 0/1px calc(var(--nv-pc) + 1px) no-repeat,
+    var(--L) 100% var(--nv-pc)/calc(var(--nv-pc) + 1px) 1px no-repeat,
+    var(--L) var(--nv-pc) 100%/1px calc(var(--nv-pc) + 1px) no-repeat,
+    var(--L) 0 calc(100% - var(--nv-pc))/calc(var(--nv-pc) + 1px) 1px no-repeat,
+    var(--L) calc(100% - var(--nv-pc)) 100%/1px calc(var(--nv-pc) + 1px) no-repeat,
+    var(--L) 100% calc(100% - var(--nv-pc))/calc(var(--nv-pc) + 1px) 1px no-repeat}
+.nv-saludo.nv-claro{--nv-fondo:#FFFFFF;--nv-borde:rgba(11,13,18,.14);--nv-tx:#0B0D12;--nv-tx2:#4B5263}
+.nv-saludo-txt{min-width:0}
+/* tarjeta: regalo arriba, texto abajo */
+.nv-saludo:not(.nv-linea){grid-template-columns:minmax(0,1fr);gap:0;max-width:420px;padding:30px 32px 30px}
+.nv-saludo:not(.nv-linea) .nv-regalo{width:96px;height:102px;margin:2px 0 22px -4px}
+.nv-saludo:not(.nv-linea) .nv-saludo-titulo{font-size:clamp(1.9rem,1.5rem + 1vw,2.4rem)}
+.nv-saludo:not(.nv-linea) .nv-saludo-msg{margin-top:12px;font-size:16.5px}
+.nv-saludo:not(.nv-linea) .nv-saludo-horario{margin-top:22px}
+.nv-brillos{position:absolute;right:20px;top:18px;width:160px;height:60px;pointer-events:none;opacity:.9;shape-rendering:crispEdges}
+.nv-saludo .nv-saludo-titulo{margin:0;font:600 clamp(1.45rem,1.2rem + .7vw,1.75rem)/1.08 var(--nv-display);letter-spacing:-.035em;color:var(--nv-tx);text-wrap:balance}
+.nv-saludo .nv-saludo-msg{margin:8px 0 0;font:400 15.5px/1.5 var(--nv-texto);color:var(--nv-tx2);text-wrap:pretty}
+.nv-saludo .nv-saludo-horario{grid-column:1/-1;margin:14px 0 0;padding:10px 12px;font:400 14px/1.45 var(--nv-texto);color:var(--nv-tx2);border-top:1px solid var(--nv-borde)}
+.nv-saludo .nv-saludo-horario b{font-weight:600;color:var(--nv-tx)}
+/* espacio reservado: se ve a propósito como "por completar" */
+.nv-saludo .nv-saludo-horario.nv-pendiente{border:1px dashed color-mix(in srgb,var(--nv-lila) 70%,transparent);background:repeating-linear-gradient(-45deg,rgba(192,132,252,.07) 0 8px,transparent 8px 16px);color:var(--nv-tx)}
+.nv-saludo .nv-saludo-horario.nv-pendiente i{font-style:normal;color:var(--nv-lila)}
+
+/* variante en línea: más baja, para ponerla dentro de un hero o de una sección */
+.nv-saludo.nv-linea{max-width:560px;padding:14px 18px 14px 14px;gap:4px 16px;--nv-pc:5px}
+.nv-saludo.nv-linea .nv-saludo-titulo{font-size:1.15rem}
+.nv-saludo.nv-linea .nv-saludo-msg{margin-top:3px;font-size:14.5px}
+.nv-saludo.nv-linea .nv-regalo{width:48px;height:51px}
+
+/* el regalo de píxeles */
+.nv-regalo{all:unset;box-sizing:border-box;position:relative;display:block;width:64px;height:68px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nv-regalo:focus-visible{outline:2px solid var(--nv-cian);outline-offset:4px}
+.nv-regalo svg{display:block;width:100%;height:100%;overflow:visible;shape-rendering:crispEdges}
+.nv-regalo .nv-tapa{transform-box:view-box;transform-origin:32px 26px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.nv-regalo:hover .nv-tapa{transform:translateY(-1.5px)}
+.nv-regalo .nv-estrella{opacity:0;transform-box:view-box;transform-origin:32px 23px;transform:translateY(8px) scale(.5);transition:opacity .25s ease .12s,transform .5s cubic-bezier(.3,1.6,.5,1) .12s}
+.nv-regalo .nv-chispa{opacity:0}
+.nv-regalo.nv-abierto .nv-tapa{transform:translateY(-19px) rotate(-7deg)}
+.nv-regalo.nv-abierto .nv-estrella{opacity:1;transform:none}
+.nv-regalo.nv-abierto .nv-chispa{animation:nv-chispa .9s cubic-bezier(.2,.7,.3,1) both}
+@keyframes nv-chispa{0%{opacity:1;transform:translate(0,0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes nv-estrella-brillo{0%,100%{opacity:1}50%{opacity:.82}}
+.nv-regalo.nv-abierto .nv-estrella-brillo{animation:nv-estrella-brillo 2.4s ease-in-out infinite 1s}
+
+/* ---------- movimiento reducido y pestaña oculta ---------- */
+html.nv-pausa .nv-guirnalda *,html.nv-pausa .nv-regalo *{animation-play-state:paused!important}
+html.nv-quieto .nv-foco-on,html.nv-quieto .nv-halo{animation:none!important}
+html.nv-quieto .nv-foco-on{opacity:1}
+html.nv-quieto .nv-halo{opacity:.42}
+html.nv-quieto .nv-foco:nth-child(3n+1) .nv-halo{opacity:.5}
+html.nv-quieto .nv-regalo *,html.nv-quieto .nv-guirnalda{transition:none!important;animation:none!important}
+html.nv-quieto .nv-regalo .nv-chispa{opacity:0!important}
+@media (prefers-reduced-motion:reduce){
+  .nv-foco-on,.nv-halo{animation:none!important}
+  .nv-foco-on{opacity:1}
+  .nv-halo{opacity:.42}
+  .nv-regalo *,.nv-guirnalda{transition:none!important;animation:none!important}
+  .nv-regalo .nv-chispa{opacity:0!important}
+}
+@media (max-width:560px){
+  .nv-saludo{padding:20px 20px 20px 16px;gap:6px 16px}
+  .nv-regalo{width:52px;height:55px}
+  .nv-saludo:not(.nv-linea){padding:24px 22px;max-width:none}
+  .nv-saludo:not(.nv-linea) .nv-regalo{width:64px;height:68px;margin:8px 0 16px}
+  .nv-brillos{right:10px;top:12px}
+}
+@media print{.nv-capa,canvas.nv-nieve,.nv-gorro-esquina{display:none!important}}

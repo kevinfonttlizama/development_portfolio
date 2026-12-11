@@ -68,19 +68,6 @@ export const PROJECTS: ProjectItem[] = [
     services: ['desarrollo-web', 'seo-posicionamiento']
   },
   {
-    slug: 'patagonia-integral-fix',
-    name: 'Patagonia Integral Fix',
-    url: 'https://patagoniaintegralfix.com',
-    domain: 'patagoniaintegralfix.com',
-    role: 'built',
-    categories: ['corporate'],
-    color: '#2dd4bf',
-    cover: IMG + 'patagonia-home.jpg',
-    mobile: IMG + 'patagonia-mobile.jpg',
-    gallery: [IMG + 'patagonia-home.jpg'],
-    services: ['desarrollo-web', 'seo-posicionamiento']
-  },
-  {
     slug: 'promo-castrol',
     name: 'Promo Castrol',
     url: 'https://promocastrol.cl',

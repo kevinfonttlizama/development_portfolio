@@ -95,8 +95,7 @@ export const SEO_COPY: Record<AppLang, SeoCopy> = {
     },
     projectTitles: {
       'catblack': 'Cat Black: tienda online y simuladores 3D de refrigeración',
-      'codestore': 'CodeStore: plataforma para publicar software',
-      'patagonia-integral-fix': 'Patagonia Integral Fix: sitio web corporativo'
+      'codestore': 'CodeStore: plataforma para publicar software'
     },
     projectKeywords: {
       'catblack': 'simuladores 3d refrigeracion, simulador aire acondicionado, e-commerce refrigeracion chile, academia refrigeracion online, cat black'
@@ -170,8 +169,7 @@ export const SEO_COPY: Record<AppLang, SeoCopy> = {
     },
     projectTitles: {
       'catblack': '3D HVAC Training Simulators in the Browser: Cat Black',
-      'codestore': 'Software Catalog Platform Built for SEO: CodeStore',
-      'patagonia-integral-fix': 'Electrical Services Website: Patagonia Integral Fix'
+      'codestore': 'Software Catalog Platform Built for SEO: CodeStore'
     },
     projectDescriptions: {
       'catblack': 'Online store for refrigeration and A/C supplies with a course academy and a 3D workshop where technicians practice real procedures before going on site.',
@@ -179,8 +177,7 @@ export const SEO_COPY: Record<AppLang, SeoCopy> = {
     },
     projectKeywords: {
       'catblack': 'hvac training simulator, 3d refrigeration training simulator, air conditioning training simulator, web-based 3d simulator, 3d training simulator case study, refrigeration online store, cat black',
-      'codestore': 'codestore, software catalog platform, software directory website, listing platform development, custom web platform, seo-friendly website, web development case study',
-      'patagonia-integral-fix': 'patagonia integral fix, electrical services website, company website design, mobile-first website, contractor website design, small business website, web development case study'
+      'codestore': 'codestore, software catalog platform, software directory website, listing platform development, custom web platform, seo-friendly website, web development case study'
     },
     projectKeywordsFallback: name => `${name.toLowerCase()}, web development case study, fonttech portfolio`,
     inLanguage: 'en',

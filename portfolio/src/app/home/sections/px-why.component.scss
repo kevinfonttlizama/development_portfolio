@@ -1,0 +1,36 @@
+// Portada · Por qué FontTech. Medidas del diseño (web/index.html, bloque "por qué").
+@use 'px' as *;
+
+:host { display: block; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+.why-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 36px clamp(28px, 5vw, 88px);
+  align-items: start;
+}
+h2 {
+  font-size: clamp(2.05rem, 1.15rem + 2.5vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -.042em;
+  position: sticky;
+  top: 120px;
+}
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px clamp(24px, 3vw, 44px);
+  li { padding-top: 20px; border-top: 1px solid var(--line-2); }
+  h3 { font-size: 1.16rem; line-height: 1.25; letter-spacing: -.022em; margin-bottom: 8px; text-wrap: balance; }
+  p { font-size: 15.5px; line-height: 1.58; color: var(--muted); }
+}
+
+@include lt-980 {
+  .why-inner { grid-template-columns: 1fr; }
+  h2 { position: static; }
+}
+@include lt-560 {
+  .why-list { grid-template-columns: 1fr; gap: 26px; }
+}

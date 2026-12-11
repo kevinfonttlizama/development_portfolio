@@ -25,6 +25,13 @@ const IN_PLACE: Partial<Record<ActKind, { action: MascotAction; hold: number }>>
   cheer: { action: 'cheer', hold: 3.6 }
 };
 
+/**
+ * false: nunca se queda quieto sobre un texto. Si no hay un lugar libre solo pasa (corre o vuela)
+ * y, si un texto llega bajo él mientras está detenido (al hacer scroll), se va.
+ * true: como en el sitio anterior, se detiene aunque quede sobre un texto.
+ */
+const STOP_OVER_TEXT = true; // integración (decisión del dueño, 2026-12-10): como en el sitio anterior
+
 interface Act {
   kind: ActKind;
   /** Segundos transcurridos (se congela mientras el mouse está encima). */
@@ -50,6 +57,11 @@ interface Act {
  * malabares con código, celebra o se sienta a programar), cambia de estilo en
  * cada aparición y, al hacerle clic, salta y cambia de estilo. Sin textos: solo
  * el clic. Se oculta desde el pie de página y no se muestra con "reducir movimiento".
+ *
+ * En el diseño Píxeles: pasa por detrás del encabezado, del botón de WhatsApp, del aviso de
+ * idioma y de la nieve de Navidad (z-index en el .scss); no se detiene bajo el botón de WhatsApp
+ * ni bajo el aviso; se detiene también sobre texto, como antes (STOP_OVER_TEXT); y en teléfonos no aparece
+ * mientras el hero de la portada está en pantalla (taparía sus botones).
  *
  * Todo el loop corre fuera de Angular.
  */
@@ -99,9 +111,12 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
   private acts = 0;
   private lastKind: ActKind | '' = '';
   private dark = true;
-  private bg = '#07080b';
+  private bg = '#0B0D12';
   private themeCheck = 0;
   private bannerT = 0;
+  private heroT = 0;
+  /** Teléfono: mismo corte que el .scss. */
+  private phone?: MediaQueryList;
 
   private subs = new Subscription();
   private onVisibility = () => { if (document.hidden && this.act) this.endAct(); };
@@ -116,6 +131,7 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.phone = window.matchMedia('(max-width: 560px)');
 
     this.subs.add(this.mascot.style$.subscribe(s => {
       const changed = s !== this.style;
@@ -165,22 +181,25 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
 
   private startAct(): void {
     if (!this.enabled) return;
-    if (!this.ctx || !this.actor || document.hidden || document.body.classList.contains('no-scroll')) {
+    if (!this.ctx || !this.actor || document.hidden || this.blocked()) {
       this.schedule(5000);
       return;
     }
     this.applySize();
     this.refreshTheme();
     // El aviso de idioma (abajo a la izquierda) queda por encima de Claude. Si está visible,
-    // Claude se detiene a su derecha; si ahí no cabe (móviles), solo pasa corriendo o volando.
+    // Claude se detiene a su derecha; si ahí no cabe, solo pasa corriendo o volando.
     const vw = window.innerWidth;
-    const banner = document.querySelector('.lang-suggest')?.getBoundingClientRect();
-    const minX = banner && banner.width ? banner.right + 12 : 16;
-    const room: Room = minX === 16 ? 'free' : this.maxStop(vw) - minX >= 24 ? 'beside' : 'pass';
+    const banner = this.bannerRect();
+    const minX = banner ? banner.right + 12 : 16;
+    // lugares donde puede detenerse sin quedar sobre un texto; si no hay ninguno, solo pasa
+    const free = STOP_OVER_TEXT ? null : this.freeSpots(vw, minX);
+    const room: Room = free && !free.length ? 'pass'
+      : minX === 16 ? 'free' : this.maxStop(vw) - minX >= 24 ? 'beside' : 'pass';
     const kind = this.pickKind(room);
     if (this.acts > 0) this.mascot.nextStyle();   // estilo nuevo en cada aparición
     this.acts++;
-    this.act = this.buildAct(kind, vw, minX);
+    this.act = this.buildAct(kind, vw, minX, free);
     this.phase = 0;
     this.gait = kind === 'run' ? 1 : 0;
     this.jumpT = -1;
@@ -235,8 +254,74 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
   private coveredByBanner(dt: number, x: number): boolean {
     if ((this.bannerT += dt) < 0.3) return false;
     this.bannerT = 0;
+    const b = this.bannerRect();
+    // lo mismo si, al hacer scroll, un texto quedó debajo de Claude
+    return (!!b && x < b.right && x + this.w > b.left) || (!STOP_OVER_TEXT && this.overText(x));
+  }
+
+  /**
+   * El aviso de idioma, solo si está abajo, en la franja por la que pasa Claude (en teléfonos el
+   * aviso va arriba, bajo el encabezado, y no estorba).
+   */
+  private bannerRect(): DOMRect | null {
     const b = document.querySelector('.lang-suggest')?.getBoundingClientRect();
-    return !!b && b.width > 0 && x < b.right && x + this.w > b.left;
+    return b && b.width > 0 && b.bottom > window.innerHeight - this.h - 170 ? b : null;
+  }
+
+  /**
+   * No puede aparecer: el menú está abierto o, en teléfonos, el hero de la portada está en
+   * pantalla. El hero avisa con la clase nv-fuera en <html> (HeroComponent la quita mientras se
+   * ve y la pone al salir; fuera de la portada está siempre, desde index.html).
+   */
+  private blocked(): boolean {
+    return document.body.classList.contains('no-scroll')
+      || (!!this.phone?.matches && !document.documentElement.classList.contains('nv-fuera'));
+  }
+
+  /**
+   * Tramos horizontales [izquierda, derecha] con texto de la página en la franja de abajo (la que
+   * ocupa Claude cuando está detenido), entre x0 y x1. Se mira qué hay en una grilla de puntos, sin
+   * contar al propio Claude, y se toman las líneas de texto de cada elemento encontrado.
+   */
+  private textSpans(x0: number, x1: number): Array<[number, number]> {
+    const top = window.innerHeight - 4 - this.h;
+    const bottom = window.innerHeight;
+    const seen = new Set<Element>();
+    const spans: Array<[number, number]> = [];
+    for (let px = x0; px <= x1; px += 18) {
+      for (const fy of [0.1, 0.35, 0.6, 0.85]) {
+        const el = document.elementsFromPoint(px, top + this.h * fy).find(e => !this.actor?.contains(e));
+        if (!el || seen.has(el)) continue;
+        seen.add(el);
+        for (const node of Array.from(el.childNodes)) {
+          if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of Array.from(range.getClientRects())) {
+            if (r.width > 0 && r.bottom > top + 8 && r.top < bottom) spans.push([r.left, r.right]);
+          }
+        }
+      }
+    }
+    return spans;
+  }
+
+  /** ¿Hay texto donde está (o estaría) detenido? Se descuenta el borde vacío del dibujo. */
+  private overText(x: number, spans = this.textSpans(x, x + this.w)): boolean {
+    const edge = this.w * 0.08;
+    return spans.some(([left, right]) => right > x + edge && left < x + this.w - edge);
+  }
+
+  /** Posiciones (cada 24 px, entre el 6% y el 50% del ancho) donde detenerse no tapa ningún texto. */
+  private freeSpots(vw: number, minX: number): number[] {
+    const lo = Math.max(minX, vw * 0.06);
+    const hi = Math.min(this.maxStop(vw), vw * 0.5);
+    const spans = this.textSpans(lo, hi + this.w);
+    const spots: number[] = [];
+    for (let x = lo; x <= hi; x += 24) {
+      if (!this.overText(x, spans)) spots.push(x);
+    }
+    return spots;
   }
 
   /** x máximo donde Claude puede detenerse sin tapar el botón de WhatsApp. */
@@ -244,15 +329,21 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
     return Math.max(16, vw - this.w - 110);
   }
 
-  private buildAct(kind: ActKind, vw: number, minX = 16): Act {
+  private buildAct(kind: ActKind, vw: number, minX = 16, free: number[] | null = null): Act {
     const W = this.w;
     const maxX = this.maxStop(vw);
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
     // dónde se detiene: entre a y b (fracciones del ancho), sin tapar el botón de WhatsApp
-    // (maxX) ni quedar detrás del aviso de idioma (minX)
+    // (maxX) ni quedar detrás del aviso de idioma (minX). Con la lista de lugares sin texto
+    // (free), elige uno de ellos: primero dentro de ese tramo y, si no hay, cualquiera.
     const spot = (a: number, b: number) => {
       const lo = Math.min(maxX, Math.max(minX, a * vw));
       const hi = Math.min(maxX, Math.max(lo, b * vw));
+      if (free?.length) {
+        const near = free.filter(x => x >= lo && x <= hi);
+        const from = near.length ? near : free;
+        return from[Math.floor(Math.random() * from.length)];
+      }
       return rand(lo, hi);
     };
     const dir: 1 | -1 = Math.random() < 0.5 ? 1 : -1;
@@ -289,6 +380,11 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
     this.clock += dt;
     if (!this.act) return;
     if ((this.themeCheck += dt) > 1) { this.themeCheck = 0; this.refreshTheme(); }
+    // se abrió el menú o, en teléfonos, volvió el hero a la pantalla: se va
+    if ((this.heroT += dt) > 0.3) {
+      this.heroT = 0;
+      if (this.blocked()) { this.endAct(); return; }
+    }
     const done = this.update(this.act, dt);
     this.render();
     if (done) { this.endAct(); return; }
@@ -472,9 +568,8 @@ export class ClaudeMascotComponent implements OnInit, OnDestroy {
   }
 
   private refreshTheme(): void {
-    const root = document.documentElement;
-    this.dark = root.getAttribute('data-theme') !== 'light';
-    this.bg = getComputedStyle(root).getPropertyValue('--color-bg').trim() || (this.dark ? '#07080b' : '#fbfbfc');
+    // El sitio es solo oscuro; el fondo de la página es --ink.
+    this.bg = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0B0D12';
   }
 
   /** 0 → 1 → 0 entre a y b, con rampas suaves. */

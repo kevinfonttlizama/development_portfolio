@@ -9,6 +9,8 @@ import { SEO_COPY } from '../i18n/seo-copy';
 import { localizePath } from '../i18n/i18n-routes';
 import { LanguageService } from '../language.service';
 import { SITE_URL } from '../site.config';
+import { groupOfService } from '../shared/service-groups';
+import { PxArtName } from '../shared/px/px-glyphs';
 
 @Component({
   selector: 'app-service-detail',
@@ -23,6 +25,9 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
   contactQuery: Record<string, string> = { tipo: 'web' };
   sims: Simulator[] = CATBLACK_SIMULATORS.slice(0, 6);
   simsUrl = CATBLACK_SIMULATORS_URL;
+  /** Dibujo de píxeles y color del grupo del servicio (shared/service-groups.ts). */
+  art: PxArtName = 'portal';
+  accent = 'var(--cyan)';
   private sub?: Subscription;
 
   constructor(
@@ -41,6 +46,8 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
       if (!this.service) { this.router.navigate([localizePath('/servicios', lang)], { replaceUrl: true }); return; }
       const s = this.service;
       this.contactQuery = contactQueryFor(s, lang);
+      this.art = this.artOf(s.slug);
+      this.accent = `var(${groupOfService(s.slug)?.accentVar ?? '--cyan'})`;
       const samePillar = SERVICES_DATA.filter(x => x.slug !== s.slug && x.pillar === s.pillar);
       const others = SERVICES_DATA.filter(x => x.slug !== s.slug && x.pillar !== s.pillar);
       this.related = [...samePillar, ...others].slice(0, 3);
@@ -60,6 +67,11 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
 
   simLabel(code: string): string {
     return code.replace(/^ot(\d+)$/i, 'OT-$1');
+  }
+
+  /** Dibujo del grupo al que pertenece un servicio (por su slug en español). */
+  artOf(slug: string): PxArtName {
+    return groupOfService(slug)?.art ?? 'portal';
   }
 
   private applySeo(s: ServiceItem): void {

@@ -11,6 +11,8 @@ import { SEO_COPY } from '../i18n/seo-copy';
 import { localizePath } from '../i18n/i18n-routes';
 import { LanguageService } from '../language.service';
 import { SITE_URL } from '../site.config';
+import { groupOfService } from '../shared/service-groups';
+import { PxArtName } from '../shared/px/px-glyphs';
 
 @Component({
   selector: 'app-project-detail',
@@ -59,6 +61,11 @@ export class ProjectDetailComponent implements OnInit, OnDestroy {
 
   simLabel(code: string): string {
     return code.replace(/^ot(\d+)$/i, 'OT-$1');
+  }
+
+  /** Dibujo de píxeles del grupo de un servicio (shared/service-groups.ts). */
+  artOf(slug: string): PxArtName {
+    return groupOfService(slug)?.art ?? 'portal';
   }
 
   private applySeo(p: ProjectItem): void {

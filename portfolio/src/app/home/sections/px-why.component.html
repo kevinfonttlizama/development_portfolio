@@ -1,0 +1,12 @@
+<section class="section why" id="por-que" aria-labelledby="why-title">
+  <span class="anchor" id="why"></span>
+  <div class="container why-inner">
+    <h2 id="why-title">{{ 'pxHome.why.title' | translate }}</h2>
+    <ul class="why-list">
+      <li *ngFor="let k of items">
+        <h3>{{ 'pxHome.why.' + k + 't' | translate }}</h3>
+        <p>{{ 'pxHome.why.' + k | translate | nbsp }}</p>
+      </li>
+    </ul>
+  </div>
+</section>

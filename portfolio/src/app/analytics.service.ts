@@ -83,6 +83,9 @@ export class AnalyticsService {
     const a = target?.closest?.('a') as HTMLAnchorElement | null;
     if (!a) return;
     const href = a.getAttribute('href') || '';
+    // "Saltar al contenido" (<ruta actual>#main) es un salto dentro de la página, no una intención de contacto
+    // (en /contacto y /en/contact su href termina en la ruta de contacto)
+    if (href.endsWith('#main')) return;
     const page = window.location.pathname;
 
     if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)/i.test(href) || href.toLowerCase().includes('whatsapp')) {
@@ -91,7 +94,7 @@ export class AnalyticsService {
       this.lead('email', { page });
     } else if (href.startsWith('tel:')) {
       this.lead('phone', { page });
-    } else if (/\/(contacto|contact)$/.test(href.split(/[?#]/)[0])) {
+    } else if (/\/(contacto|contact)$/.test(href.split(/[?#]/)[0]) || /#(contacto|contact)$/.test(href)) {
       this.event('contact_intent', { page });
     }
   }

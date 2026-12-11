@@ -1,66 +1,72 @@
-<section class="hero">
-  <div class="hero-bg grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-
-  <div class="container hero-grid">
+<section class="hero" id="inicio" aria-labelledby="hero-h1" #heroEl>
+  <div class="container hero-inner">
     <div class="hero-copy">
-      <h1 class="eyebrow fade-up">{{ 'hero.eyebrow' | translate }}</h1>
+      <!-- El H1 conserva el texto de siempre (hero.eyebrow): es un dato de SEO congelado. -->
+      <h1 id="hero-h1" class="hero-kicker">{{ 'hero.eyebrow' | translate }}</h1>
+      <p class="hero-title" [innerHTML]="titleKey | translate | nbsp"></p>
+      <p class="hero-lead">{{ leadKey | translate | nbsp }}</p>
+      <p class="hero-trust" *ngIf="trust">{{ trust }}</p>
 
-      <p class="hero-title fade-up d1">
-        <span class="hl" *ngFor="let line of ('hero.lines' | translate); let i = index"
-              [class.on]="activePhase === i + 1"
-              [attr.data-text]="line"
-              [style.--hl-grad]="lineGradients[i]"
-              (click)="show(i + 1)">{{ line }}</span>
-      </p>
-
-      <p class="lead hero-lead fade-up d2">{{ 'hero.lead' | translate }}</p>
-
-      <div class="hero-cta fade-up d3">
-        <a [routerLink]="'/proyectos' | loc" class="btn btn-primary btn-lg">
-          {{ 'hero.ctaWork' | translate }} <i class="bi bi-arrow-right"></i>
+      <div class="hero-ctas">
+        <!-- Como en la página final: ES abre WhatsApp con el mensaje prellenado; EN baja al bloque de contacto
+             de la portada (#contact). Siempre <a href>: sin JS el enlace funciona igual. -->
+        <a *ngIf="lang === 'es'; else meetEn" class="btn btn--primary pxc" [href]="waMeet" target="_blank" rel="noopener"
+           [attr.aria-label]="('pxCommon.cta.meet' | translate) + ' ' + ('pxCommon.newTab' | translate)">
+          <app-px-icon name="cal"></app-px-icon>
+          <span>{{ 'pxCommon.cta.meet' | translate }}</span>
         </a>
-        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
-          <i class="bi bi-whatsapp"></i> {{ 'hero.ctaWhatsapp' | translate }}
+        <ng-template #meetEn>
+          <a class="btn btn--primary pxc" [href]="contactHref" (click)="toContact($event)">
+            <app-px-icon name="cal"></app-px-icon>
+            <span>{{ 'pxCommon.cta.meet' | translate }}</span>
+          </a>
+        </ng-template>
+        <a class="btn btn--ghost pxc pxb" [href]="workHref" (click)="toWork($event)">
+          <span>{{ 'pxCommon.cta.work' | translate }}</span>
+          <app-px-icon name="down"></app-px-icon>
         </a>
-      </div>
-
-      <p class="hero-trust fade-up d3"><span class="live-dot" aria-hidden="true"></span>{{ 'hero.trust' | translate }}</p>
-    </div>
-
-    <!-- De la idea al producto: boceto → tienda → asistente de IA.
-         data-nosnippet: el texto de la maqueta (tienda, chat) no debe salir en los resultados de Google. -->
-    <div class="hero-visual" data-nosnippet>
-      <div class="hero-art">
-        <app-hero-idea [labels]="'heroIdea' | translate" (stageChange)="onPhase($event)"></app-hero-idea>
       </div>
     </div>
 
-    <div class="hero-stats">
-      <div class="stat" *ngFor="let s of ('hero.stats' | translate)">
-        <strong>{{ s.value }}</strong>
-        <span>{{ s.label }}</span>
+    <!-- data-nosnippet: lo que se ve en el marco es una muestra, no debe salir en los resultados de Google.
+         data-navidad-proteger: la nieve de Navidad no pasa sobre el marco. -->
+    <div class="hero-visual" [class.is-still]="still" [style.--ar-d]="arD" [style.--ar-m]="arM" [style.--ar-dn]="arDn">
+      <div class="hero-frame" [class.is-ready]="ready" data-nosnippet data-navidad-proteger>
+        <ng-container *ngIf="concept && poster; else brandSymbol">
+          <picture class="hero-poster">
+            <source [attr.media]="mobileMedia" [attr.srcset]="poster.mobile.src"
+                    [attr.width]="poster.mobile.width" [attr.height]="poster.mobile.height">
+            <img [src]="poster.desktop.src" [attr.width]="poster.desktop.width" [attr.height]="poster.desktop.height"
+                 alt="" fetchpriority="high" decoding="async">
+          </picture>
+          <div class="hero-stage" aria-hidden="true" #stage></div>
+        </ng-container>
+        <ng-template #brandSymbol>
+          <div class="hero-empty pxc pxb">
+            <img class="hero-symbol" src="assets/logo/v1/simbolo.svg" alt="" width="330" height="268" decoding="async">
+          </div>
+        </ng-template>
       </div>
-    </div>
-  </div>
 
-  <div class="hero-logos">
-    <p class="logos-caption">{{ 'hero.logosCaption' | translate }}</p>
-    <div class="logos-marquee">
-      <!-- Sin loading="lazy": dentro de una pista con transform el navegador no
-           re-evalúa la visibilidad y las imágenes quedaban en blanco. -->
-      <div class="logos-track" [style.--marquee-repeats]="repeats">
-        <a *ngFor="let l of marqueeLogos; let i = index"
-           class="logo-link"
-           [href]="l.url"
-           target="_blank"
-           rel="noopener"
-           [attr.aria-label]="l.alt"
-           [attr.tabindex]="i < logos.length ? 0 : -1"
-           [attr.aria-hidden]="i >= logos.length ? 'true' : null">
-          <img [src]="l.src" [alt]="l.alt" [attr.data-tone]="l.tone" decoding="async" height="42">
-        </a>
-      </div>
+      <ng-container *ngIf="concept">
+        <p class="sr-only" *ngIf="summary">{{ summary }}</p>
+        <p class="sr-only" aria-live="polite">{{ liveText }}</p>
+
+        <div class="hero-mods" role="group" *ngIf="modules.length" [attr.aria-label]="modulesLabel">
+          <button type="button" class="hero-mod" *ngFor="let m of modules; let i = index"
+                  [attr.aria-pressed]="view === i" (click)="go(i)">{{ m }}</button>
+        </div>
+
+        <div class="hero-foot">
+          <span class="hero-note">{{ note }}</span>
+          <!-- La etiqueta cambia con el estado (como en la página final), por eso sin aria-pressed.
+               Íconos de píxeles de la página final (9,6 × 11,2). -->
+          <button type="button" class="hero-pause" [attr.aria-label]="paused ? playLabel : pauseLabel" (click)="togglePause()">
+            <svg *ngIf="!paused" viewBox="0 0 9.6 11.2" width="9.6" height="11.2" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h3.2v11.2H0zM6.4 0h3.2v11.2H6.4z" fill="currentColor"/></svg>
+            <svg *ngIf="paused" viewBox="0 0 9.6 11.2" width="9.6" height="11.2" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h1.6v1.6H0zM0 1.6h4.8v1.6H0zM0 3.2h8v1.6H0zM0 4.8h9.6v1.6H0zM0 6.4h8v1.6H0zM0 8h4.8v1.6H0zM0 9.6h1.6v1.6H0z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </ng-container>
     </div>
   </div>
 </section>

@@ -1,0 +1,12 @@
+/
+/en
+/servicios
+/servicios/desarrollo-3d
+/proyectos/catblack
+/en/projects
+/contacto
+/en/contact
+/blog
+/en/blog/3d-training-simulators
+/404
+/en/404

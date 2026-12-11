@@ -1,0 +1,54 @@
+<section class="section who" id="para-quien" aria-labelledby="who-title">
+  <span class="anchor" id="who-we-work-with"></span>
+  <div class="container">
+    <div class="px-head">
+      <h2 id="who-title">{{ 'pxHome.who.title' | translate | nbsp }}</h2>
+    </div>
+
+    <ul class="profiles">
+      <li class="profile pxc pxb" *ngFor="let p of profiles">
+        <span class="gico"><app-px-art [name]="p.art"></app-px-art></span>
+        <h3>{{ p.title | translate | nbsp }}</h3>
+        <p>{{ p.text | translate | nbsp }}</p>
+      </li>
+    </ul>
+
+    <div class="start">
+      <h3 class="sub-h">{{ 'pxHome.who.startTitle' | translate }}</h3>
+      <div class="start-grid">
+        <div class="start-card start-card--build pxc pxb">
+          <div>
+            <h4>{{ 'pxHome.who.s1t' | translate }}</h4>
+            <p>{{ 'pxHome.who.s1' | translate | nbsp }}</p>
+          </div>
+          <a *ngIf="es; else meetEn" class="btn btn--primary pxc" [href]="waLink('pxCommon.wa.meet' | translate)" target="_blank" rel="noopener"
+             [attr.aria-label]="('pxCommon.cta.meet' | translate) + ' ' + ('pxCommon.newTab' | translate)">
+            <app-px-icon name="cal"></app-px-icon>
+            <span>{{ 'pxCommon.cta.meet' | translate }}</span>
+          </a>
+          <ng-template #meetEn>
+            <a class="btn btn--primary pxc" [routerLink]="'/contacto' | loc">
+              <app-px-icon name="cal"></app-px-icon>
+              <span>{{ 'pxCommon.cta.meet' | translate }}</span>
+            </a>
+          </ng-template>
+        </div>
+        <div class="start-card pxc pxb">
+          <div>
+            <h4>{{ 'pxHome.who.s2t' | translate }}</h4>
+            <p>{{ 'pxHome.who.s2' | translate | nbsp }}</p>
+          </div>
+          <a *ngIf="es; else diagEn" class="btn btn--ghost pxc pxb" [href]="waLink('pxCommon.wa.diag' | translate)" target="_blank" rel="noopener"
+             [attr.aria-label]="('pxCommon.cta.diag' | translate) + ' ' + ('pxCommon.newTab' | translate)">
+            <span>{{ 'pxCommon.cta.diag' | translate }}</span>
+          </a>
+          <ng-template #diagEn>
+            <a class="btn btn--ghost pxc pxb" [routerLink]="'/contacto' | loc">
+              <span>{{ 'pxCommon.cta.diag' | translate }}</span>
+            </a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,24 +1,24 @@
-<main class="project" *ngIf="project as p" [style.--pc]="p.color">
+<main id="main" tabindex="-1" class="project" *ngIf="project as p">
   <header class="p-hero">
-    <div class="p-hero-bg grid-bg" aria-hidden="true"></div>
     <div class="container p-hero-inner">
       <a [routerLink]="'/proyectos' | loc" class="back-link">{{ 'projectDetail.back' | translate }}</a>
       <p class="eyebrow"><ng-container *ngFor="let c of p.categories; let last = last">{{ ('categories.' + c) | translate }}<ng-container *ngIf="!last"> · </ng-container></ng-container></p>
-      <h1 class="fade-up">{{ p.name }}</h1>
-      <p class="lead fade-up d1">{{ ('projects.items.' + p.slug + '.summary') | translate }}</p>
-      <div class="p-actions fade-up d2">
-        <a [href]="p.url" target="_blank" rel="noopener" class="btn btn-primary">
-          {{ 'projectDetail.visit' | translate }} <i class="bi bi-box-arrow-up-right"></i>
+      <h1>{{ p.name }}</h1>
+      <p class="lead">{{ ('projects.items.' + p.slug + '.summary') | translate }}</p>
+      <div class="p-actions">
+        <a [href]="p.url" target="_blank" rel="noopener" class="btn btn--primary pxc"
+           [attr.aria-label]="('projectDetail.visit' | translate) + ' ' + ('pxCommon.newTabSite' | translate)">
+          {{ 'projectDetail.visit' | translate }} <app-px-icon name="external"></app-px-icon>
         </a>
-        <a [routerLink]="'/contacto' | loc" class="btn btn-ghost">{{ 'projectDetail.want' | translate }}</a>
+        <a [routerLink]="'/contacto' | loc" class="btn btn--ghost pxc pxb">{{ 'projectDetail.want' | translate }}</a>
       </div>
     </div>
   </header>
 
   <!-- Vitrina principal -->
   <section class="container p-show">
-    <div class="show fade-up d2">
-      <figure class="show-render" *ngIf="p.hero; else showBrowser">
+    <div class="show">
+      <figure class="show-render pxc" *ngIf="p.hero; else showBrowser">
         <img [src]="p.hero" [alt]="p.name + ': ' + (('projects.items.' + p.slug + '.tagline') | translate)" width="1300" height="730" decoding="async">
       </figure>
       <ng-template #showBrowser>
@@ -43,12 +43,12 @@
   <!-- Historia -->
   <section class="container p-story">
     <div class="story-grid">
-      <div class="story" appReveal>
+      <div class="story pxc pxb" appReveal>
         <span class="eyebrow">{{ 'projectDetail.challenge' | translate }}</span>
         <p>{{ ('projects.items.' + p.slug + '.challenge') | translate }}</p>
       </div>
-      <div class="story" appReveal [revealDelay]="100">
-        <span class="eyebrow" style="--eyebrow-color: var(--pc)">{{ 'projectDetail.solution' | translate }}</span>
+      <div class="story story--solution pxc pxb" appReveal [revealDelay]="100">
+        <span class="eyebrow">{{ 'projectDetail.solution' | translate }}</span>
         <p>{{ ('projects.items.' + p.slug + '.solution') | translate }}</p>
       </div>
     </div>
@@ -57,7 +57,7 @@
       <h2>{{ 'projectDetail.highlights' | translate }}</h2>
       <ul>
         <li *ngFor="let h of (('projects.items.' + p.slug + '.highlights') | translate)">
-          <i class="bi bi-check2-circle"></i><span>{{ h }}</span>
+          <app-px-icon name="check"></app-px-icon><span>{{ h }}</span>
         </li>
       </ul>
     </div>
@@ -66,13 +66,13 @@
   <!-- Cat Black: los simuladores -->
   <section class="p-sims" *ngIf="p.slug === 'catblack'">
     <div class="container">
-      <header class="section-head" appReveal>
-        <span class="eyebrow" style="--eyebrow-color: var(--c-3d)">{{ 'sims.eyebrow' | translate }}</span>
+      <header class="p-head" appReveal>
+        <span class="eyebrow">{{ 'sims.eyebrow' | translate }}</span>
         <h2>{{ 'projectDetail.simsTitle' | translate }}</h2>
         <p class="lead">{{ 'projectDetail.simsLead' | translate }}</p>
       </header>
       <div class="sims-grid">
-        <figure class="sim" *ngFor="let s of sims; let i = index" appReveal [revealDelay]="(i % 3) * 70">
+        <figure class="sim pxc" *ngFor="let s of sims; let i = index" appReveal [revealDelay]="(i % 3) * 70">
           <img [src]="s.img" [alt]="('sims.altPrefix' | translate) + ' ' + simLabel(s.code) + ': ' + (('sims.names.' + s.code) | translate)"
                width="640" height="360" loading="lazy" decoding="async">
           <figcaption>
@@ -82,8 +82,9 @@
       </div>
       <div class="sims-more">
         <span>{{ 'projectDetail.simsMore' | translate }}</span>
-        <a [href]="simsUrl" target="_blank" rel="noopener" class="btn btn-soft">
-          {{ 'projectDetail.simsCta' | translate }} <i class="bi bi-box-arrow-up-right"></i>
+        <a [href]="simsUrl" target="_blank" rel="noopener" class="btn btn--ghost pxc pxb"
+           [attr.aria-label]="('projectDetail.simsCta' | translate) + ' ' + ('pxCommon.newTabSite' | translate)">
+          {{ 'projectDetail.simsCta' | translate }} <app-px-icon name="external"></app-px-icon>
         </a>
       </div>
     </div>
@@ -108,32 +109,36 @@
   <section class="container p-services" *ngIf="services.length">
     <h2>{{ 'projectDetail.servicesTitle' | translate }}</h2>
     <div class="svc-row">
-      <a *ngFor="let s of services" [routerLink]="['/servicios', s.slug] | loc" class="svc" [style.--sc]="s.color">
-        <span class="svc-icon"><i class="bi" [ngClass]="s.icon"></i></span>
+      <a *ngFor="let s of services" [routerLink]="['/servicios', s.slug] | loc" class="svc pxc pxb">
+        <app-px-art class="svc-art" [name]="artOf(s.slug)"></app-px-art>
         <span class="svc-name">{{ ('serviceItems.' + s.slug + '.title') | translate }}</span>
-        <i class="bi bi-arrow-right svc-go"></i>
+        <app-px-icon name="arrow-right" class="svc-go"></app-px-icon>
       </a>
     </div>
   </section>
 
   <!-- Siguiente + CTA -->
   <section class="container p-end">
-    <a *ngIf="next && next.slug !== p.slug" [routerLink]="['/proyectos', next.slug] | loc" class="next-card" [style.--nc]="next.color">
+    <a *ngIf="next && next.slug !== p.slug" [routerLink]="['/proyectos', next.slug] | loc" class="next-card pxc pxb">
       <div class="next-text">
-        <span class="eyebrow" style="--eyebrow-color: var(--nc)">{{ 'projectDetail.next' | translate }}</span>
+        <span class="eyebrow">{{ 'projectDetail.next' | translate }}</span>
         <strong>{{ next.name }}</strong>
         <span>{{ ('projects.items.' + next.slug + '.tagline') | translate }}</span>
       </div>
-      <img [src]="next.cover" alt="" width="1200" height="750" loading="lazy" decoding="async">
+      <img class="pxc" [src]="next.cover" alt="" width="1200" height="750" loading="lazy" decoding="async">
     </a>
 
-    <div class="final-box" appReveal>
-      <h2 class="text-balance">{{ 'projectDetail.ctaTitle' | translate }}</h2>
-      <p class="lead">{{ 'projectDetail.ctaLead' | translate }}</p>
-      <div class="final-actions">
-        <a [routerLink]="'/contacto' | loc" class="btn btn-primary btn-lg">{{ 'common.quote' | translate }}</a>
-        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+    <div class="cta-card pxc" appReveal>
+      <div class="cta-copy">
+        <h2 class="text-balance">{{ 'projectDetail.ctaTitle' | translate }}</h2>
+        <p class="cta-text">{{ 'projectDetail.ctaLead' | translate }}</p>
+        <div class="cta-btns">
+          <a [routerLink]="'/contacto' | loc" class="btn btn--primary pxc">{{ 'common.quote' | translate }}</a>
+          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn--ghost pxc pxb"
+             [attr.aria-label]="'WhatsApp ' + ('pxCommon.newTabSite' | translate)"><app-px-icon name="chat"></app-px-icon> WhatsApp</a>
+        </div>
       </div>
+      <div class="cta-art" aria-hidden="true"><img src="assets/logo/v1/simbolo.svg" alt="" width="330" height="268" loading="lazy" decoding="async"></div>
     </div>
   </section>
 </main>

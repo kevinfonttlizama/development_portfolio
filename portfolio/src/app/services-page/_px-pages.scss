@@ -1,0 +1,131 @@
+// =====================================================
+// FontTech · Píxeles: piezas comunes de las páginas internas (WP3).
+//
+// Solo mixins: este archivo no genera CSS por sí solo.
+// Uso en un componente de página:   @use '../services-page/px-pages' as *;
+//
+// Las medidas salen del diseño (fonttech-pixeles/web/index.html): .hero-title,
+// .section-head h2, .sub-h, .link-arrow y .cta-card. Los colores, solo de los tokens.
+// =====================================================
+@use 'px' as *;
+
+// Aire sobre el primer bloque de cada página: el alto del header más un margen.
+@mixin page-top($extra: clamp(24px, 3.2vw, 44px)) {
+  padding-top: calc(var(--hh) + #{$extra});
+}
+
+// H1 de página: el mismo cuerpo que .hero-title del diseño.
+@mixin page-title {
+  font-size: clamp(2.3rem, .95rem + 3.1vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -.046em;
+}
+
+// H2 de sección (.section-head h2 del diseño).
+@mixin section-title {
+  font-size: clamp(2.05rem, 1.15rem + 2.5vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -.042em;
+}
+
+// Subtítulo de bloque (.sub-h del diseño).
+@mixin sub-title {
+  font-size: clamp(1.45rem, 1.15rem + .9vw, 1.95rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+// Título de tarjeta (.profile h3 del diseño).
+@mixin card-title {
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -.028em;
+}
+
+// Texto de apoyo dentro de tarjetas y listas.
+@mixin body-muted($size: 16px) {
+  font-size: $size;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+// Etiqueta chica sobre un bloque: texto simple, sin mayúsculas ni tracking.
+@mixin small-label {
+  font: 500 14.5px/1.3 var(--f-text);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+// Enlace "← Volver": texto simple que se aclara al pasar el cursor.
+@mixin back-link {
+  display: inline-block;
+  padding: 6px 0;
+  font: 500 15px/1.3 var(--f-display);
+  color: var(--muted);
+  transition: color .15s ease;
+  &:hover { color: var(--text); }
+  // Pantallas táctiles: 44 px de área (32 px a la vista), sin mover nada.
+  @media (pointer: coarse) {
+    position: relative;
+    &::after { content: ""; position: absolute; inset: -6px -4px; }
+  }
+}
+
+// Marco de captura (.browser / .phone globales) con el borde que sigue el escalón.
+@mixin px-frame {
+  border: 0;
+  @include pxb;
+  --bc: var(--line-2);
+}
+
+// Los botones largos pueden partir en dos líneas en teléfonos (el .btn global no corta).
+@mixin btn-wrap {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  padding-block: 12px;
+}
+
+// Tarjeta de cierre: la .cta-card del diseño. El elemento lleva además la clase global .pxc.
+//   <div class="cta-card pxc"><div class="cta-copy"><h2/><p class="cta-text"/><div class="cta-btns"/></div><div class="cta-art"/></div>
+@mixin cta-card {
+  --pc: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: center;
+  gap: 32px;
+  padding: clamp(32px, 5vw, 72px);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(129, 140, 248, .14), transparent 70%),
+    radial-gradient(50% 80% at 0% 100%, rgba(34, 211, 238, .08), transparent 70%),
+    var(--ink-2);
+
+  h2, h3 {
+    font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -.042em;
+    max-width: 15ch;
+    text-wrap: balance;
+  }
+  .cta-text {
+    margin-top: 18px;
+    font-size: clamp(1.02rem, .95rem + .25vw, 1.14rem);
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 50ch;
+  }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .cta-art { display: flex; justify-content: flex-end; }
+  .cta-art img { width: min(100%, 330px); height: auto; }
+
+  @include lt-980 {
+    grid-template-columns: 1fr;
+    .cta-art { display: none; }
+  }
+  @include lt-560 {
+    .cta-btns .btn { width: 100%; }
+  }
+}

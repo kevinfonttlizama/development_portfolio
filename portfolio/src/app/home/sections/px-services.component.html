@@ -1,0 +1,34 @@
+<section class="section services" id="servicios" aria-labelledby="svc-title">
+  <span class="anchor" id="services"></span>
+  <div class="container">
+    <div class="px-head">
+      <h2 id="svc-title">{{ 'pxHome.svc.title' | translate | nbsp }}</h2>
+    </div>
+
+    <div class="svc-table">
+      <div class="svc-group" *ngFor="let g of groups" [id]="g.anchor">
+        <div class="svc-g-head">
+          <app-px-art class="gico" [name]="g.art"></app-px-art>
+          <h3>{{ g.labelKey | translate | nbsp }}</h3>
+        </div>
+        <ul class="svc-list">
+          <li *ngFor="let slug of g.slugs" [class.svc-wide]="slug === simsSlug">
+            <h4><a [routerLink]="['/servicios', slug] | loc">{{ ('serviceItems.' + slug + '.title') | translate }}</a></h4>
+            <p>{{ ('pxHome.svc.line.' + slug) | translate | nbsp }}</p>
+            <a *ngIf="slug === simsSlug" class="link-arrow" [href]="simsUrl" target="_blank" rel="noopener"
+               [attr.aria-label]="('pxHome.svc.sims' | translate) + ' ' + ('pxCommon.newTabSite' | translate)">
+              <span>{{ 'pxHome.svc.sims' | translate }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="svc-all">
+      <a class="link-arrow" [routerLink]="'/servicios' | loc">
+        <span>{{ 'pxHome.svc.all' | translate }}</span>
+        <app-px-icon name="arrow-right"></app-px-icon>
+      </a>
+    </p>
+  </div>
+</section>

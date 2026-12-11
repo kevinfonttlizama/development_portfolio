@@ -1,11 +1,15 @@
+<a class="skip" [href]="skipHref" (click)="toMain($event)">{{ 'pxCommon.skip' | translate }}</a>
+
 <app-header></app-header>
 <router-outlet></router-outlet>
 <app-footer></app-footer>
 
-<a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="float-whatsapp" aria-label="WhatsApp">
-  <i class="bi bi-whatsapp"></i>
+<a class="float-whatsapp" [href]="wa('pxCommon.wa.meet' | translate)" target="_blank" rel="noopener"
+   [attr.aria-label]="'WhatsApp ' + ('pxCommon.newTabSite' | translate)">
+  <app-px-icon name="chat"></app-px-icon>
 </a>
 
 <app-lang-suggest></app-lang-suggest>
 
+<!-- Claude paseando por el sitio (decisión del dueño: se conserva). Se oculta desde el pie. -->
 <app-claude-mascot></app-claude-mascot>

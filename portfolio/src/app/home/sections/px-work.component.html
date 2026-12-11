@@ -1,0 +1,74 @@
+<section class="section work" id="proyectos" aria-labelledby="work-title" tabindex="-1">
+  <span class="anchor" id="work"></span>
+  <div class="container">
+    <div class="px-head">
+      <h2 id="work-title" [innerHTML]="'work.title' | translate"></h2>
+      <p class="section-lead">{{ 'pxHome.work.lead' | translate | nbsp }}</p>
+    </div>
+
+    <div class="work-own">
+      <h3 class="sub-h">{{ 'pxHome.clients.built' | translate }}</h3>
+      <div class="board" #board>
+        <div class="board-screen pxc" id="board-screen" #screen>
+          <!-- Las cuatro capturas van en el HTML del servidor; el canvas es una capa opcional del navegador. -->
+          <img class="board-img" *ngFor="let w of items; let i = index; trackBy: trackIndex" [hidden]="i !== shown"
+               [src]="w.img" [attr.width]="w.w" [attr.height]="w.h" loading="lazy" decoding="async"
+               [alt]="('pxHome.work.items.' + i + '.name' | translate) + ', ' + ('pxHome.work.items.' + i + '.type' | translate) + ': ' + ('pxHome.work.shot' | translate)">
+          <canvas aria-hidden="true" #canvas></canvas>
+        </div>
+
+        <div class="board-side">
+          <ul class="board-rows">
+            <li *ngFor="let w of items; let i = index; trackBy: trackIndex">
+              <button type="button" class="board-row" [attr.aria-pressed]="i === cur" aria-controls="board-screen" (click)="pick(i)">
+                <span class="br-name">{{ 'pxHome.work.items.' + i + '.name' | translate }}</span>
+                <span class="br-type">{{ 'pxHome.work.items.' + i + '.type' | translate }}</span>
+                <span class="br-bar" aria-hidden="true" #bar></span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="board-cap" [class.is-out]="capOut">
+            <div class="cap-item" *ngFor="let w of items; let i = index; trackBy: trackIndex" [class.is-off]="i !== shown">
+              <p>{{ 'pxHome.work.items.' + i + '.desc' | translate | nbsp }}</p>
+              <p class="cap-links">
+                <a class="link-arrow" [routerLink]="['/proyectos', w.caseSlug] | loc"
+                   [attr.aria-label]="('pxHome.work.case' | translate) + ': ' + ('pxHome.work.items.' + i + '.name' | translate)">
+                  <span>{{ 'pxHome.work.case' | translate }}</span>
+                  <app-px-icon name="arrow-right"></app-px-icon>
+                </a>
+                <a class="link-arrow" [href]="w.url" target="_blank" rel="noopener"
+                   [attr.aria-label]="w.link + ' ' + ('pxCommon.newTabSite' | translate)">
+                  <span>{{ w.link }} ↗</span>
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="collab-head">
+      <h3 class="sub-h">{{ 'pxHome.work.collabT' | translate }}</h3>
+    </div>
+    <ul class="collab">
+      <li *ngFor="let c of collab">
+        <a [href]="c.url" target="_blank" rel="noopener"
+           [attr.aria-label]="c.name + ': ' + ('pxHome.work.c.' + c.key | translate) + ' ' + ('pxCommon.newTabSite' | translate)">
+          <span class="c-logo"><img [src]="c.src" alt="" [attr.width]="c.w" [attr.height]="c.h" loading="lazy" decoding="async" [style.--h.px]="c.show"></span>
+          <span>
+            <b>{{ c.name }}</b>&ngsp;
+            <span class="c-line">{{ 'pxHome.work.c.' + c.key | translate }}</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="work-all">
+      <a class="link-arrow" [routerLink]="'/proyectos' | loc">
+        <span>{{ 'pxHome.work.all' | translate }}</span>
+        <app-px-icon name="arrow-right"></app-px-icon>
+      </a>
+    </p>
+  </div>
+</section>

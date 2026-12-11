@@ -1,70 +1,78 @@
-<header class="site-header" [class.scrolled]="scrolled || menuOpen" [class.menu-open]="menuOpen">
+<header class="site-header">
   <div class="container header-inner">
-    <a [routerLink]="'/' | loc" class="brand" aria-label="FontTech">
-      <span class="brand-mark">
-        <img src="assets/FONTTECH_LOGO.jpg" alt="" width="28" height="28" decoding="async">
-      </span>
-      <span class="brand-name">fonttech<span class="brand-dot">.</span><span class="brand-tld">dev</span></span>
+    <a class="brand" [routerLink]="'/' | loc" [attr.aria-label]="'pxShell.brand' | translate">
+      <!-- Logo animado: /assets/logo/v1/logo-animado.min.js monta aquí el SVG. Vacío a propósito
+           (sin JavaScript se ve el logo fijo, que es el fondo de .brand-logo). -->
+      <span class="brand-logo" data-logo-animado data-tema="oscuro" aria-hidden="true"></span>
     </a>
 
-    <nav class="nav-desktop" [attr.aria-label]="'nav.mainLabel' | translate">
-      <a *ngFor="let l of navLinks"
-         [routerLink]="l.route | loc"
-         class="nav-link"
-         [class.active]="active === l.key"
-         [attr.aria-current]="active === l.key ? 'page' : null">
-        {{ l.labelKey | translate }}
-      </a>
+    <nav class="nav" [attr.aria-label]="'nav.mainLabel' | translate">
+      <ul>
+        <li *ngFor="let l of navLinks">
+          <a [routerLink]="l.route | loc" [attr.aria-current]="active === l.key ? 'page' : null">{{ l.labelKey | translate }}</a>
+        </li>
+      </ul>
     </nav>
 
-    <div class="header-cta">
+    <div class="header-actions">
+      <!-- Correo a la vista. Con 1199 px o menos queda solo el ícono y la dirección sigue siendo su
+           nombre accesible. Es un mailto: real: Analytics lo cuenta como contacto por correo. -->
+      <a class="header-mail" [href]="mail('pxCommon.mail.subject' | translate, 'pxCommon.mail.body' | translate)" [title]="email">
+        <app-px-icon name="mail"></app-px-icon>
+        <span class="header-mail-txt">{{ email }}</span>
+      </a>
+
       <!-- Enlaces reales a la misma página en el otro idioma (rastreables por Google). -->
-      <div class="lang-switch" role="group" [attr.aria-label]="'nav.langLabel' | translate">
-        <a class="lang-btn" [class.active]="lang === 'es'" [routerLink]="altEs" [queryParams]="altQuery"
+      <div class="lang" role="group" [attr.aria-label]="'nav.langLabel' | translate">
+        <a [routerLink]="altEs" [queryParams]="altQuery"
            hreflang="es" lang="es" title="Español" (click)="choose('es')"
            [attr.aria-current]="lang === 'es' ? 'true' : null">ES</a>
-        <a class="lang-btn" [class.active]="lang === 'en'" [routerLink]="altEn" [queryParams]="altQuery"
+        <span aria-hidden="true">|</span>
+        <a [routerLink]="altEn" [queryParams]="altQuery"
            hreflang="en" lang="en" title="English" (click)="choose('en')"
            [attr.aria-current]="lang === 'en' ? 'true' : null">EN</a>
       </div>
 
-      <button class="theme-toggle"
-              type="button"
-              (click)="toggleTheme()"
-              [attr.aria-label]="(theme === 'dark' ? 'nav.themeLight' : 'nav.themeDark') | translate"
-              [title]="(theme === 'dark' ? 'nav.themeLight' : 'nav.themeDark') | translate">
-        <svg *ngIf="theme === 'dark'" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg *ngIf="theme === 'light'" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <!-- "Agenda una reunión" abre WhatsApp en español; "Book a call" va a /en/contact en inglés. -->
+      <a *ngIf="lang === 'es'; else ctaEn" class="btn btn--primary btn--sm pxc header-cta"
+         [href]="wa('pxCommon.wa.meet' | translate)" target="_blank" rel="noopener">
+        <span>{{ 'pxCommon.cta.meet' | translate }}</span>
+        &ngsp;<span class="sr-only">{{ 'pxCommon.newTab' | translate }}</span>
+      </a>
+      <ng-template #ctaEn>
+        <a class="btn btn--primary btn--sm pxc header-cta" [routerLink]="'/contacto' | loc">{{ 'pxCommon.cta.meet' | translate }}</a>
+      </ng-template>
 
-      <a [routerLink]="'/contacto' | loc" class="btn btn-primary btn-cta">{{ 'nav.cta' | translate }}</a>
-
-      <button class="menu-toggle" type="button" (click)="toggleMenu()"
-              [attr.aria-expanded]="menuOpen" [attr.aria-label]="'nav.menu' | translate">
-        <span></span><span></span><span></span>
+      <button #menuBtn class="menu-btn pxc pxb" type="button" (click)="toggleMenu()"
+              [attr.aria-expanded]="menuOpen" aria-controls="mobile-nav">
+        <app-px-icon [name]="menuOpen ? 'close' : 'menu'"></app-px-icon>
+        <span class="sr-only">{{ 'nav.menu' | translate }}</span>
       </button>
     </div>
   </div>
 
-  <div class="mobile-drawer" *ngIf="menuOpen">
-    <nav class="container" [attr.aria-label]="'nav.mobileLabel' | translate">
-      <a *ngFor="let l of navLinks" [routerLink]="l.route | loc" class="mobile-link" [class.active]="active === l.key">
-        <span>{{ l.labelKey | translate }}</span>
+  <div class="menu-scrim" *ngIf="menuOpen" (click)="closeMenu()"></div>
+  <nav class="mobile-nav" id="mobile-nav" [hidden]="!menuOpen" [attr.aria-label]="'nav.mobileLabel' | translate"
+       data-navidad-proteger>
+    <ul>
+      <li *ngFor="let l of navLinks">
+        <a [routerLink]="l.route | loc" [attr.aria-current]="active === l.key ? 'page' : null" (click)="closeMenu()">{{ l.labelKey | translate }}</a>
+      </li>
+    </ul>
+    <a class="m-mail" [href]="mail('pxCommon.mail.subject' | translate, 'pxCommon.mail.body' | translate)" (click)="closeMenu()">
+      <app-px-icon name="mail"></app-px-icon>{{ email }}
+    </a>
+    <a *ngIf="lang === 'es'; else menuCtaEn" class="btn btn--primary pxc"
+       [href]="wa('pxCommon.wa.meet' | translate)" target="_blank" rel="noopener" (click)="closeMenu()">
+      <app-px-icon name="cal"></app-px-icon>
+      <span>{{ 'pxCommon.cta.meet' | translate }}</span>
+      &ngsp;<span class="sr-only">{{ 'pxCommon.newTab' | translate }}</span>
+    </a>
+    <ng-template #menuCtaEn>
+      <a class="btn btn--primary pxc" [routerLink]="'/contacto' | loc" (click)="closeMenu()">
+        <app-px-icon name="cal"></app-px-icon>
+        <span>{{ 'pxCommon.cta.meet' | translate }}</span>
       </a>
-      <a [routerLink]="'/contacto' | loc" class="mobile-link" [class.active]="active === 'contact'">
-        <span>{{ 'nav.contact' | translate }}</span>
-      </a>
-      <div class="mobile-actions">
-        <a [routerLink]="'/contacto' | loc" class="btn btn-primary btn-lg">{{ 'nav.cta' | translate }}</a>
-        <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
-          <i class="bi bi-whatsapp"></i> WhatsApp
-        </a>
-      </div>
-    </nav>
-  </div>
+    </ng-template>
+  </nav>
 </header>

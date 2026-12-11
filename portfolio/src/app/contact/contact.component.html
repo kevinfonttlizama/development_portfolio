@@ -1,21 +1,20 @@
-<main class="contact">
-  <div class="contact-bg grid-bg" aria-hidden="true"></div>
+<main id="main" tabindex="-1" class="contact">
   <div class="container">
     <header class="contact-header">
-      <span class="eyebrow fade-up">{{ 'contact.eyebrow' | translate }}</span>
-      <h1 class="text-balance fade-up d1" [innerHTML]="'contact.heading' | translate"></h1>
-      <p class="lead fade-up d2">{{ 'contact.lead' | translate }}</p>
+      <span class="eyebrow">{{ 'contact.eyebrow' | translate }}</span>
+      <h1 class="text-balance" [innerHTML]="'contact.heading' | translate"></h1>
+      <p class="lead">{{ 'contact.lead' | translate }}</p>
     </header>
 
     <div class="contact-grid">
-      <form class="contact-form fade-up d2" (ngSubmit)="enviarWhatsapp()" #f="ngForm">
+      <form class="contact-form pxc pxb" (ngSubmit)="enviarWhatsapp()" #f="ngForm">
         <div class="field">
           <label for="nombre">{{ 'contact.nameLabel' | translate }}</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="name" [(ngModel)]="form.nombre" required>
+          <input class="pxc pxb" id="nombre" name="nombre" type="text" autocomplete="name" [(ngModel)]="form.nombre" required>
         </div>
         <div class="field">
           <label for="email">{{ 'contact.emailLabel' | translate }}</label>
-          <input id="email" name="email" type="email" autocomplete="email" [(ngModel)]="form.email" required email>
+          <input class="pxc pxb" id="email" name="email" type="email" autocomplete="email" [(ngModel)]="form.email" required email>
         </div>
 
         <fieldset class="field full types">
@@ -23,57 +22,58 @@
           <div class="type-grid">
             <label class="type" *ngFor="let t of types" [class.active]="form.tipo === t.value">
               <input type="radio" name="tipo" [value]="t.value" [(ngModel)]="form.tipo">
-              <span>{{ t.key | translate }}</span>
+              <span class="pxc pxb">{{ t.key | translate }}</span>
             </label>
           </div>
         </fieldset>
 
         <div class="field full">
           <label for="mensaje">{{ 'contact.messageLabel' | translate }}</label>
-          <textarea id="mensaje" name="mensaje" rows="6" [(ngModel)]="form.mensaje" required
+          <textarea class="pxc pxb" id="mensaje" name="mensaje" rows="6" [(ngModel)]="form.mensaje" required
                     [placeholder]="'contact.messagePlaceholder' | translate"></textarea>
         </div>
 
         <div class="actions full">
-          <button type="submit" class="btn btn-primary btn-lg" [disabled]="f.invalid">
-            <i class="bi bi-whatsapp"></i> {{ 'contact.submit' | translate }}
+          <button type="submit" class="btn btn--primary pxc" [disabled]="f.invalid">
+            <app-px-icon name="chat"></app-px-icon> {{ 'contact.submit' | translate }}
           </button>
-          <button type="button" class="btn btn-ghost btn-lg" [disabled]="f.invalid" (click)="enviarEmail()">
-            <i class="bi bi-envelope"></i> {{ 'contact.submitEmail' | translate }}
+          <button type="button" class="btn btn--ghost pxc pxb" [disabled]="f.invalid" (click)="enviarEmail()">
+            <app-px-icon name="mail"></app-px-icon> {{ 'contact.submitEmail' | translate }}
           </button>
         </div>
         <p class="form-hint full" *ngIf="f.invalid && (f.touched || f.dirty)">{{ 'contact.formHint' | translate }}</p>
         <p *ngIf="enviado" class="sent-msg full" role="status">{{ 'contact.sent' | translate }}</p>
       </form>
 
-      <aside class="contact-aside fade-up d3">
-        <div class="aside-card">
+      <aside class="contact-aside">
+        <div class="aside-card pxc pxb">
           <h3>{{ 'contact.channels' | translate }}</h3>
-          <a href="https://wa.me/56979624710" class="info-link" target="_blank" rel="noopener">
-            <i class="bi bi-whatsapp wa"></i>
+          <a href="https://wa.me/56979624710" class="info-link" target="_blank" rel="noopener"
+             [attr.aria-label]="'WhatsApp +56 9 7962 4710 ' + ('pxCommon.newTabSite' | translate)">
+            <app-px-icon name="chat"></app-px-icon>
             <div><strong>WhatsApp</strong><span>+56 9 7962 4710</span></div>
-            <i class="bi bi-arrow-up-right go"></i>
+            <app-px-icon name="external" class="go"></app-px-icon>
           </a>
           <a href="mailto:contacto@fonttech.cl" class="info-link">
-            <i class="bi bi-envelope"></i>
+            <app-px-icon name="mail"></app-px-icon>
             <div><strong>Email</strong><span>contacto&#64;fonttech.cl</span></div>
-            <i class="bi bi-arrow-up-right go"></i>
+            <app-px-icon name="arrow-right" class="go"></app-px-icon>
           </a>
           <div class="info-link static">
-            <i class="bi bi-geo-alt"></i>
+            <app-px-icon name="pin"></app-px-icon>
             <div><strong>{{ 'contact.location' | translate }}</strong><span>{{ 'contact.locationVal' | translate }}</span></div>
           </div>
           <div class="info-link static">
-            <i class="bi bi-clock"></i>
+            <app-px-icon name="clock"></app-px-icon>
             <div><strong>{{ 'contact.hours' | translate }}</strong><span>{{ 'contact.hoursVal' | translate }}</span></div>
           </div>
         </div>
 
-        <div class="aside-card next">
+        <div class="aside-card next pxc pxb">
           <h3>{{ 'contact.whatNext' | translate }}</h3>
           <ol>
             <li *ngFor="let step of ('contact.nextSteps' | translate); let i = index">
-              <span class="n">{{ i + 1 }}</span><span>{{ step }}</span>
+              <app-px-num class="n" [value]="'' + (i + 1)"></app-px-num><span>{{ step }}</span>
             </li>
           </ol>
         </div>

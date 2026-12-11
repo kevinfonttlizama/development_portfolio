@@ -1,0 +1,41 @@
+<section class="section process" id="proceso" aria-labelledby="proc-title">
+  <span class="anchor" id="process"></span>
+  <div class="container">
+    <div class="px-head">
+      <h2 id="proc-title">{{ 'pxHome.proc.title' | translate }}</h2>
+      <p class="section-lead">{{ 'pxHome.proc.lead' | translate | nbsp }}</p>
+    </div>
+
+    <ol class="steps4">
+      <li *ngFor="let s of steps" [class.is-build]="s.build">
+        <app-px-num [value]="s.n" label="" [height]="22"></app-px-num>
+        <h3>{{ s.title | translate }}</h3>
+        <p>{{ s.text | translate | nbsp }}</p>
+      </li>
+    </ol>
+
+    <div class="strip pxc pxb" #strip>
+      <div class="strip-head">
+        <div class="strip-req">
+          <h3>{{ 'pxHome.proc.reqLabel' | translate }}</h3>
+          <p class="strip-q" [class.is-out]="swapping" aria-live="polite">“{{ ('pxHome.proc.examples' | translate)[example] | nbsp }}”</p>
+        </div>
+        <button class="btn btn--ghost btn--sm pxc pxb" type="button" (click)="next()">{{ 'pxHome.proc.another' | translate }}</button>
+      </div>
+      <ol class="stages" [attr.aria-label]="'pxHome.proc.stagesAria' | translate">
+        <li class="stage" *ngFor="let shapes of stages; let k = index; trackBy: trackIndex">
+          <svg viewBox="0 0 200 132" aria-hidden="true" focusable="false">
+            <path *ngFor="let s of shapes; trackBy: trackIndex" [attr.class]="s.cls" [attr.d]="s.d"
+                  [attr.fill]="s.fill" [attr.stroke]="s.stroke" [attr.stroke-width]="s.sw"
+                  [attr.stroke-dasharray]="s.dash" [attr.opacity]="s.op"
+                  [style.--len]="s.len" [style.--d]="s.delay"/>
+          </svg>
+          <div>
+            <p class="stage-t">{{ ('pxHome.proc.stages' | translate)[k]?.t }}</p>
+            <p class="stage-d">{{ ('pxHome.proc.stages' | translate)[k]?.d }}</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

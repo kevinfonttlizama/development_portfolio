@@ -1,26 +1,16 @@
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a [routerLink]="'/' | loc" class="brand" aria-label="FontTech">
-          <span class="brand-mark">
-            <img src="assets/FONTTECH_LOGO.jpg" alt="" width="28" height="28" loading="lazy" decoding="async">
-          </span>
-          <span class="brand-name">fonttech<span class="brand-dot">.</span>dev</span>
-        </a>
-        <p class="footer-tagline">{{ 'footer.tagline' | translate }}</p>
-        <div class="footer-contact">
-          <a href="https://wa.me/56979624710" target="_blank" rel="noopener" class="footer-pill">
-            <i class="bi bi-whatsapp"></i> +56 9 7962 4710
-          </a>
-          <a href="mailto:contacto@fonttech.cl" class="footer-pill">
-            <i class="bi bi-envelope"></i> contacto&#64;fonttech.cl
-          </a>
-        </div>
-      </div>
+  <div class="container foot-top">
+    <div class="foot-brand">
+      <a class="brand" [routerLink]="'/' | loc" [attr.aria-label]="'pxShell.brand' | translate">
+        <!-- Mismo logo animado del header, sin la entrada (data-entrada="no"): queda en su cuadro final. -->
+        <span class="brand-logo" data-logo-animado data-entrada="no" data-tema="oscuro" aria-hidden="true"></span>
+      </a>
+      <p>{{ 'pxShell.footer.tagline' | translate | nbsp }}</p>
+    </div>
 
-      <div class="footer-col">
-        <h5>{{ 'footer.servicesHeading' | translate }}</h5>
+    <nav class="foot-nav" [attr.aria-label]="'pxShell.footer.navLabel' | translate">
+      <div class="foot-col">
+        <h2>{{ 'footer.servicesHeading' | translate }}</h2>
         <ul>
           <li><a [routerLink]="'/servicios/desarrollo-web' | loc">{{ 'footer.fWeb' | translate }}</a></li>
           <li><a [routerLink]="'/servicios/agentes-ia' | loc">{{ 'footer.fIa' | translate }}</a></li>
@@ -28,49 +18,57 @@
           <li><a [routerLink]="'/servicios/consultoria-tecnologica' | loc">{{ 'footer.fConsult' | translate }}</a></li>
           <li><a [routerLink]="'/servicios/desarrollo-movil' | loc">{{ 'footer.fApps' | translate }}</a></li>
           <li><a [routerLink]="'/servicios/seo-posicionamiento' | loc">{{ 'footer.fSeo' | translate }}</a></li>
-          <li><a [routerLink]="'/servicios' | loc" class="more">{{ 'footer.fAll' | translate }}</a></li>
+          <li><a class="all" [routerLink]="'/servicios' | loc">{{ 'footer.fAll' | translate }}</a></li>
         </ul>
       </div>
 
-      <div class="footer-col">
-        <h5>{{ 'footer.projectsHeading' | translate }}</h5>
+      <div class="foot-col">
+        <h2>{{ 'footer.projectsHeading' | translate }}</h2>
         <ul>
           <li><a [routerLink]="'/proyectos/catblack' | loc">Cat Black</a></li>
           <li><a [routerLink]="'/proyectos/codestore' | loc">CodeStore</a></li>
-          <li><a [routerLink]="'/proyectos/patagonia-integral-fix' | loc">Patagonia Integral Fix</a></li>
-          <li><a [routerLink]="'/proyectos' | loc" class="more">{{ 'footer.pAll' | translate }}</a></li>
+          <li><a class="all" [routerLink]="'/proyectos' | loc">{{ 'footer.pAll' | translate }}</a></li>
         </ul>
-        <h5 class="spaced">{{ 'footer.resourcesHeading' | translate }}</h5>
+        <h2>{{ 'footer.resourcesHeading' | translate }}</h2>
         <ul>
           <li><a [routerLink]="'/blog/simuladores-3d-capacitacion-tecnica' | loc">{{ 'footer.r3d' | translate }}</a></li>
           <li><a [routerLink]="'/blog/como-evitar-estafas-con-desarrolladores' | loc">{{ 'footer.rScams' | translate }}</a></li>
-          <li><a [routerLink]="'/blog' | loc" class="more">{{ 'nav.blog' | translate }}</a></li>
+          <li><a class="all" [routerLink]="'/blog' | loc">{{ 'nav.blog' | translate }}</a></li>
         </ul>
       </div>
 
-      <div class="footer-col">
-        <h5>{{ 'footer.contactHeading' | translate }}</h5>
+      <div class="foot-col">
+        <h2>{{ 'footer.contactHeading' | translate }}</h2>
         <ul>
           <li><a [routerLink]="'/contacto' | loc">{{ 'footer.cQuote' | translate }}</a></li>
-          <li><a href="https://wa.me/56979624710" target="_blank" rel="noopener">{{ 'footer.cWhatsapp' | translate }}</a></li>
-          <li><a href="https://www.instagram.com/fonttech.cl" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/company/fonttech" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>
+            <a [href]="wa('pxCommon.wa.meet' | translate)" target="_blank" rel="noopener">
+              {{ 'footer.cWhatsapp' | translate }} <span class="nowrap">{{ waDisplay }}</span>&ngsp;<span class="sr-only">{{ 'pxCommon.newTabSite' | translate }}</span>
+            </a>
+          </li>
+          <li><a [href]="mail">{{ email }}</a></li>
+          <li>
+            <a href="https://www.instagram.com/fonttech.cl" target="_blank" rel="noopener">
+              Instagram&ngsp;<span class="sr-only">{{ 'pxCommon.newTabSite' | translate }}</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/company/fonttech" target="_blank" rel="noopener">
+              LinkedIn&ngsp;<span class="sr-only">{{ 'pxCommon.newTabSite' | translate }}</span>
+            </a>
+          </li>
         </ul>
       </div>
-    </div>
+    </nav>
+  </div>
 
-    <div class="footer-bottom">
-      <span>© {{ year }} FontTech · {{ 'footer.madeIn' | translate }}</span>
-      <span class="footer-claude">
-        <svg class="claude-px" viewBox="0 0 10 8" width="20" height="16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#e3773f" d="M1 0h8v6H1zM0 2h1v2H0zM9 2h1v2H9zM1 6h1v2H1zM3 6h1v2H3zM6 6h1v2H6zM8 6h1v2H8z"/><path fill="#1a100c" d="M2 2h1v1H2zM7 2h1v1H7z"/></svg>
-        {{ 'footer.claudeCredit' | translate }}
-        <button type="button" class="show-claude" *ngIf="mascot.enabled$ | async; else claudeOff" (click)="hideClaude()">
-          · {{ 'footer.hideClaude' | translate }}
-        </button>
-        <ng-template #claudeOff>
-          <button type="button" class="show-claude" (click)="showClaude()">· {{ 'footer.showClaude' | translate }}</button>
-        </ng-template>
-      </span>
-    </div>
+  <div class="container foot-bottom">
+    <p>© {{ year }} FontTech. {{ 'footer.madeIn' | translate }}</p>
+    <p class="foot-claude">
+      <svg class="claude-px" viewBox="0 0 10 8" width="20" height="16" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="#e3773f" d="M1 0h8v6H1zM0 2h1v2H0zM9 2h1v2H9zM1 6h1v2H1zM3 6h1v2H3zM6 6h1v2H6zM8 6h1v2H8z"/><path fill="#1a100c" d="M2 2h1v1H2zM7 2h1v1H7z"/></svg>
+      <span>{{ 'pxShell.footer.claudeCredit' | translate }}</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <button type="button" class="claude-toggle" (click)="toggleClaude()">{{ ((mascot.enabled$ | async) ? 'pxShell.footer.hideClaude' : 'pxShell.footer.showClaude') | translate }}</button>
+    </p>
   </div>
 </footer>

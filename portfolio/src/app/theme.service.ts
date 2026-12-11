@@ -4,8 +4,15 @@ import { BehaviorSubject } from 'rxjs';
 
 export type Theme = 'light' | 'dark';
 
+/** Clave que usaba el selector de tema; se borra para no dejar preferencias viejas. */
 const STORAGE_KEY = 'fonttech-theme';
+const THEME_COLOR = '#0B0D12';
 
+/**
+ * Rediseño Píxeles: el sitio es solo oscuro. La API se mantiene para que los llamadores
+ * sigan compilando (el header pierde su botón de tema en WP1), pero siempre queda 'dark':
+ * html[data-theme="dark"] y theme-color #0B0D12.
+ */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly themeSubject = new BehaviorSubject<Theme>('dark');
@@ -20,43 +27,33 @@ export class ThemeService {
 
   private init(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    let initial: Theme = 'dark';
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Theme | null;
-      if (saved === 'light' || saved === 'dark') {
-        initial = saved;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        initial = 'light';
-      }
-    } catch {}
-    this.applyTheme(initial);
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    this.applyTheme();
   }
 
+  /** Sin efecto: solo hay tema oscuro. */
   toggleTheme(): void {
-    this.applyTheme(this.themeSubject.value === 'dark' ? 'light' : 'dark');
+    this.applyTheme();
   }
 
-  setTheme(theme: Theme): void {
-    this.applyTheme(theme);
+  /** Sin efecto: solo hay tema oscuro. */
+  setTheme(_theme: Theme): void {
+    this.applyTheme();
   }
 
   isDarkMode(): boolean {
-    return this.themeSubject.value === 'dark';
+    return true;
   }
 
   getTheme(): Theme {
-    return this.themeSubject.value;
+    return 'dark';
   }
 
-  private applyTheme(theme: Theme): void {
-    this.themeSubject.next(theme);
+  private applyTheme(): void {
+    this.themeSubject.next('dark');
     if (!isPlatformBrowser(this.platformId)) return;
-    const root = this.doc.documentElement;
-    root.setAttribute('data-theme', theme);
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch {}
+    this.doc.documentElement.setAttribute('data-theme', 'dark');
     const meta = this.doc.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0a0a0b' : '#ffffff');
-    }
+    if (meta) meta.setAttribute('content', THEME_COLOR);
   }
 }

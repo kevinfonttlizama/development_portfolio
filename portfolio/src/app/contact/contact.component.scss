@@ -1,40 +1,38 @@
+@use 'px' as *;
+@use '../services-page/px-pages' as *;
+
 .contact {
-  position: relative;
-  padding: calc(68px + clamp(3rem, 6vw, 5rem)) 0 clamp(4rem, 8vw, 6rem);
-  overflow: hidden;
+  @include page-top;
+  padding-bottom: clamp(72px, 8vw, 120px);
+  &:focus { outline: none; }
 }
-
-.contact-bg { position: absolute; inset: 0; pointer-events: none; }
-
-.contact .container { position: relative; }
 
 .contact-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
+  gap: 18px;
   max-width: 760px;
-  margin-bottom: var(--space-8);
+  margin-bottom: clamp(40px, 5vw, 64px);
 
-  h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  h1 { @include page-title; }
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(14px, 1.8vw, 24px);
   align-items: start;
 }
 
+/* ---- formulario ---- */
+
 .contact-form {
+  --pc: 8px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: clamp(24px, 3vw, 40px);
 
   .full { grid-column: 1 / -1; }
 }
@@ -42,122 +40,121 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 8px;
   min-width: 0;
 
   > label, > legend {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-text-muted);
-    font-weight: 500;
-    font-family: var(--font-mono);
+    font: 600 15px/1.3 var(--f-display);
+    letter-spacing: -.005em;
+    color: var(--text);
   }
 
+  /* campos con borde de escalones; el foco se marca por dentro (el recorte tapa un outline) */
   input, textarea {
+    --pc: 4px;
+    --bc: var(--line-3);
+    --bg: var(--ink);
     width: 100%;
-    background: var(--color-bg);
-    border: 1px solid var(--color-border-strong);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    padding: 0.8rem 0.9rem;
-    border-radius: var(--radius-md);
-    transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+    border: 0;
+    border-radius: 0;
+    color: var(--text);
+    font: 400 17px/1.5 var(--f-text);
+    padding: 13px 15px;
+    -webkit-appearance: none;
+    appearance: none;
 
-    &::placeholder { color: var(--color-text-subtle); }
-    &:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+    &::placeholder { color: var(--faint); opacity: 1; }
+    &:hover { --bc: var(--faint); }
+    &:focus, &:focus-visible { outline: none; --bc: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); }
   }
-  textarea { resize: vertical; min-height: 140px; line-height: 1.55; }
+  textarea { resize: vertical; min-height: 150px; line-height: 1.55; }
 }
 
 fieldset.types {
   border: 0;
   padding: 0;
   margin: 0;
-  legend { margin-bottom: var(--space-2); padding: 0; }
+  legend { margin-bottom: 10px; padding: 0; }
 }
 
 .type-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 8px;
 }
 
+/* opciones de tipo de proyecto: botones de escalones, la elegida en cian */
 .type {
   position: relative;
   cursor: pointer;
 
-  input { position: absolute; opacity: 0; pointer-events: none; }
+  input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; padding: 0; }
   span {
+    --pc: 4px;
+    --bc: var(--line-3);
+    --bg: var(--ink-3);
     display: inline-flex;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-border-strong);
-    background: var(--color-bg);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    transition: all var(--duration) var(--ease);
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 15px;
+    font: 500 15px/1.25 var(--f-display);
+    letter-spacing: -.005em;
+    color: var(--muted);
+    transition: color .15s ease;
   }
-  &:hover span { color: var(--color-text); }
-  input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  &:hover span { color: var(--text); --bc: var(--faint); }
+  input:focus-visible + span { --bc: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); }
   &.active span {
-    color: var(--color-accent-ink);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    --bg: var(--cyan);
+    --bc: var(--cyan);
+    color: var(--ink);
+    font-weight: 600;
   }
+  &.active input:focus-visible + span { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 4px var(--text); }
 }
 
 .actions {
   display: flex;
-  gap: var(--space-3);
+  gap: 12px;
   flex-wrap: wrap;
-  .btn { flex: 1 1 200px; }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn { flex: 1 1 220px; @include btn-wrap; }
 }
 
-.form-hint { font-size: var(--text-xs); color: var(--color-text-muted); }
-.sent-msg { color: var(--color-success); font-size: var(--text-sm); }
+.form-hint { font-size: 14.5px; color: var(--muted); }
+.sent-msg { font-size: 15.5px; line-height: 1.5; color: var(--cyan); }
 
-.contact-aside { display: flex; flex-direction: column; gap: var(--space-4); }
+/* ---- columna lateral ---- */
+
+.contact-aside { display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 24px); }
 
 .aside-card {
+  --pc: 6px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  gap: 4px;
+  padding: 26px 26px 22px;
 
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-text-subtle);
-    margin-bottom: var(--space-2);
-  }
+  h3 { @include card-title; font-size: 1.22rem; margin-bottom: 10px; }
 }
 
 .info-link {
   display: grid;
-  grid-template-columns: 28px 1fr auto;
-  gap: var(--space-3);
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 16px;
   align-items: center;
-  padding: 0.7rem 0.6rem;
-  border-radius: var(--radius-md);
-  color: var(--color-text);
-  transition: background var(--duration) var(--ease);
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
 
-  &:not(.static):hover { background: var(--color-bg); .go { color: var(--color-accent); } }
-  > i:first-child { font-size: 1.2rem; color: var(--color-accent); }
-  .wa { color: #25d366 !important; }
-  .go { color: var(--color-text-subtle); font-size: 0.8rem; }
-  div { display: flex; flex-direction: column; min-width: 0; }
-  strong { font-weight: 600; font-size: var(--text-sm); }
-  span { font-size: var(--text-xs); color: var(--color-text-muted); font-family: var(--font-mono); }
+  > app-px-icon:first-child { width: 18px; color: var(--cyan); justify-self: center; }
+  .go { width: 11px; color: var(--faint); transition: transform .15s ease, color .15s ease; }
+  &:not(.static):hover {
+    strong { text-decoration: underline; text-underline-offset: 4px; }
+    .go { color: var(--cyan); transform: translateX(2px); }
+  }
+  div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  strong { font: 600 16px/1.3 var(--f-display); letter-spacing: -.012em; }
+  span { font-size: 14.5px; line-height: 1.4; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 }
 
 .next ol {
@@ -166,27 +163,31 @@ fieldset.types {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
 
-  li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--text-sm); line-height: 1.5; }
-  .n {
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
+  li {
     display: grid;
-    place-items: center;
-    border-radius: 50%;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--muted);
   }
+  .n { --px-num-h: 16px; margin-top: 3px; justify-self: center; }
 }
 
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 560px) {
-  .contact-form { grid-template-columns: 1fr; }
+@include lt-560 {
+  .contact-form { grid-template-columns: 1fr; padding: 22px 18px; }
+  .aside-card { padding: 22px 20px 18px; }
+}
+
+// Pantallas táctiles: opciones de tipo de proyecto de 44 px de alto (el diseño usa 42).
+@media (pointer: coarse) {
+  .type span { min-height: 44px; }
 }

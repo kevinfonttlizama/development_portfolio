@@ -4,6 +4,10 @@
   "outputDirectory": "dist/portfolio/browser",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/proyectos/patagonia-integral-fix", "destination": "/proyectos", "statusCode": 301 },
+    { "source": "/en/projects/patagonia-integral-fix", "destination": "/en/projects", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

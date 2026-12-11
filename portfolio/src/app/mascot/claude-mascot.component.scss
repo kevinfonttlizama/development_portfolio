@@ -6,8 +6,19 @@
   right: 0;
   bottom: 0;
   height: 0;
-  z-index: 55;
+  // Por debajo del encabezado (50), del botón de WhatsApp (60), del aviso de idioma (61) y de la
+  // nieve de Navidad: pasa por detrás de todos ellos.
+  z-index: 40;
   pointer-events: none;
+}
+
+// Con el menú abierto no se ve.
+:host-context(body.no-scroll) .cm-stage { display: none; }
+
+// En teléfonos tampoco se ve mientras el hero de la portada está en pantalla (taparía sus
+// botones). El hero avisa con la clase nv-fuera en <html>; fuera de la portada está siempre.
+@media (max-width: 560px) {
+  :host-context(html:not(.nv-fuera)) .cm-stage { display: none; }
 }
 
 .cm-actor {

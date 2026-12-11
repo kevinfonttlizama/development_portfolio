@@ -1,0 +1,50 @@
+@use 'px' as *;
+
+:host { display: block; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Solo el título (sin bajada). */
+.px-head { grid-template-columns: 1fr; }
+.px-head h2 { max-width: 22ch; }
+
+.svc-table { border-top: 1px solid var(--line-2); }
+.svc-group {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 2.6fr);
+  gap: 20px clamp(24px, 3.4vw, 60px);
+  padding-block: clamp(30px, 3.2vw, 44px);
+  border-bottom: 1px solid var(--line-2);
+}
+.svc-g-head { display: flex; align-items: flex-start; gap: 16px; }
+.svc-g-head .gico { width: 32px; margin-top: 3px; }
+.svc-g-head h3 { font-size: 1.32rem; line-height: 1.2; letter-spacing: -.028em; max-width: 14ch; }
+
+.svc-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px clamp(20px, 2.6vw, 40px); }
+.svc-list h4 { margin: 0 0 8px; font: 600 1.06rem/1.3 var(--f-display); letter-spacing: -.015em; color: var(--text); }
+.svc-list h4 a { color: inherit; text-decoration: none; transition: color .15s ease; }
+.svc-list h4 a:hover { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px; }
+/* Pantallas táctiles: 44 px de área para el título (22 px a la vista), sin mover nada. */
+@media (pointer: coarse) {
+  .svc-list h4 a { position: relative; }
+  .svc-list h4 a::after { content: ""; position: absolute; inset: -11px -4px; }
+}
+.svc-list p { font-size: 15.5px; line-height: 1.56; color: var(--muted); }
+.svc-list .link-arrow { margin-top: 12px; font-size: 14.5px; }
+.svc-wide { grid-column: span 2; }
+
+.svc-all { margin-top: clamp(28px, 3vw, 40px); }
+.svc-all app-px-icon { width: 12px; }
+
+@include lt-1200 {
+  .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-wide { grid-column: auto; }
+}
+
+@include lt-980 {
+  .svc-group { grid-template-columns: 1fr; }
+}
+
+@include lt-560 {
+  .svc-list { grid-template-columns: 1fr; }
+}

@@ -1,26 +1,25 @@
-<main class="blog-page">
+<main id="main" tabindex="-1" class="blog-page">
   <header class="page-hero">
-    <div class="page-hero-bg grid-bg" aria-hidden="true"></div>
     <div class="container">
-      <span class="eyebrow fade-up">{{ 'blogPage.eyebrow' | translate }}</span>
-      <h1 class="text-balance fade-up d1" [innerHTML]="'blogPage.title' | translate"></h1>
-      <p class="lead fade-up d2">{{ 'blogPage.lead' | translate }}</p>
+      <span class="eyebrow">{{ 'blogPage.eyebrow' | translate }}</span>
+      <h1 class="text-balance" [innerHTML]="'blogPage.title' | translate"></h1>
+      <p class="lead">{{ 'blogPage.lead' | translate }}</p>
     </div>
   </header>
 
   <section class="container" *ngIf="featured">
-    <a [routerLink]="featured | postPath" class="featured" [class.has-img]="!!ownImage(featured)">
-      <div class="f-img" *ngIf="ownImage(featured) as img">
+    <a [routerLink]="featured | postPath" class="featured pxc pxb" [class.has-img]="!!ownImage(featured)">
+      <div class="f-img pxc" *ngIf="ownImage(featured) as img">
         <img [src]="img" [alt]="featured.title" width="1300" height="730" decoding="async">
       </div>
       <div class="f-body">
-        <span class="f-label">{{ 'blogPage.featured' | translate }} · <span [style.color]="featured.categoryColor">{{ featured.category }}</span></span>
+        <span class="f-label">{{ 'blogPage.featured' | translate }} · <span>{{ featured.category }}</span></span>
         <h2 class="text-balance">{{ featured.title }}</h2>
         <p>{{ featured.excerpt }}</p>
         <div class="post-meta">
           <span>{{ featured.author }}</span><span>·</span><span>{{ featured.date }}</span><span>·</span><span>{{ featured.readTime }}</span>
         </div>
-        <span class="f-cta">{{ 'blogPage.read' | translate }} <i class="bi bi-arrow-right"></i></span>
+        <span class="f-cta">{{ 'blogPage.read' | translate }} <app-px-icon name="arrow-right"></app-px-icon></span>
       </div>
     </a>
   </section>
@@ -29,13 +28,13 @@
     <div class="list-head">
       <h3 class="list-title">{{ 'blogPage.all' | translate }}</h3>
       <div class="cats">
-        <button type="button" class="cat" [class.active]="!category" (click)="category = ''">{{ 'projectsPage.filterAll' | translate }}</button>
-        <button type="button" class="cat" *ngFor="let c of categories" [class.active]="category === c" (click)="category = c">{{ c }}</button>
+        <button type="button" class="cat pxc pxb" [class.active]="!category" [attr.aria-pressed]="!category" (click)="category = ''">{{ 'projectsPage.filterAll' | translate }}</button>
+        <button type="button" class="cat pxc pxb" *ngFor="let c of categories" [class.active]="category === c" [attr.aria-pressed]="category === c" (click)="category = c">{{ c }}</button>
       </div>
     </div>
     <div class="post-grid">
-      <a *ngFor="let p of list; let i = index" [routerLink]="p | postPath" class="post-card" appReveal [revealDelay]="(i % 3) * 60">
-        <span class="post-category" [style.color]="p.categoryColor">{{ p.category }}</span>
+      <a *ngFor="let p of list; let i = index" [routerLink]="p | postPath" class="post-card pxc pxb" appReveal [revealDelay]="(i % 3) * 60">
+        <span class="post-category">{{ p.category }}</span>
         <h3>{{ p.title }}</h3>
         <p class="post-excerpt">{{ p.excerpt }}</p>
         <div class="post-meta"><span>{{ p.date }}</span><span>·</span><span>{{ p.readTime }}</span></div>

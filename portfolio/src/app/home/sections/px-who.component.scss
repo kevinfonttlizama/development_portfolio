@@ -1,0 +1,45 @@
+@use 'px' as *;
+
+:host { display: block; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Solo el título (sin bajada): la cabecera no necesita la segunda columna. */
+.px-head { grid-template-columns: 1fr; }
+.px-head h2 { max-width: 20ch; }
+
+.profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.profile { --pc: 6px; --bg: var(--ink-2); padding: 30px 28px 32px; }
+.profile .gico { display: flex; align-items: flex-end; height: 36px; margin-bottom: 22px; }
+.profile h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.028em; margin-bottom: 10px; text-wrap: balance; }
+.profile p { font-size: 16px; line-height: 1.58; color: var(--muted); }
+
+.start { margin-top: clamp(56px, 6vw, 84px); }
+.start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: 24px; }
+.start-card {
+  --pc: 6px;
+  --bg: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 32px 30px;
+}
+.start-card--build {
+  --bg: linear-gradient(135deg, rgba(34, 211, 238, .07), rgba(129, 140, 248, .05) 60%, rgba(192, 132, 252, .04)), var(--ink-2);
+}
+.start-card h4 { margin: 0 0 10px; font: 600 1.4rem/1.2 var(--f-display); letter-spacing: -.03em; color: var(--text); }
+.start-card p { font-size: 16.5px; line-height: 1.58; color: var(--muted); max-width: 50ch; }
+
+@include lt-980 {
+  .profiles { grid-template-columns: 1fr; }
+  .profile { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; padding: 26px 24px; }
+  .profile .gico { grid-row: span 2; align-items: flex-start; margin: 2px 0 0; }
+}
+
+@include lt-560 {
+  .start-grid { grid-template-columns: 1fr; }
+  .start-card { padding: 26px 22px; }
+  .start-card .btn { width: 100%; }
+}

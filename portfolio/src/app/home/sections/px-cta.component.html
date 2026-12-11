@@ -1,0 +1,48 @@
+<section class="section contact" id="contacto" aria-labelledby="cta-title">
+  <span class="anchor" id="contact"></span>
+  <div class="container">
+    <div class="cta-card pxc">
+      <div class="cta-copy">
+        <h2 id="cta-title">{{ 'pxHome.cta.title' | translate }}</h2>
+        <p class="cta-text">{{ 'pxHome.cta.text' | translate | nbsp }}</p>
+
+        <!-- El primer botón es el principal: WhatsApp en español, correo en inglés.
+             Cambia el orden del marcado (no "order") para que el teclado siga al orden visual. -->
+        <div class="cta-btns" *ngIf="es; else btnsEn">
+          <ng-container *ngTemplateOutlet="waBtn; context: { main: true }"></ng-container>
+          <ng-container *ngTemplateOutlet="mailBtn; context: { main: false }"></ng-container>
+        </div>
+        <ng-template #btnsEn>
+          <div class="cta-btns">
+            <ng-container *ngTemplateOutlet="mailBtn; context: { main: true }"></ng-container>
+            <ng-container *ngTemplateOutlet="waBtn; context: { main: false }"></ng-container>
+          </div>
+        </ng-template>
+
+        <ng-template #waBtn let-main="main">
+          <a class="btn pxc" [class.btn--primary]="main" [class.btn--ghost]="!main" [class.pxb]="!main"
+             [href]="wa" target="_blank" rel="noopener"
+             [attr.aria-label]="('pxHome.cta.wa' | translate) + ' ' + ('pxCommon.newTab' | translate)">
+            <app-px-icon [name]="es ? 'cal' : 'chat'"></app-px-icon>
+            <span>{{ 'pxHome.cta.wa' | translate }}</span>
+          </a>
+        </ng-template>
+        <ng-template #mailBtn let-main="main">
+          <a class="btn pxc" [class.btn--primary]="main" [class.btn--ghost]="!main" [class.pxb]="!main" [href]="mail">
+            <app-px-icon name="mail"></app-px-icon>
+            <span>{{ 'pxHome.cta.mail' | translate }}</span>
+          </a>
+        </ng-template>
+
+        <p class="cta-line">
+          <a [href]="wa" target="_blank" rel="noopener" [attr.aria-label]="'WhatsApp ' + waDisplay + ' ' + ('pxCommon.newTab' | translate)">WhatsApp {{ waDisplay }}</a>
+          · <a [href]="mailPlain">{{ email }}</a>
+          · <span>{{ 'pxCommon.hours' | translate | nbsp }}</span>
+        </p>
+      </div>
+      <div class="cta-art" aria-hidden="true">
+        <img src="assets/logo/v1/simbolo.svg" alt="" width="330" height="268" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>

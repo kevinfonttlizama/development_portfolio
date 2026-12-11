@@ -29,7 +29,7 @@ export interface SeoData {
 const SITE = {
   name: 'FontTech',
   url: SITE_URL,
-  logo: `${SITE_URL}/assets/FONTTECH_LOGO.jpg`,
+  logo: `${SITE_URL}/logo-schema-512.png`,
   twitter: '@fonttech_cl',
   phone: '+56-9-7962-4710',
   email: 'contacto@fonttech.cl'

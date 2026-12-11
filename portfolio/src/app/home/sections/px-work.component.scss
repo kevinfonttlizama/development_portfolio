@@ -1,0 +1,156 @@
+// Portada · Proyectos. Medidas del diseño (web/index.html, bloque "proyectos").
+@use 'px' as *;
+
+:host { display: block; }
+
+.work:focus { outline: none; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+.work-own { margin-top: 8px; }
+
+/* ---------- tablero ---------- */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 48px);
+  align-items: start;
+  margin-top: 28px;
+}
+
+.board-screen {
+  --pc: 8px;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #090B10;
+  overflow: hidden;
+}
+.board-screen canvas,
+.board-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.board-img { object-fit: cover; object-position: top; }
+.board-img[hidden] { display: none; }
+/* El canvas solo se ve cuando el efecto está andando; mientras tanto, las capturas. */
+.board-screen canvas { visibility: hidden; }
+.board-screen.has-canvas canvas { visibility: visible; }
+.board-screen.has-canvas .board-img { opacity: 0; }
+
+.board-rows { border-top: 1px solid var(--line-2); }
+.board-row {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 0 16px;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--faint);
+  transition: color .2s ease;
+  &:hover,
+  &[aria-pressed="true"] { color: var(--text); }
+  &[aria-pressed="true"] .br-type { color: var(--muted); }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+}
+.br-name { font: 600 1.1rem/1.25 var(--f-display); letter-spacing: -.018em; }
+.br-type { font-size: 14.5px; line-height: 1.35; }
+/* Barra punteada: marca el tiempo de la captura nítida (la arranca el tablero con .is-timing). */
+.br-bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  clip-path: inset(0 100% 0 0);
+  background: var(--grad);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px);
+  mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px);
+  &.is-timing { animation: br-fill 5.4s linear forwards; }
+}
+@keyframes br-fill {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Los cuatro textos ocupan la misma celda: el bloque mide siempre lo que el más largo y nada
+   se mueve al cambiar de proyecto. Los que no se muestran quedan fuera de la vista y del foco. */
+.board-cap {
+  display: grid;
+  margin-top: 22px;
+  transition: opacity .2s ease;
+  &.is-out { opacity: 0; }
+  p { font-size: 16px; line-height: 1.58; color: var(--muted); }
+}
+.cap-item { grid-area: 1 / 1; min-width: 0; }
+.cap-item.is-off { visibility: hidden; }
+.cap-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 14px;
+  .link-arrow { word-break: break-word; }
+  /* En pantallas táctiles los enlaces tienen un área de toque de 44 px (12 px arriba y abajo):
+     cuando el segundo enlace baja de línea, la separación evita que su área tape la del primero. */
+  @media (pointer: coarse) { row-gap: 24px; }
+}
+
+/* ---------- colaboraciones ---------- */
+.collab-head { margin-top: clamp(64px, 7vw, 96px); }
+.collab {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 3vw, 48px);
+  margin-top: 26px;
+  border-top: 1px solid var(--line-2);
+  li { border-bottom: 1px solid var(--line-2); }
+  a {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    text-decoration: none;
+  }
+  b {
+    display: block;
+    font: 600 16px/1.25 var(--f-display);
+    letter-spacing: -.012em;
+    color: var(--text);
+  }
+}
+.c-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 44px;
+  img {
+    width: auto;
+    height: auto;
+    max-width: 96px;
+    max-height: var(--h);
+    opacity: .66;
+    transition: opacity .2s ease;
+  }
+}
+.collab a:hover .c-logo img,
+.collab a:focus-visible .c-logo img { opacity: 1; }
+.c-line { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+
+.work-all { margin-top: 34px; }
+
+@include lt-980 {
+  .board { grid-template-columns: 1fr; }
+  .collab { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@include lt-560 {
+  .collab { grid-template-columns: 1fr; }
+  .collab a { grid-template-columns: 84px minmax(0, 1fr); }
+}
+@include reduced-motion {
+  .board-cap { transition: none; }
+  .br-bar.is-timing { animation: none; }
+}

@@ -1,12 +1,16 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SeoService } from '../seo.service';
-import { PILLARS, PillarInfo, ServiceItem, servicesByPillar, SERVICES_DATA } from '../services/services.data';
+import { PILLARS, Pillar, PillarInfo, ServiceItem, servicesByPillar, SERVICES_DATA } from '../services/services.data';
+import { PxArtName } from '../shared/px/px-glyphs';
 import { TRANSLATIONS } from '../i18n/translations';
 import { SEO_COPY } from '../i18n/seo-copy';
 import { localizePath } from '../i18n/i18n-routes';
 import { LanguageService } from '../language.service';
 
-interface PillarBlock { info: PillarInfo; services: ServiceItem[]; }
+interface PillarBlock { info: PillarInfo; art: PxArtName; services: ServiceItem[]; }
+
+/** Dibujo de píxeles de cada pilar (reemplaza al campo `icon` de services.data.ts, que ya no se usa). */
+const PILLAR_ART: Record<Pillar, PxArtName> = { dev: 'portal', ai: 'agent', '3d': 'sim', consult: 'shield' };
 
 @Component({
   selector: 'app-services-page',
@@ -14,7 +18,7 @@ interface PillarBlock { info: PillarInfo; services: ServiceItem[]; }
   styleUrls: ['./services-page.component.scss']
 })
 export class ServicesPageComponent implements OnInit, OnDestroy {
-  blocks: PillarBlock[] = PILLARS.map(info => ({ info, services: servicesByPillar(info.key) }));
+  blocks: PillarBlock[] = PILLARS.map(info => ({ info, art: PILLAR_ART[info.key], services: servicesByPillar(info.key) }));
   /** Prefijo del ancla de cada bloque: #pilar-dev en español, #pillar-dev en inglés. */
   anchorPrefix = 'pilar-';
 

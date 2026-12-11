@@ -7,6 +7,7 @@ import { Subscription } from 'rxjs';
 import { SEO_COPY } from '../i18n/seo-copy';
 import { blogPostPath, localizePath } from '../i18n/i18n-routes';
 import { SITE_URL } from '../site.config';
+import { PX_PAGES } from '../i18n/px/px-pages.i18n';
 
 @Component({
   selector: 'app-blog-post',
@@ -17,6 +18,8 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   post: BlogPost | undefined;
   related: BlogPost[] = [];
   heroImage: string | null = null;
+  /** Cuerpo del artículo tal como se muestra: el mismo HTML, con cada tabla dentro de una región con scroll propio. */
+  bodyHtml = '';
   private sub?: Subscription;
 
   constructor(
@@ -42,6 +45,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       }
       const prefix = `${SITE_URL}/`;
       this.heroImage = post.image.startsWith(prefix) ? post.image.slice(prefix.length) : null;
+      this.bodyHtml = this.wrapTables(post.content, PX_PAGES[lang].pxPages.blogPost.tableLabel);
       this.applySeo(post);
     });
   }
@@ -50,6 +54,18 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     this.sub?.unsubscribe();
     this.seo.removeJsonLd('ld-article');
     this.seo.removeJsonLd('ld-breadcrumb');
+  }
+
+  /**
+   * Vista: envuelve cada <table> del artículo en una región con scroll horizontal propio y foco de
+   * teclado, para que una tabla ancha no desborde la página en teléfonos y se pueda recorrer sin mouse.
+   * No cambia los datos del blog ni el texto: solo agrega el contenedor.
+   */
+  private wrapTables(html: string, label: string): string {
+    const name = label.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    return html
+      .replace(/<table(?=[\s>])/g, `<div class="table-scroll" role="region" tabindex="0" aria-label="${name}"><table`)
+      .replace(/<\/table>/g, '</table></div>');
   }
 
   /** Los enlaces internos dentro del artículo navegan con el router (sin recargar la página). */

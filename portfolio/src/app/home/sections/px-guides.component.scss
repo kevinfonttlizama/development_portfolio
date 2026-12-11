@@ -1,0 +1,27 @@
+// Portada · Guías. El diseño no trae esta sección: usa el mismo lenguaje que "Por qué FontTech"
+// (líneas finas, títulos en Space Grotesk) para no sumar un estilo nuevo.
+@use 'px' as *;
+
+:host { display: block; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* Solo el título (sin bajada): la cabecera no necesita la segunda columna. */
+.px-head { grid-template-columns: 1fr; }
+.px-head h2 { max-width: 22ch; }
+
+.guides-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px clamp(24px, 3vw, 44px);
+  li { padding-top: 20px; border-top: 1px solid var(--line-2); }
+  h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.022em; text-wrap: balance; }
+  a { color: var(--text); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+}
+
+.guides-all { margin-top: 34px; }
+
+@include lt-980 {
+  .guides-list { grid-template-columns: 1fr; gap: 26px; }
+}

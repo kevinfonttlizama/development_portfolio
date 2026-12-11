@@ -105,7 +105,7 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
         dev: {
           title: 'Desarrollo de software',
           desc: 'Sitios, tiendas online, plataformas y apps hechas a medida: rápidas, seguras y fáciles de administrar.',
-          proof: 'Cat Black, CodeStore y Patagonia Integral Fix'
+          proof: 'Cat Black y CodeStore'
         },
         ai: {
           title: 'Inteligencia artificial',
@@ -164,14 +164,6 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       ]
     },
 
-    claude: {
-      eyebrow: 'Hecho con IA',
-      title: 'Programamos <em>junto a Claude</em>.',
-      body: 'Nos ayuda a avanzar más rápido. Cada entrega la revisa una persona del equipo.',
-      disclaimer: 'Claude y su personaje pertenecen a Anthropic. Esta animación es un homenaje y no implica patrocinio ni alianza comercial.',
-      aria: 'Claude, personaje animado. Haz clic para cambiar su estilo.'
-    },
-
     home: {
       faqSection: {
         eyebrow: 'Preguntas frecuentes',
@@ -179,7 +171,7 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       },
       faqs: [
         { q: '¿Cuánto tarda un proyecto?', a: 'Depende del alcance. Los plazos te los damos por escrito junto con la cotización.' },
-        { q: '¿Usan inteligencia artificial para programar?', a: 'Sí. Programamos con Claude, un asistente de IA, para avanzar más rápido. Cada entrega la revisa una persona del equipo.' },
+        { q: '¿Usan inteligencia artificial para programar?', a: 'Sí. Programamos con un asistente de IA para avanzar más rápido. Cada entrega la revisa una persona del equipo.' },
         { q: '¿Qué tipo de proyectos 3D hacen?', a: 'Simuladores de entrenamiento, visualizadores de productos y espacios interactivos que funcionan en el navegador, sin instalar nada. Nuestro caso principal son los 13 simuladores de refrigeración y aire acondicionado de Cat Black.' },
         { q: '¿La consultoría me obliga a desarrollar con ustedes?', a: 'No. La consultoría es un servicio aparte: te entregamos un diagnóstico y un plan que puedes ejecutar con quien quieras.' },
         { q: '¿Qué pasa después del lanzamiento?', a: 'Si quieres, seguimos con un plan mensual de soporte y mejoras, que se cotiza aparte.' },
@@ -278,19 +270,6 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
             'Estructura preparada para SEO'
           ],
           gallery: ['Portada: publica tu software y recibe consultas']
-        },
-        'patagonia-integral-fix': {
-          tagline: 'Sitio corporativo para una empresa de soluciones eléctricas',
-          summary: 'Sitio web de una empresa de soluciones eléctricas en la Patagonia: servicios, proyectos, galería de trabajos y contacto directo.',
-          challenge: 'Una empresa técnica con buen trabajo en terreno y sin una presencia digital que lo mostrara. Sus clientes necesitan encontrarla rápido, entender qué hace y contactarla sin vueltas, incluso en una emergencia.',
-          solution: 'Hicimos un sitio rápido y claro: servicios explicados en simple, proyectos y galería de trabajos reales, y botones de WhatsApp e Instagram siempre a mano. Diseñado primero para celular.',
-          highlights: [
-            'Servicios, proyectos y galería de trabajos reales',
-            'Contacto directo por WhatsApp e Instagram',
-            'Diseño pensado primero para celular',
-            'Carga rápida y SEO base'
-          ],
-          gallery: ['Portada: soluciones eléctricas para la Patagonia']
         },
         'promo-castrol': {
           tagline: 'Sitio de campaña promocional',
@@ -401,16 +380,13 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       contactHeading: 'Contacto',
       cWhatsapp: 'WhatsApp',
       cQuote: 'Cotizar proyecto',
-      madeIn: 'Hecho en Chile.',
-      claudeCredit: 'Programado junto a Claude',
-      hideClaude: 'Ocultar a Claude',
-      showClaude: 'Mostrar a Claude'
+      madeIn: 'Hecho en Chile.'
     },
 
     notFound: {
       eyebrow: 'Error 404',
       heading: 'Esta página <em>no existe</em>.',
-      lead: 'Puede que el enlace esté mal escrito o que la página se haya movido. Claude la buscó por todos lados y tampoco la encontró.',
+      lead: 'Puede que el enlace esté mal escrito o que la página se haya movido.',
       homeBtn: 'Volver al inicio',
       projectsBtn: 'Ver proyectos'
     },
@@ -745,7 +721,7 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
         dev: {
           title: 'Software development',
           desc: 'Custom websites, online stores, platforms and apps: fast, secure and easy to manage.',
-          proof: 'Cat Black, CodeStore and Patagonia Integral Fix'
+          proof: 'Cat Black and CodeStore'
         },
         ai: {
           title: 'Artificial intelligence',
@@ -804,14 +780,6 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       ]
     },
 
-    claude: {
-      eyebrow: 'Made with AI',
-      title: 'We code <em>alongside Claude</em>.',
-      body: 'It helps us move faster. Every delivery is reviewed by a person on our team.',
-      disclaimer: 'Claude and its character belong to Anthropic. This animation is a tribute and does not imply sponsorship or a business partnership.',
-      aria: 'Claude, animated character. Click to change its style.'
-    },
-
     home: {
       faqSection: {
         eyebrow: 'FAQ',
@@ -819,7 +787,7 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       },
       faqs: [
         { q: 'How long does a project take?', a: 'It depends on the scope. We give you the timeline in writing along with the quote.' },
-        { q: 'Do you use artificial intelligence to write code?', a: 'Yes. We code with Claude, an AI assistant, to move faster. Every delivery is reviewed by a person on our team.' },
+        { q: 'Do you use artificial intelligence to write code?', a: 'Yes. We code with an AI assistant to move faster. Every delivery is reviewed by a person on our team.' },
         { q: 'What kind of 3D projects do you do?', a: 'Training simulators, product viewers and interactive spaces that run in the browser, with nothing to install. Our main example is Cat Black: 13 HVAC and refrigeration training simulators.' },
         { q: 'Does consulting commit me to building with you?', a: 'No. Consulting is a separate service: we give you an assessment and a plan you can carry out with whoever you want.' },
         { q: 'What happens after launch?', a: 'If you want, we continue with a monthly support and improvement plan, quoted separately.' },
@@ -918,19 +886,6 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
             'Structure built for SEO'
           ],
           gallery: ['Home: publish your software and get inquiries']
-        },
-        'patagonia-integral-fix': {
-          tagline: 'Company website for an electrical services business',
-          summary: 'Website for an electrical services company in Patagonia: services, projects, a gallery of their work and direct contact.',
-          challenge: 'A technical company doing good work in the field with no online presence to show it. Their customers need to find them quickly, understand what they do and reach them easily, even in an emergency.',
-          solution: 'We built a fast, clear site: services explained simply, projects and a gallery of real work, and WhatsApp and Instagram buttons always within reach. Designed mobile-first.',
-          highlights: [
-            'Services, projects and a gallery of real work',
-            'Direct contact via WhatsApp and Instagram',
-            'Mobile-first design',
-            'Fast loading and SEO basics'
-          ],
-          gallery: ['Home: electrical solutions for Patagonia']
         },
         'promo-castrol': {
           tagline: 'Promotional campaign website',
@@ -1041,16 +996,13 @@ export const TRANSLATIONS: Record<'es' | 'en', any> = {
       contactHeading: 'Contact',
       cWhatsapp: 'WhatsApp',
       cQuote: 'Get a quote',
-      madeIn: 'Made in Chile.',
-      claudeCredit: 'Built alongside Claude',
-      hideClaude: 'Hide Claude',
-      showClaude: 'Show Claude'
+      madeIn: 'Made in Chile.'
     },
 
     notFound: {
       eyebrow: 'Error 404',
       heading: 'This page <em>does not exist</em>.',
-      lead: 'The link may be mistyped or the page may have moved. Claude looked everywhere and could not find it either.',
+      lead: 'The link may be mistyped or the page may have moved.',
       homeBtn: 'Back home',
       projectsBtn: 'See our work'
     },

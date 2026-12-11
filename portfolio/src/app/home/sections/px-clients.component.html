@@ -1,0 +1,45 @@
+<section class="clients" id="clientes" aria-labelledby="clients-title">
+  <h2 id="clients-title" class="sr-only">{{ 'pxHome.clients.title' | translate }}</h2>
+
+  <div class="container clients-inner">
+    <div class="cl-group">
+      <p class="cl-label">{{ 'pxHome.clients.built' | translate }}</p>
+      <ul class="logos">
+        <li *ngFor="let l of built">
+          <a [href]="l.url" target="_blank" rel="noopener" [style.--h.px]="l.show" [style.--r]="l.w / l.h"
+             [attr.aria-label]="l.name + ' ' + ('pxCommon.newTabSite' | translate)">
+            <img [class.lg-cb]="l.bright" [src]="l.src" [alt]="l.name" [attr.width]="l.w" [attr.height]="l.h" decoding="async">
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="cl-group cl-group--collab">
+      <p class="cl-label">{{ 'pxHome.clients.collab' | translate }}</p>
+      <ul class="logos">
+        <li *ngFor="let l of collab">
+          <a [href]="l.url" target="_blank" rel="noopener" [style.--h.px]="l.show" [style.--r]="l.w / l.h"
+             [attr.aria-label]="l.name + ' ' + ('pxCommon.newTabSite' | translate)">
+            <img [src]="l.src" [alt]="l.name" [attr.width]="l.w" [attr.height]="l.h" decoding="async">
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="facts">
+      <li>
+        <app-px-num value="8+"></app-px-num>
+        <span class="fact-label">{{ 'pxHome.facts.f1' | translate }}</span>
+      </li>
+      <li>
+        <app-px-num value="13"></app-px-num>
+        <span class="fact-label">{{ 'pxHome.facts.f2' | translate }}</span>
+      </li>
+      <li>
+        <app-px-num value="<1h" [label]="'pxHome.facts.f3sr' | translate"></app-px-num>
+        <span class="fact-label">{{ 'pxHome.facts.f3' | translate }}</span>
+      </li>
+    </ul>
+  </div>
+</section>

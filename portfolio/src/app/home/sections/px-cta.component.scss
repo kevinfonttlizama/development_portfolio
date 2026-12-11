@@ -1,0 +1,57 @@
+// Portada · Contacto. Medidas del diseño (web/index.html, bloque "contacto").
+@use 'px' as *;
+
+:host { display: block; }
+
+.contact { padding-top: clamp(40px, 5vw, 72px); }
+
+.cta-card {
+  --pc: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  align-items: center;
+  gap: 32px;
+  padding: clamp(32px, 5vw, 72px);
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(129, 140, 248, .14), transparent 70%),
+    radial-gradient(50% 80% at 0% 100%, rgba(34, 211, 238, .08), transparent 70%),
+    var(--ink-2);
+  overflow: hidden;
+}
+h2 {
+  font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -.042em;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.cta-text {
+  margin-top: 18px;
+  font-size: clamp(1.02rem, .95rem + .25vw, 1.14rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 50ch;
+}
+.cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cta-line {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  a { color: var(--text); text-decoration: none; white-space: nowrap; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+.cta-art {
+  display: flex;
+  justify-content: flex-end;
+  img { width: min(100%, 330px); height: auto; }
+}
+
+@include lt-980 {
+  .cta-card { grid-template-columns: 1fr; }
+  .cta-art { display: none; }
+}
+@include lt-560 {
+  .cta-btns .btn { width: 100%; }
+}

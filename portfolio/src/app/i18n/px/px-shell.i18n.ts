@@ -14,7 +14,7 @@ export const PX_SHELL = {
       // nombre accesible del logo (enlace a la portada), en el header y en el footer
       brand: 'FontTech, inicio',
       footer: {
-        tagline: 'FontTech · Software, IA y 3D a medida. Desde Chile, para clientes de cualquier país.',
+        tagline: 'FontTech · Software, IA y 3D a medida. Desde Chile, con clientes en Chile y Estados Unidos.',
         navLabel: 'Pie de página',
         // crédito del personaje que pasea por el sitio y su botón para ocultarlo o mostrarlo
         claudeCredit: 'Programado junto a Claude',
@@ -27,7 +27,7 @@ export const PX_SHELL = {
     pxShell: {
       brand: 'FontTech, home',
       footer: {
-        tagline: 'FontTech · Custom software, AI and 3D. Based in Chile, working with clients worldwide.',
+        tagline: 'FontTech · Custom software, AI and 3D. Based in Chile, with clients in Chile and the United States.',
         navLabel: 'Footer',
         claudeCredit: 'Built alongside Claude',
         hideClaude: 'Hide Claude',

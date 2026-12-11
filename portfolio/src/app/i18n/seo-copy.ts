@@ -114,12 +114,12 @@ export const SEO_COPY: Record<AppLang, SeoCopy> = {
     pages: {
       home: {
         title: 'Custom Software, AI and 3D Development Studio in Chile',
-        description: 'We build custom software, AI agents and 3D simulators that run in the browser. Based in Chile, working with clients worldwide. See our live projects.',
+        description: 'We build custom software, AI agents and 3D simulators that run in the browser, for companies around the world. See our live projects.',
         keywords: 'custom software development, software development company chile, nearshore software development latin america, ai agent development, 3d training simulators, web-based 3d simulator, 3d product viewer, fonttech'
       },
       services: {
         title: 'Software Development, AI, 3D and Consulting Services',
-        description: 'Web and mobile development, AI agents, 3D simulators, consulting, SEO and security testing from a nearshore studio in Chile. Pick a service or write to us.',
+        description: 'Web and mobile development, AI agents, 3D simulators, consulting, SEO and security testing from a nearshore studio. Pick a service or write to us.',
         keywords: 'software development services, ai development services, 3d development services, technology consulting services, seo services, penetration testing services, nearshore software development'
       },
       projects: {
@@ -134,7 +134,7 @@ export const SEO_COPY: Record<AppLang, SeoCopy> = {
       },
       contact: {
         title: 'Contact: Get a Quote for Software, AI or 3D Projects',
-        description: 'Tell us about your software, AI or 3D project. Based in Chile, we work remotely in English or Spanish and reply within 1 business hour (Chile time).',
+        description: 'Tell us about your software, AI or 3D project. We work remotely in English or Spanish and reply within 1 business hour.',
         keywords: 'contact fonttech, software development quote, ai project quote, 3d simulator quote, hire a software development studio, nearshore software development chile'
       },
       notFound: {

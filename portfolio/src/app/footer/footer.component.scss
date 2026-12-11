@@ -33,6 +33,15 @@
     line-height: 1.55;
     color: var(--muted);
   }
+
+  // alcance: globo de píxeles + texto, debajo del tagline
+  .foot-reach {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    app-px-icon { width: 16px; color: var(--cyan); }
+  }
 }
 
 .foot-nav {
